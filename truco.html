@@ -5,6 +5,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Cinzel:wght@800;900&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#f4d37b;--cream:#fff8eb;--green:#12613f;--deep:#082e20}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#19764e,#062c1d);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}main{max-width:900px;margin:auto;padding:12px}.panel{background:#062e21c9;border:1px solid #ffffff26;border-radius:15px;padding:14px;margin:12px 0;box-shadow:0 7px 22px #00170e55}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}label{display:block;color:#d5e8dc;font-size:.9rem;margin-bottom:5px}select,button,textarea{font:600 .95rem system-ui;border:0;border-radius:10px;padding:11px 13px}select,textarea{width:100%;background:#fff;color:#123d2b}button{background:var(--gold);color:#38280a;cursor:pointer}button.secondary{background:#e8f1eb;color:#123d2b}button.red{background:#ad3038;color:white}button:disabled{opacity:.45;cursor:not-allowed}.score{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.score>div{background:#ffffff12;border-radius:12px;padding:9px}.score strong{display:block;color:var(--gold);font-size:1.6rem}.subscore{font-size:.78rem;color:#cde0d4}
+.mini-score{margin:8px 0 6px;padding:8px 12px;border-radius:12px;background:#042419d9;border:1px solid #f4d37b4d;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.mini-score-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--gold);font-weight:800}
+.mini-score-meta{color:#d5e8dc;font-size:.8rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mini-score-sep{color:#f4d37b88;font-weight:700}
 .table{position:relative;overflow:hidden;background:radial-gradient(ellipse,#218455,#0b4b31);border:7px solid #70482b;border-radius:22px;padding:12px;min-height:330px;box-shadow:inset 0 0 25px #001d12}
 .seats{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.team-points{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 3px}.team-point{background:#052e20ad;border:1px solid #ffffff26;border-radius:9px;padding:7px;text-align:center;display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:#d5e8dc}.team-point strong{font-size:1rem;color:var(--gold)}.beans{font-weight:900;letter-spacing:3px;font-size:1.05rem;color:var(--gold);overflow-wrap:anywhere;min-height:1.2em;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}.seat{padding:7px;border-radius:9px;background:#052e20ad;font-size:.88rem}.seat.active{outline:2px solid var(--gold);color:var(--gold)}.center{min-height:125px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.played{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;min-height:90px}
 .card{width:64px;height:92px;background:linear-gradient(180deg,#fffdf8 0%,#f7eedc 100%);color:#17231b;border-radius:9px;border:1px solid #cbbba0;box-shadow:0 4px 10px #00190f99;padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;position:relative}
@@ -97,6 +101,10 @@
 
 <section id="game" class="hide">
 <div id="toggleRow"><button id="toggleInfo" class="secondary">📊 Mostrar placares</button><button id="toggleAudio" class="secondary">🔊 Sons: Ligados</button><button id="openVoiceInGame" class="secondary">🎙️ Vozes (4)</button><button id="micCommandBtn" class="secondary">🎤 Falar comando</button></div>
+<div id="hudMiniScore" class="mini-score" aria-live="polite">
+  <div class="mini-score-main"><span id="miniQueda">Queda: 0 × 0</span><span class="mini-score-sep">•</span><span id="miniJogo">Jogo 1 de 3</span></div>
+  <div class="mini-score-meta"><span id="miniStake">Vale 2 pts</span></div>
+</div>
 <div id="infoPanels" class="hide">
 <div class="panel score"><div><span class="subscore">VOCÊ + PARCEIRO</span><strong id="games0">0</strong><span class="subscore">jogos vencidos na queda</span></div><div><span class="subscore">ADVERSÁRIOS</span><strong id="games1">0</strong><span class="subscore">jogos vencidos na queda</span></div></div>
 <div class="panel" id="scoreboardPanel"><b>Placar dos jogos da queda</b><div class="scoreboard-wrap"><table class="scoreboard"><thead><tr><th>Jogo</th><th>Sua dupla</th><th>Adversários</th><th>Situação</th></tr></thead><tbody id="scoreRows"></tbody></table></div><p class="muted" id="fallStatus">Queda: 0 × 0 jogos</p><p class="muted" id="handsHistory">Mãos deste jogo: —</p><p class="muted" id="partnerTelemetry">Malícia do parceiro: —</p></div>
@@ -143,6 +151,7 @@ const VOICE_SLOTS=[
 ];
 const STORAGE_KEY='trucoMineiroPerPlayerVoicesV1';
 const PARTNER_MEMORY_KEY='trucoMineiroPartnerMaliciaV1';
+const MATCH_STATE_KEY='trucoMineiroSavedMatchV1';
 
 let G=null, aiTimer=null, spectacleTimer=null, audioCtx=null, soundEnabled=true;
 let customVoicesByPlayer={0:{},1:{},2:{},3:{}}, selectedStudioPlayer=0;
@@ -155,14 +164,14 @@ function defaultPartnerMemory(){
   return {
     handsObserved: 0,
     oppRaises: 0,
-    oppBluffWins: 0,      // adversário aumentou e perdeu a mão (indício de blefe/forçação)
-    oppRunWins: 0,       // adversário aumentou e dupla fugiu
-    partnerRaiseWins: 0, // nossa dupla aumentou e venceu
-    partnerRaiseLosses: 0,// nossa dupla aumentou e perdeu
-    encobertaWins: 0,    // vazas vencidas com carta encoberta na mesa
+    oppBluffWins: 0,
+    oppRunWins: 0,
+    partnerRaiseWins: 0,
+    partnerRaiseLosses: 0,
+    encobertaWins: 0,
     encobertaPlays: 0,
-    bluffSuspicion: 0.15, // 0.0 a 0.75: desconfiança de blefe do adversário
-    aggressionBias: 0.0   // -0.20 a +0.25: ajuste de malícia em pedidos/segurar
+    bluffSuspicion: 0.15,
+    aggressionBias: 0.0
   };
 }
 
@@ -215,7 +224,6 @@ function learnFromHandOutcome(winnerTeam, reason, handCtx){
   if(handCtx.hadOppRaise){
     partnerMemory.oppRaises += 1;
     if(winnerTeam === 0){
-      // Adversário pediu truco/aumento e perdeu a mão: aumenta suspeita de blefe/forçação
       partnerMemory.oppBluffWins += 1;
       partnerMemory.bluffSuspicion = Math.min(0.75, +(partnerMemory.bluffSuspicion + lr).toFixed(3));
       partnerMemory.aggressionBias = Math.min(0.25, +(partnerMemory.aggressionBias + 0.025).toFixed(3));
@@ -244,6 +252,149 @@ function learnFromHandOutcome(winnerTeam, reason, handCtx){
   }
 
   savePartnerMemory();
+}
+
+/* ============ PERSISTÊNCIA DA PARTIDA (QUEDA, JOGO E MÃO) ============ */
+function persistMatchState(){
+  try{
+    if(!G){
+      localStorage.removeItem(MATCH_STATE_KEY);
+      return;
+    }
+    const snapshot = {
+      difficulty: G.difficulty,
+      score: [...G.score],
+      games: [...G.games],
+      gameHistory: G.gameHistory.map(h => h ? {score:[...h.score], winner:h.winner} : null),
+      game: G.game,
+      hand: G.hand,
+      dealer: G.dealer,
+      trickNo: G.trickNo,
+      trickWins: [...G.trickWins],
+      trickHighStrength: [...G.trickHighStrength],
+      plays: G.plays.map(x => ({p:x.p, c:x.c, encoberta:!!x.encoberta})),
+      players: G.players.map(hand => hand.map(c => ({r:c.r, s:c.s}))),
+      stake: G.stake,
+      stakeLevel: G.stakeLevel,
+      pendingLevel: G.pendingLevel,
+      pendingRaiser: G.pendingRaiser,
+      pendingPlayer: G.pendingPlayer,
+      lastProposer: G.lastProposer,
+      justAccepted: !!G.justAccepted,
+      handOver: !!G.handOver,
+      handWinner: G.handWinner,
+      handsLog: [...G.handsLog],
+      matchOver: !!G.matchOver,
+      turn: G.turn,
+      leadPlayer: G.leadPlayer,
+      handStarter: G.handStarter,
+      logs: [...G.logs],
+      maoDe10: !!G.maoDe10,
+      encobertaMode: false,
+      pendingRunDecision: false,
+      pendingPartnerEscapeConfirm: !!G.pendingPartnerEscapeConfirm,
+      pendingMao10: !!G.pendingMao10,
+      mao10AiAlsoAt10: !!G.mao10AiAlsoAt10,
+      handTelemetry: G.handTelemetry ? {...G.handTelemetry} : createHandTelemetry(),
+      statusMsg: G.statusMsg || 'Sua vez.'
+    };
+    localStorage.setItem(MATCH_STATE_KEY, JSON.stringify(snapshot));
+  }catch(e){}
+}
+
+function clearSavedMatchState(){
+  try{
+    localStorage.removeItem(MATCH_STATE_KEY);
+  }catch(e){}
+}
+
+function loadSavedMatchState(){
+  try{
+    const raw = localStorage.getItem(MATCH_STATE_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.score) || !Array.isArray(s.games) || !Array.isArray(s.players) || s.players.length !== 4){
+      return null;
+    }
+    return {
+      difficulty: s.difficulty || 'normal',
+      score: [Number(s.score[0])||0, Number(s.score[1])||0],
+      games: [Number(s.games[0])||0, Number(s.games[1])||0],
+      gameHistory: Array.isArray(s.gameHistory) ? s.gameHistory : [null,null,null],
+      game: Number(s.game)||1,
+      hand: Number(s.hand)||1,
+      dealer: Number(s.dealer)||0,
+      trickNo: Number(s.trickNo)||0,
+      trickWins: Array.isArray(s.trickWins) ? s.trickWins : [],
+      trickHighStrength: Array.isArray(s.trickHighStrength) ? s.trickHighStrength : [],
+      plays: Array.isArray(s.plays) ? s.plays : [],
+      players: s.players.map(h => Array.isArray(h) ? h : []),
+      stake: Number(s.stake)||2,
+      stakeLevel: Number(s.stakeLevel)||0,
+      pendingLevel: s.pendingLevel ?? null,
+      pendingRaiser: s.pendingRaiser ?? null,
+      pendingPlayer: s.pendingPlayer ?? null,
+      lastProposer: s.lastProposer ?? null,
+      justAccepted: !!s.justAccepted,
+      handOver: !!s.handOver,
+      handWinner: s.handWinner ?? null,
+      handsLog: Array.isArray(s.handsLog) ? s.handsLog : [],
+      matchOver: !!s.matchOver,
+      turn: typeof s.turn === 'number' ? s.turn : 0,
+      leadPlayer: typeof s.leadPlayer === 'number' ? s.leadPlayer : 0,
+      handStarter: typeof s.handStarter === 'number' ? s.handStarter : 0,
+      logs: Array.isArray(s.logs) ? s.logs : [],
+      maoDe10: !!s.maoDe10,
+      encobertaMode: false,
+      pendingRunDecision: false,
+      pendingPartnerEscapeConfirm: !!s.pendingPartnerEscapeConfirm,
+      pendingMao10: !!s.pendingMao10,
+      mao10AiAlsoAt10: !!s.mao10AiAlsoAt10,
+      resolvingTrick: false,
+      handTelemetry: s.handTelemetry ? {...createHandTelemetry(), ...s.handTelemetry} : createHandTelemetry(),
+      statusMsg: s.statusMsg || 'Partida retomada.'
+    };
+  }catch(e){
+    return null;
+  }
+}
+
+function resumeSavedMatchIfAvailable(){
+  const saved = loadSavedMatchState();
+  if(!saved) return false;
+  G = saved;
+  if(G.difficulty && $('difficulty').querySelector(`option[value="${G.difficulty}"]`)){
+    $('difficulty').value = G.difficulty;
+  }
+  $('setup').classList.add('hide');
+  $('rules').classList.add('hide');
+  $('voiceStudio').classList.add('hide');
+  $('game').classList.remove('hide');
+  $('log').innerHTML = G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');
+  render();
+
+  if(G.matchOver){
+    return true;
+  }
+  if(G.handOver){
+    clearAllTimers();
+    aiTimer = setTimeout(()=>{ if(G && !G.matchOver && G.handOver) deal(); }, getPauseMs()+400);
+    return true;
+  }
+  if(G.pendingMao10 || G.pendingPartnerEscapeConfirm){
+    return true;
+  }
+  if(G.pendingLevel !== null){
+    if(G.pendingRaiser === 0){
+      clearAllTimers();
+      aiTimer = setTimeout(()=>aiRespondToRaise(1), getPauseMs());
+    }
+    return true;
+  }
+  if(G.turn !== 0){
+    aiPlay();
+  }
+  return true;
 }
 
 function openEndConfirmModal(){
@@ -285,6 +436,7 @@ function executeEndGame(){
   if(recognition && isListening){try{recognition.stop();}catch(e){}}
   if(previewAudio){try{previewAudio.pause();}catch(e){}}
   G=null;
+  clearSavedMatchState();
   $('game').classList.add('hide');
   $('setup').classList.remove('hide');
 }
@@ -844,6 +996,7 @@ function setStatusMsg(text, hype=false){
   void el.offsetWidth;
   el.classList.add('pop');
   triggerSpectacle(text, hype);
+  persistMatchState();
 }
 
 function say(t, announce=true, hype=false, sfx=null){
@@ -852,6 +1005,7 @@ function say(t, announce=true, hype=false, sfx=null){
   $('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');
   if(sfx) playSfx(sfx);
   if(announce) setStatusMsg(t, hype);
+  else persistMatchState();
 }
 
 function createHandTelemetry(){
@@ -869,6 +1023,7 @@ function start(){
   savePlayerName();
   savePausePref();
   G={difficulty:$('difficulty').value,score:[0,0],games:[0,0],gameHistory:[null,null,null],game:1,hand:0,dealer:$('starting').value==='you'?3:Math.floor(Math.random()*4),trickNo:0,trickWins:[],trickHighStrength:[],plays:[],players:[[],[],[],[]],stake:2,stakeLevel:0,pendingLevel:null,pendingRaiser:null,pendingPlayer:null,lastProposer:null,justAccepted:false,handOver:false,handWinner:null,handsLog:[],matchOver:false,turn:0,leadPlayer:0,handStarter:0,logs:[],maoDe10:false,encobertaMode:false,pendingRunDecision:false,pendingPartnerEscapeConfirm:false,pendingMao10:false,mao10AiAlsoAt10:false,resolvingTrick:false,handTelemetry:createHandTelemetry(),statusMsg:'Preparando...'};
+  persistMatchState();
   $('setup').classList.add('hide');
   $('rules').classList.add('hide');
   $('voiceStudio').classList.add('hide');
@@ -893,6 +1048,7 @@ function deal(){
   for(let i=0;i<3;i++) for(let p=0;p<4;p++) G.players[p].push(d.pop());
   G.handStarter=(G.dealer+1)%4;
   G.turn=-1; G.leadPlayer=G.handStarter;
+  persistMatchState();
   handleMao10Offer();
 }
 
@@ -918,6 +1074,7 @@ function handleMao10Offer(){
     if(aiYes){
       say('Adversários jogam mão de 10 (4 pts).', true, true, 'truco');
       G.maoDe10=true; G.stake=4;
+      persistMatchState();
       aiTimer=setTimeout(()=>startNormalHand(), getPauseMs());
     } else {
       const decider = pickRandom([1,3]);
@@ -1007,6 +1164,9 @@ function render(){
 if(G.gameHistory&&G.game<=3&&!G.gameHistory[G.game-1])G.gameHistory[G.game-1]={score:[...G.score],winner:null};
 $('games0').textContent=G.games[0];$('games1').textContent=G.games[1];
 $('tableScore0').textContent=G.score[0]+' pontos';$('tableScore1').textContent=G.score[1]+' pontos';
+$('miniQueda').textContent=`Queda: ${G.games[0]} × ${G.games[1]}`;
+$('miniJogo').textContent=`Jogo ${G.game} de 3`;
+$('miniStake').textContent=G.maoDe10?'Mão de 10 · 4 pts':`Vale ${G.stake} pt${G.stake===1?'':'s'}`;
 $('beans0').innerHTML=beansHTML(Math.floor(G.score[0]/2));
 $('beans1').innerHTML=beansHTML(Math.floor(G.score[1]/2));
 renderScoreboard();
@@ -1030,7 +1190,8 @@ if(G.encobertaMode && canPlay){
 }
 $('nextHand').disabled=!G.handOver||G.matchOver;
 renderProgress();
-renderActions();}
+renderActions();
+persistMatchState();}
 
 function renderProgress(){
 const parts=[];
@@ -1165,7 +1326,7 @@ put(0,c,isEnc);
 if(!G.handOver&&!G.resolvingTrick&&G.turn!==0&&G.plays.length<4&&G.pendingLevel===null)aiPlay();}
 
 function put(p,c,encoberta){
-  if(p===2 && encobrta && G.handTelemetry) G.handTelemetry.team0EncobertaCount += 1;
+  if(p===2 && encoberta && G.handTelemetry) G.handTelemetry.team0EncobertaCount += 1;
   G.plays.push({p,c,encoberta:!!encoberta});
   const callout = cardCallout(p, c, !!encoberta);
   const isManilha = !encoberta && strength(c)>=100;
@@ -1397,7 +1558,6 @@ if(!G||G.handOver||G.pendingLevel===null){if(G)G.pendingRunDecision=false;return
 const partnerRuns=aiPartnerRunDecision();
 G.pendingRunDecision=false;
 if(partnerRuns){
-  // Parceiro quer fugir: pede confirmação do jogador antes de correr
   G.pendingPartnerEscapeConfirm=true;
   const runShout = pickRandom(['Tô fora!', 'Vou não!']);
   const runKey = runShout.startsWith('Vou') ? 'vou_nao' : 'fora';
@@ -1423,7 +1583,6 @@ if(manilhas===1&&highCommons>=1)return false;
 if(manilhas===1&&bestStrength>=100)return Math.random()<(0.2 - partnerMemory.bluffSuspicion*0.15);
 if(highCommons>=2)return Math.random()<(0.35 - partnerMemory.bluffSuspicion*0.2);
 if(highCommons===1)return Math.random()<(0.6 - partnerMemory.bluffSuspicion*0.25);
-// Se o parceiro aprendeu que os adversários blefam/forçam muito, ele arrisca menos fugir sozinho
 return Math.random()<(0.85 - partnerMemory.bluffSuspicion*0.35);}
 
 function evaluateAiRaise(hand,team){
@@ -1526,6 +1685,7 @@ const gMsg = `Jogo ${G.game}: ${TEAM_NAMES[w]} venceu.`;
 say(gMsg, true, true, w===0?'win':'alert');
 if(G.games[w]>=2){
   G.matchOver=true;
+  clearSavedMatchState();
   say(`Fim de partida: ${TEAM_NAMES[w]} venceu a queda.`, true, true, w===0?'win':'alert');
 }else{
   G.game++;G.score=[0,0];
@@ -1619,5 +1779,9 @@ $('infoPanels').classList.toggle('hide');
 $('logPanel').classList.toggle('hide');
 $('toggleInfo').textContent=isCurrentlyHidden?'📊 Ocultar placares':'📊 Mostrar placares';
 };
+window.addEventListener('beforeunload', ()=>{
+  if(G && !G.matchOver) persistMatchState();
+});
+resumeSavedMatchIfAvailable();
 })();
 </script></body></html>
