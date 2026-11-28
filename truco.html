@@ -5,11 +5,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Cinzel:wght@800;900&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#f4d37b;--cream:#fff8eb;--green:#12613f;--deep:#082e20}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#19764e,#062c1d);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}main{max-width:900px;margin:auto;padding:12px}.panel{background:#062e21c9;border:1px solid #ffffff26;border-radius:15px;padding:14px;margin:12px 0;box-shadow:0 7px 22px #00170e55}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}label{display:block;color:#d5e8dc;font-size:.9rem;margin-bottom:5px}select,button,textarea{font:600 .95rem system-ui;border:0;border-radius:10px;padding:11px 13px}select,textarea{width:100%;background:#fff;color:#123d2b}button{background:var(--gold);color:#38280a;cursor:pointer}button.secondary{background:#e8f1eb;color:#123d2b}button.red{background:#ad3038;color:white}button:disabled{opacity:.45;cursor:not-allowed}.score{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.score>div{background:#ffffff12;border-radius:12px;padding:9px}.score strong{display:block;color:var(--gold);font-size:1.6rem}.subscore{font-size:.78rem;color:#cde0d4}
-.mini-score{margin:8px 0 6px;padding:8px 12px;border-radius:12px;background:#042419d9;border:1px solid #f4d37b4d;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.mini-score{margin:8px 0 6px;padding:8px 12px;border-radius:12px;background:#042419d9;border:1px solid #f4d37b4d;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.86rem;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .mini-score-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--gold);font-weight:800}
 .mini-score-meta{color:#d5e8dc;font-size:.8rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mini-score-sep{color:#f4d37b88;font-weight:700}
+.mini-reset-btn{padding:5px 9px;font-size:.76rem;border-radius:8px;flex:0 0 auto}
 .table{position:relative;overflow:hidden;background:radial-gradient(ellipse,#218455,#0b4b31);border:7px solid #70482b;border-radius:22px;padding:12px;min-height:330px;box-shadow:inset 0 0 25px #001d12}
+.turn-order-bar{text-align:center;font-size:.76rem;color:#d5e8dc;margin-bottom:8px;opacity:.9}
 .seats{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.team-points{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 3px}.team-point{background:#052e20ad;border:1px solid #ffffff26;border-radius:9px;padding:7px;text-align:center;display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:#d5e8dc}.team-point strong{font-size:1rem;color:var(--gold)}.beans{font-weight:900;letter-spacing:3px;font-size:1.05rem;color:var(--gold);overflow-wrap:anywhere;min-height:1.2em;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}.seat{padding:7px;border-radius:9px;background:#052e20ad;font-size:.88rem}.seat.active{outline:2px solid var(--gold);color:var(--gold)}.center{min-height:125px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.played{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;min-height:90px}
 .card{width:64px;height:92px;background:linear-gradient(180deg,#fffdf8 0%,#f7eedc 100%);color:#17231b;border-radius:9px;border:1px solid #cbbba0;box-shadow:0 4px 10px #00190f99;padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;position:relative}
 .card .corner{display:flex;flex-direction:column;align-items:center;line-height:1;font-size:.82rem;z-index:2;width:14px}
@@ -44,7 +46,7 @@
 @keyframes twinkleStar{from{opacity:.65;transform:translateX(-50%) scale(.94)}to{opacity:1;transform:translateX(-50%) scale(1.06)}}
 @keyframes starFloat{from{transform:translateY(0) rotate(-8deg) scale(.85);opacity:.7}to{transform:translateY(-5px) rotate(12deg) scale(1.15);opacity:1}}
 
-/* Box modal de confirmação para encerrar partida */
+/* Box modal de confirmação */
 .confirm-backdrop{position:fixed;inset:0;background:rgba(0,14,9,.78);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
 .confirm-modal{width:100%;max-width:380px;background:radial-gradient(circle at top,#145338 0%,#06261a 100%);border:2px solid var(--gold);border-radius:16px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.85);text-align:center}
 .confirm-modal h3{margin:0 0 8px;color:var(--gold);font-size:1.15rem}
@@ -72,7 +74,7 @@
 @media(max-width:520px){main{padding:7px}.table{padding:8px;border-width:5px}.card{width:56px;height:82px}.hand .card{width:64px;height:94px}.score strong{font-size:1.35rem}.kernel{width:11px;height:13px}#message{font-size:1.08rem;min-height:40px}.spectacle-layer{top:7%}.spectacle-text{font-size:1.05rem}.spectacle-box{padding:10px 15px}}
 </style></head><body>
 <main id="appRoot">
-<section id="setup" class="panel"><div class="brand"><h1 style="margin:0;font-size:1.3rem;color:var(--gold)">🃏 TRUCO MINEIRO</h1><small>Quatro jogadores • duas duplas</small></div><h2 style="margin:.4em 0">Nova partida</h2><div class="namebox"><label for="playerName">Seu nome (jogador)</label><input id="playerName" type="text" maxlength="30" placeholder="Digite seu nome" autocomplete="name"></div><div class="row"><div><label for="difficulty">Nível dos adversários</label><select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></div><div><label for="starting">Quem começa?</label><select id="starting"><option value="you">Você</option><option value="random">Aleatório</option></select></div><div><label for="pauseTime">Pausa entre jogadas (X)</label><select id="pauseTime"><option value="0.5">0,5 segundo (Rápido)</option><option value="1">1 segundo</option><option value="1.5" selected>1,5 segundos</option><option value="2">2 segundos</option><option value="3">3 segundos (Calmo)</option><option value="4">4 segundos</option></select></div></div><p class="muted">Você e seu parceiro virtual contra dois adversários. Cada jogo vai até 12 pontos; a partida é melhor de três jogos.</p><div class="malice-box"><span id="partnerMaliceSummary">🧠 Parceiro: carregando malandragens...</span><button type="button" class="secondary" id="resetPartnerMalice" style="padding:6px 10px;font-size:.78rem">Zerar aprendizado</button></div><div class="row" style="margin-top:10px"><button id="start">Começar partida</button><button class="secondary" id="toggleVoiceStudioSetup">🎙️ Gravar vozes (4)</button><button class="secondary" id="showRules">Regras</button></div></section>
+<section id="setup" class="panel"><div class="brand"><h1 style="margin:0;font-size:1.3rem;color:var(--gold)">🃏 TRUCO MINEIRO</h1><small>Quatro jogadores • duas duplas</small></div><h2 style="margin:.4em 0">Nova partida</h2><div class="namebox"><label for="playerName">Seu nome (jogador)</label><input id="playerName" type="text" maxlength="30" placeholder="Digite seu nome" autocomplete="name"></div><div class="row"><div><label for="difficulty">Nível dos adversários</label><select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></div><div><label for="starting">Quem começa?</label><select id="starting"><option value="you">Você</option><option value="random">Aleatório</option></select></div><div><label for="pauseTime">Pausa entre jogadas (X)</label><select id="pauseTime"><option value="0.5">0,5 segundo (Rápido)</option><option value="1">1 segundo</option><option value="1.5" selected>1,5 segundos</option><option value="2">2 segundos</option><option value="3">3 segundos (Calmo)</option><option value="4">4 segundos</option></select></div></div><p class="muted">Cada jogo vai até 12 pontos; vencer 2 jogos soma 1 queda e zera os jogos.</p><div class="malice-box"><span id="setupQuedasSummary">🏆 Quedas: 0 × 0</span><button type="button" class="secondary" id="resetQuedasSetup">🔄 Zerar quedas</button></div><div class="malice-box"><span id="partnerMaliceSummary">🧠 Parceiro: carregando malandragens...</span><button type="button" class="secondary" id="resetPartnerMalice" style="padding:6px 10px;font-size:.78rem">Zerar aprendizado</button></div><div class="row" style="margin-top:10px"><button id="start">Começar partida</button><button class="secondary" id="toggleVoiceStudioSetup">🎙️ Gravar vozes (4)</button><button class="secondary" id="showRules">Regras</button></div></section>
 
 <section id="voiceStudio" class="panel hide">
 <div class="brand"><h2 style="margin:0;font-size:1.15rem;color:var(--gold)">🎙️ Sequência de Voz por Jogador</h2><button class="secondary" id="closeVoiceStudio" style="padding:7px 12px;font-size:.82rem">Voltar</button></div>
@@ -97,20 +99,21 @@
 </div>
 </section>
 
-<section id="rules" class="panel hide"><h2>Regras configuradas</h2><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>:<ul><li><strong>Jogar mão de 10</strong> (4 pts, sem truco): ganha quem vencer — se a dupla em 10 perder, adversário +4.</li><li><strong>Correr</strong> (não jogar): adversário +2 imediato e nova mão é distribuída. Se a dupla continua em 10, nova oferta (loop até alguém chegar a 12).</li><li><strong>Se ambas as duplas estiverem em 10, é obrigatório jogar</strong> (não é permitido correr).</li></ul></li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar (6 ou 9). O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, os adversários retomam a rodada.</li><li>Cada mão é decidida em até três vazas; quem vencer duas leva a mão.</li><li>Cada jogo termina ao atingir 12 pontos. Vence a queda quem ganhar 2 jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p><button id="hideRules" class="secondary">Voltar</button></section>
+<section id="rules" class="panel hide"><h2>Regras configuradas</h2><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>:<ul><li><strong>Jogar mão de 10</strong> (4 pts, sem truco): ganha quem vencer — se a dupla em 10 perder, adversário +4.</li><li><strong>Correr</strong> (não jogar): adversário +2 imediato e nova mão é distribuída. Se a dupla continua em 10, nova oferta (loop até alguém chegar a 12).</li><li><strong>Se ambas as duplas estiverem em 10, é obrigatório jogar</strong> (não é permitido correr).</li></ul></li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar (6 ou 9). O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, os adversários retomam a rodada.</li><li>Cada mão é decidida em até três vazas; quem vencer duas leva a mão.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p><button id="hideRules" class="secondary">Voltar</button></section>
 
 <section id="game" class="hide">
 <div id="toggleRow"><button id="toggleInfo" class="secondary">📊 Mostrar placares</button><button id="toggleAudio" class="secondary">🔊 Sons: Ligados</button><button id="openVoiceInGame" class="secondary">🎙️ Vozes (4)</button><button id="micCommandBtn" class="secondary">🎤 Falar comando</button></div>
 <div id="hudMiniScore" class="mini-score" aria-live="polite">
-  <div class="mini-score-main"><span id="miniQueda">Queda: 0 × 0</span><span class="mini-score-sep">•</span><span id="miniJogo">Jogo 1 de 3</span></div>
-  <div class="mini-score-meta"><span id="miniStake">Vale 2 pts</span></div>
+  <div class="mini-score-main"><span id="miniQueda">Queda: 0 × 0</span><span class="mini-score-sep">•</span><span id="miniJogo">Jogos: 0 × 0</span></div>
+  <div class="mini-score-meta"><span id="miniStake">Vale 2 pts</span><button type="button" class="secondary mini-reset-btn" id="resetQuedasMini">🔄 Zerar quedas</button></div>
 </div>
 <div id="infoPanels" class="hide">
-<div class="panel score"><div><span class="subscore">VOCÊ + PARCEIRO</span><strong id="games0">0</strong><span class="subscore">jogos vencidos na queda</span></div><div><span class="subscore">ADVERSÁRIOS</span><strong id="games1">0</strong><span class="subscore">jogos vencidos na queda</span></div></div>
-<div class="panel" id="scoreboardPanel"><b>Placar dos jogos da queda</b><div class="scoreboard-wrap"><table class="scoreboard"><thead><tr><th>Jogo</th><th>Sua dupla</th><th>Adversários</th><th>Situação</th></tr></thead><tbody id="scoreRows"></tbody></table></div><p class="muted" id="fallStatus">Queda: 0 × 0 jogos</p><p class="muted" id="handsHistory">Mãos deste jogo: —</p><p class="muted" id="partnerTelemetry">Malícia do parceiro: —</p></div>
-<div class="row"><span class="tag" id="gameNo">Jogo 1 de 3</span><span class="tag" id="handNo">Mão 1</span><span class="tag" id="stake">Valendo 2 pontos</span></div>
+<div class="panel score"><div><span class="subscore">VOCÊ + PARCEIRO</span><strong id="games0">0</strong><span class="subscore">jogos vencidos (2 = +1 queda)</span></div><div><span class="subscore">ADVERSÁRIOS</span><strong id="games1">0</strong><span class="subscore">jogos vencidos (2 = +1 queda)</span></div></div>
+<div class="panel" id="scoreboardPanel"><b>Placar dos jogos</b><div class="scoreboard-wrap"><table class="scoreboard"><thead><tr><th>Jogo</th><th>Sua dupla</th><th>Adversários</th><th>Situação</th></tr></thead><tbody id="scoreRows"></tbody></table></div><p class="muted" id="fallStatus">Jogos: 0 × 0 • Quedas: 0 × 0</p><p class="muted" id="handsHistory">Mãos deste jogo: —</p><p class="muted" id="partnerTelemetry">Malícia do parceiro: —</p></div>
+<div class="row"><span class="tag" id="gameNo">Jogo 1</span><span class="tag" id="handNo">Mão 1</span><span class="tag" id="stake">Valendo 2 pontos</span></div>
 </div>
 <div class="table">
+<div class="turn-order-bar" id="turnOrderBar">Sequência (direita): Você → Adversário 1 → Parceiro → Adversário 2 → Você</div>
 <div class="spectacle-layer" aria-hidden="true"><div id="spectacleBox" class="spectacle-box"><div class="spectacle-stars"><span>✦</span><span>★</span><span>✦</span><span>★</span></div><div id="spectacleText" class="spectacle-text"></div></div></div>
 <div class="seats"><div class="seat" id="seat2">Parceiro</div><div class="seat" id="seat3">Adversário 2</div><div class="seat" id="seat0">Você</div><div class="seat" id="seat1">Adversário 1</div></div><div class="team-points"><div class="team-point"><span>Você + parceiro</span><strong id="tableScore0">0 pontos</strong><span class="beans" id="beans0"></span></div><div class="team-point"><span>Adversários</span><strong id="tableScore1">0 pontos</strong><span class="beans" id="beans1"></span></div></div><div class="center"><div style="text-align:center"><small>MESA • VAZA <span id="trickNo">1</span></small><div class="played" id="played"></div></div></div><div id="progress"></div><div id="message">Sua vez!</div></div>
 <div class="panel"><b>Sua mão</b><div class="hand" id="hand"></div><div class="actions" id="cardActions"></div></div>
@@ -120,13 +123,13 @@
 </section>
 </main>
 
-<div id="endConfirmBackdrop" class="confirm-backdrop hide" role="dialog" aria-modal="true" aria-labelledby="endConfirmTitle">
+<div id="confirmBackdrop" class="confirm-backdrop hide" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="confirm-modal">
-    <h3 id="endConfirmTitle">Encerrar partida?</h3>
-    <p>Deseja realmente sair da partida atual?</p>
+    <h3 id="confirmTitle">Confirmar ação</h3>
+    <p id="confirmMessage">Deseja continuar?</p>
     <div class="row">
-      <button type="button" class="red" id="confirmEndYes">Sim</button>
-      <button type="button" class="secondary" id="confirmEndNo">Cancela</button>
+      <button type="button" class="red" id="confirmYes">Sim</button>
+      <button type="button" class="secondary" id="confirmNo">Cancela</button>
     </div>
   </div>
 </div>
@@ -141,6 +144,10 @@ const LEVELS=[2,4,8,12];
 const CALLS=['TRUCO','SEIS','NOVE'];
 const TEAM_NAMES=['Sua dupla','Adversários'];
 const PLAYER_NAMES=['Você','Adversário 1','Parceiro','Adversário 2'];
+/* Ordem estrita no sentido anti-horário (pela direita): 0 -> 1 -> 2 -> 3 -> 0 */
+const NEXT_SEAT={0:1, 1:2, 2:3, 3:0};
+const nextSeat=p=>NEXT_SEAT[p]??((p+1)%4);
+
 const VOICE_SLOTS=[
   {id:'truco', label:'Truco ladrão'},
   {id:'seis', label:'Toma seis'},
@@ -151,13 +158,53 @@ const VOICE_SLOTS=[
 ];
 const STORAGE_KEY='trucoMineiroPerPlayerVoicesV1';
 const PARTNER_MEMORY_KEY='trucoMineiroPartnerMaliciaV1';
-const MATCH_STATE_KEY='trucoMineiroSavedMatchV1';
+const MATCH_STATE_KEY='trucoMineiroSavedMatchV2';
+const QUEDAS_KEY='trucoMineiroQuedasV1';
 
-let G=null, aiTimer=null, spectacleTimer=null, audioCtx=null, soundEnabled=true;
+let G=null, aiTimer=null, scheduledSeat=null, spectacleTimer=null, audioCtx=null, soundEnabled=true;
+let quedas=[0,0];
 let customVoicesByPlayer={0:{},1:{},2:{},3:{}}, selectedStudioPlayer=0;
 let mediaRecorder=null, recChunks=[], activeRecSlot=null, previewAudio=null;
 let recognition=null, isListening=false, previousSectionId='setup';
-let endModalOpen=false, disabledForModal=[];
+let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
+
+/* ============ QUEDAS (2 JOGOS = 1 QUEDA; ZERA JOGOS) ============ */
+function loadQuedas(){
+  try{
+    const raw=localStorage.getItem(QUEDAS_KEY);
+    if(!raw) return [0,0];
+    const p=JSON.parse(raw);
+    if(Array.isArray(p) && p.length===2){
+      return [Math.max(0, Number(p[0])||0), Math.max(0, Number(p[1])||0)];
+    }
+  }catch(e){}
+  return [0,0];
+}
+
+function saveQuedas(){
+  try{
+    localStorage.setItem(QUEDAS_KEY, JSON.stringify(quedas));
+  }catch(e){}
+  updateQuedasDisplay();
+}
+
+function updateQuedasDisplay(){
+  if($('setupQuedasSummary')){
+    $('setupQuedasSummary').textContent=`🏆 Quedas: ${quedas[0]} × ${quedas[1]}`;
+  }
+  if($('miniQueda')){
+    $('miniQueda').textContent=`Queda: ${quedas[0]} × ${quedas[1]}`;
+  }
+}
+
+function resetQuedasNow(){
+  quedas=[0,0];
+  saveQuedas();
+  if(G){
+    render();
+    say('Número de quedas zerado.', true, false, 'alert');
+  }
+}
 
 /* ============ MEMÓRIA DE MALANDRAGENS DO PARCEIRO ============ */
 function defaultPartnerMemory(){
@@ -254,7 +301,7 @@ function learnFromHandOutcome(winnerTeam, reason, handCtx){
   savePartnerMemory();
 }
 
-/* ============ PERSISTÊNCIA DA PARTIDA (QUEDA, JOGO E MÃO) ============ */
+/* ============ PERSISTÊNCIA DA PARTIDA (PONTOS, JOGOS E MÃO) ============ */
 function persistMatchState(){
   try{
     if(!G){
@@ -377,8 +424,7 @@ function resumeSavedMatchIfAvailable(){
     return true;
   }
   if(G.handOver){
-    clearAllTimers();
-    aiTimer = setTimeout(()=>{ if(G && !G.matchOver && G.handOver) deal(); }, getPauseMs()+400);
+    scheduleAiStep(()=>{ if(G && !G.matchOver && G.handOver) deal(); }, getPauseMs()+400, null);
     return true;
   }
   if(G.pendingMao10 || G.pendingPartnerEscapeConfirm){
@@ -386,20 +432,20 @@ function resumeSavedMatchIfAvailable(){
   }
   if(G.pendingLevel !== null){
     if(G.pendingRaiser === 0){
-      clearAllTimers();
-      aiTimer = setTimeout(()=>aiRespondToRaise(1), getPauseMs());
+      scheduleAiStep(()=>aiRespondToRaise(1), getPauseMs(), null);
     }
     return true;
   }
-  if(G.turn !== 0){
-    aiPlay();
-  }
+  ensureAiTurnRuns();
   return true;
 }
 
-function openEndConfirmModal(){
-  if(endModalOpen) return;
-  endModalOpen=true;
+function openConfirmModal(title, message, onYes){
+  if(confirmModalOpen) return;
+  confirmModalOpen=true;
+  pendingConfirmAction=onYes;
+  $('confirmTitle').textContent=title;
+  $('confirmMessage').textContent=message;
   disabledForModal=[];
   document.querySelectorAll('#appRoot button, #appRoot select, #appRoot input, #appRoot textarea').forEach(el=>{
     if(!el.disabled){
@@ -407,30 +453,39 @@ function openEndConfirmModal(){
       disabledForModal.push(el);
     }
   });
-  $('endConfirmBackdrop').classList.remove('hide');
-  $('confirmEndNo').focus();
+  $('confirmBackdrop').classList.remove('hide');
+  $('confirmNo').focus();
 }
 
-function closeEndConfirmModal(){
-  if(!endModalOpen) return;
-  endModalOpen=false;
-  $('endConfirmBackdrop').classList.add('hide');
+function closeConfirmModal(){
+  if(!confirmModalOpen) return;
+  confirmModalOpen=false;
+  pendingConfirmAction=null;
+  $('confirmBackdrop').classList.add('hide');
   disabledForModal.forEach(el=>{
     el.disabled=false;
   });
   disabledForModal=[];
-  if(G) render();
+  if(G) { render(); ensureAiTurnRuns(); }
 }
 
-function executeEndGame(){
-  if(endModalOpen){
-    endModalOpen=false;
-    $('endConfirmBackdrop').classList.add('hide');
+function acceptConfirmModal(){
+  const fn=pendingConfirmAction;
+  if(confirmModalOpen){
+    confirmModalOpen=false;
+    pendingConfirmAction=null;
+    $('confirmBackdrop').classList.add('hide');
     disabledForModal.forEach(el=>{
       el.disabled=false;
     });
     disabledForModal=[];
   }
+  if(typeof fn==='function') fn();
+  if(G) { render(); ensureAiTurnRuns(); }
+}
+
+function executeEndGame(){
+  if(confirmModalOpen) closeConfirmModal();
   clearAllTimers();
   clearTimeout(spectacleTimer);
   if(recognition && isListening){try{recognition.stop();}catch(e){}}
@@ -439,6 +494,7 @@ function executeEndGame(){
   clearSavedMatchState();
   $('game').classList.add('hide');
   $('setup').classList.remove('hide');
+  updateQuedasDisplay();
 }
 
 function getPauseMs(){
@@ -447,6 +503,25 @@ function getPauseMs(){
 }
 function clearAllTimers(){
   clearTimeout(aiTimer);
+  aiTimer=null;
+  scheduledSeat=null;
+}
+function scheduleAiStep(fn, delayMs, seatTag=null){
+  clearAllTimers();
+  scheduledSeat=seatTag;
+  aiTimer=setTimeout(()=>{
+    aiTimer=null;
+    scheduledSeat=null;
+    if(!G || G.matchOver || confirmModalOpen) return;
+    fn();
+  }, Math.max(50, delayMs));
+}
+function ensureAiTurnRuns(){
+  if(!G || G.handOver || G.matchOver || G.resolvingTrick || confirmModalOpen) return;
+  if(G.pendingLevel !== null || G.pendingMao10 || G.pendingPartnerEscapeConfirm) return;
+  if(G.turn === 0 || G.plays.length >= 4) return;
+  if(aiTimer !== null && scheduledSeat === G.turn) return;
+  aiPlay();
 }
 function pickRandom(arr){
   return arr[Math.floor(Math.random()*arr.length)];
@@ -824,8 +899,8 @@ function triggerShoutAudio(shoutKey, playerIdx=0){
 
 /* ============ COMANDOS POR VOZ (MICROFONE) ============ */
 function startVoiceCommand(){
-  if(endModalOpen || !G || G.matchOver){
-    if(endModalOpen) return;
+  if(confirmModalOpen || !G || G.matchOver){
+    if(confirmModalOpen) return;
     setStatusMsg('Inicie uma partida para usar comandos de voz.', false);
     return;
   }
@@ -876,7 +951,7 @@ function updateMicButton(){
 }
 
 function handleSpokenCommand(raw){
-  if(!G || !raw || endModalOpen) return;
+  if(!G || !raw || confirmModalOpen) return;
   const txt=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 
   if(/\b(to fora|fora|corri|correr|vou nao|nao vou|desisto|passo)\b/.test(txt)){
@@ -1046,7 +1121,7 @@ function deal(){
   G.handTelemetry=createHandTelemetry();
   const d=makeDeck();
   for(let i=0;i<3;i++) for(let p=0;p<4;p++) G.players[p].push(d.pop());
-  G.handStarter=(G.dealer+1)%4;
+  G.handStarter=nextSeat(G.dealer);
   G.turn=-1; G.leadPlayer=G.handStarter;
   persistMatchState();
   handleMao10Offer();
@@ -1068,14 +1143,13 @@ function handleMao10Offer(){
   }
   say('Adversários em 10 pontos decidindo...', true, true, 'alert');
   render();
-  aiTimer=setTimeout(()=>{
-    if(!G || G.matchOver) return;
+  scheduleAiStep(()=>{
     const aiYes = aiWantsMao10();
     if(aiYes){
       say('Adversários jogam mão de 10 (4 pts).', true, true, 'truco');
       G.maoDe10=true; G.stake=4;
       persistMatchState();
-      aiTimer=setTimeout(()=>startNormalHand(), getPauseMs());
+      scheduleAiStep(()=>startNormalHand(), getPauseMs(), null);
     } else {
       const decider = pickRandom([1,3]);
       const runShout = pickRandom(['Tô fora!', 'Vou não!']);
@@ -1083,7 +1157,7 @@ function handleMao10Offer(){
       triggerShoutAudio(runKey, decider);
       say(`${runShout} ${PLAYER_NAMES[decider]} correu da mão de 10 (+2 pts).`, true, false, 'run');
       G.score[0]+=2;
-      G.dealer=(G.dealer+1)%4;
+      G.dealer=nextSeat(G.dealer);
       if(G.score[0]>=12){
         G.handOver=true;
         checkGame(0);
@@ -1092,9 +1166,9 @@ function handleMao10Offer(){
       }
       G.handOver=true;
       render();
-      aiTimer=setTimeout(()=>{ if(G && !G.matchOver && G.handOver) deal(); }, getPauseMs()+400);
+      scheduleAiStep(()=>{ if(G && !G.matchOver && G.handOver) deal(); }, getPauseMs()+400, null);
     }
-  }, getPauseMs());
+  }, getPauseMs(), null);
 }
 
 function resolveMao10(humanYes){
@@ -1107,7 +1181,7 @@ function resolveMao10(humanYes){
     say('Mão de 10 aceita (4 pts).', true, true, 'truco');
     G.maoDe10=true; G.stake=4;
     render();
-    aiTimer=setTimeout(()=>startNormalHand(), getPauseMs());
+    scheduleAiStep(()=>startNormalHand(), getPauseMs(), null);
     return;
   }
   const runShout = pickRandom(['Tô fora!', 'Vou não!']);
@@ -1115,7 +1189,7 @@ function resolveMao10(humanYes){
   triggerShoutAudio(runKey, 0);
   say(`${runShout} ${getSeatDisplayName(0)} correu da mão de 10 (+2 pts adversários).`, true, false, 'run');
   G.score[1]+=2;
-  G.dealer=(G.dealer+1)%4;
+  G.dealer=nextSeat(G.dealer);
   if(G.score[1]>=12){
     G.handOver=true;
     checkGame(1);
@@ -1124,23 +1198,23 @@ function resolveMao10(humanYes){
   }
   G.handOver=true;
   render();
-  aiTimer=setTimeout(()=>{ if(G && !G.matchOver && G.handOver) deal(); }, getPauseMs()+400);
+  scheduleAiStep(()=>{ if(G && !G.matchOver && G.handOver) deal(); }, getPauseMs()+400, null);
 }
 
 function startNormalHand(){
   if(!G || G.matchOver) return;
-  G.handStarter=(G.dealer+1)%4;
+  G.handStarter=nextSeat(G.dealer);
   G.leadPlayer=G.handStarter;
   G.turn=G.handStarter;
   const starterName = getSeatDisplayName(G.turn);
   if(G.maoDe10){
-    say(`Mão de 10 (4 pts). Mão: ${starterName}.`, true, true, 'alert');
+    say(`Mão de 10 (4 pts). Sai: ${starterName}.`, true, true, 'alert');
   } else {
     G.stake=2;
-    say(`Nova mão (2 pts). Mão: ${starterName}.`, true, false, 'card');
+    say(`Nova mão (2 pts). Sai: ${starterName}.`, true, false, 'card');
   }
   render();
-  if(G.turn!==0) aiPlay();
+  ensureAiTurnRuns();
 }
 
 function aiWantsMao10(){
@@ -1164,18 +1238,24 @@ function render(){
 if(G.gameHistory&&G.game<=3&&!G.gameHistory[G.game-1])G.gameHistory[G.game-1]={score:[...G.score],winner:null};
 $('games0').textContent=G.games[0];$('games1').textContent=G.games[1];
 $('tableScore0').textContent=G.score[0]+' pontos';$('tableScore1').textContent=G.score[1]+' pontos';
-$('miniQueda').textContent=`Queda: ${G.games[0]} × ${G.games[1]}`;
-$('miniJogo').textContent=`Jogo ${G.game} de 3`;
+$('miniQueda').textContent=`Queda: ${quedas[0]} × ${quedas[1]}`;
+$('miniJogo').textContent=`Jogos: ${G.games[0]} × ${G.games[1]}`;
 $('miniStake').textContent=G.maoDe10?'Mão de 10 · 4 pts':`Vale ${G.stake} pt${G.stake===1?'':'s'}`;
 $('beans0').innerHTML=beansHTML(Math.floor(G.score[0]/2));
 $('beans1').innerHTML=beansHTML(Math.floor(G.score[1]/2));
 renderScoreboard();
 renderHandsHistory();
 updatePartnerMaliceUI();
-$('gameNo').textContent=`Jogo ${G.game} de 3`;
+updateQuedasDisplay();
+$('gameNo').textContent=`Jogo ${G.game}`;
 $('handNo').textContent=`Mão ${G.hand}`;
 $('stake').textContent=G.maoDe10?'🃏 Mão de 10 · 4 pts':`Valendo ${G.stake} ponto${G.stake===1?'':'s'}`;
-$('trickNo').textContent=Math.min(G.trickNo+1,3);
+const activeTrickDisplay = G.handOver ? Math.max(1, G.trickNo) : Math.min(G.trickNo+1, 3);
+$('trickNo').textContent=activeTrickDisplay;
+if($('turnOrderBar')){
+  const n0=getSeatDisplayName(0);
+  $('turnOrderBar').textContent=`Sequência (direita): ${n0} → Adversário 1 → Parceiro → Adversário 2 → ${n0}`;
+}
 if(G.pendingLevel!==null||G.pendingMao10||G.resolvingTrick){for(let p=0;p<4;p++)$('seat'+p).classList.remove('active');}
 else{for(let p=0;p<4;p++)$('seat'+p).classList.toggle('active',!G.handOver&&G.turn===p);}
 $('played').innerHTML=G.plays.map(x=>`<div style="text-align:center"><small>${getSeatDisplayName(x.p)}</small>${x.encoberta?cardBackHTML():htmlCard(x.c)}</div>`).join('');
@@ -1313,17 +1393,16 @@ reraiseBtn.onclick=()=>reraise(0);
 b.appendChild(reraiseBtn);
 }}
 
-/* ============ SEQUÊNCIA DE JOGADAS (DIREITA / SENTIDO ANTI-HORÁRIO: 0 -> 1 -> 2 -> 3) ============ */
+/* ============ SEQUÊNCIA DE JOGADAS (DIREITA / SENTIDO ANTI-HORÁRIO: 0 -> 1 -> 2 -> 3 -> 0) ============ */
 function play(index){
-if(endModalOpen||G.turn!==0||G.handOver||G.resolvingTrick||G.pendingLevel!==null||G.pendingMao10||!G.players[0][index])return;
+if(confirmModalOpen||G.turn!==0||G.handOver||G.resolvingTrick||G.pendingLevel!==null||G.pendingMao10||!G.players[0][index])return;
 ensureAudio();
 G.justAccepted=false;
 const isEnc=G.encobertaMode&&G.trickNo>=1;
 if(isEnc && G.handTelemetry) G.handTelemetry.team0EncobertaCount += 1;
 const c=G.players[0].splice(index,1)[0];
 G.encobertaMode=false;
-put(0,c,isEnc);
-if(!G.handOver&&!G.resolvingTrick&&G.turn!==0&&G.plays.length<4&&G.pendingLevel===null)aiPlay();}
+put(0,c,isEnc);}
 
 function put(p,c,encoberta){
   if(p===2 && encoberta && G.handTelemetry) G.handTelemetry.team0EncobertaCount += 1;
@@ -1335,13 +1414,14 @@ function put(p,c,encoberta){
     G.resolvingTrick=true;
     say(callout, true, isManilha, sfx);
     render();
-    clearAllTimers();
-    aiTimer=setTimeout(resolveTrick, getPauseMs());
+    scheduleAiStep(resolveTrick, getPauseMs(), 'resolve');
   } else {
-    G.turn=(p+1)%4;
-    const nextHint = G.turn===0 ? ' Sua vez.' : '';
+    const afterSeat = nextSeat(p);
+    G.turn = afterSeat;
+    const nextHint = G.turn===0 ? ' Sua vez.' : ` Vez de ${getSeatDisplayName(G.turn)}.`;
     say(callout + nextHint, true, isManilha, sfx);
     render();
+    ensureAiTurnRuns();
   }
 }
 
@@ -1372,9 +1452,8 @@ G.trickHighStrength.push(trickTopCard ? {p:trickTopCard.p, team:trickTopCard.p%2
 
 const vazaNum = G.trickNo+1;
 const vazaMsg = winner<0
-  ? `${vazaNum}ª vaza empatada (mão: ${getSeatDisplayName(G.handStarter)}).`
+  ? `${vazaNum}ª vaza empatada (sai ${getSeatDisplayName(G.handStarter)}).`
   : `${vazaNum}ª vaza: ${TEAM_NAMES[winner]} (sai ${getSeatDisplayName(G.leadPlayer)}).`;
-say(vazaMsg, true, winner===0, winner===0?'win':'alert');
 G.plays=[];G.trickNo++;
 
 const t1=G.trickWins[0], t2=G.trickWins[1], t3=G.trickWins[2];
@@ -1399,16 +1478,16 @@ if(G.trickNo===3 && handWinner===null){
   }
 }
 
+say(vazaMsg, true, winner===0, winner===0?'win':'alert');
+
 if(handWinner!==null){
   render();
-  clearAllTimers();
-  aiTimer=setTimeout(()=>finishHand(handWinner, 'tricks'), getPauseMs());
+  scheduleAiStep(()=>finishHand(handWinner, 'tricks'), getPauseMs(), 'finish');
   return;
 }
 G.turn=G.leadPlayer;
 render();
-clearAllTimers();
-aiTimer=setTimeout(()=>{
+scheduleAiStep(()=>{
   if(!G || G.handOver) return;
   if(G.turn===0){
     say(`${G.trickNo+1}ª vaza: sua vez.`, true, false, null);
@@ -1416,7 +1495,7 @@ aiTimer=setTimeout(()=>{
   } else {
     aiPlay();
   }
-}, getPauseMs());
+}, getPauseMs(), G.turn);
 }
 
 function finishHand(w, reason='tricks'){
@@ -1430,7 +1509,7 @@ if(G.handTelemetry && !G.handTelemetry.settled){
 const msg = `${TEAM_NAMES[w]} ${teamVerb(w)} a mão (+${G.stake} pts).`;
 say(msg, true, true, w===0?'win':'alert');
 checkGame(w);
-G.dealer=(G.dealer+1)%4;
+G.dealer=nextSeat(G.dealer);
 render();
 }
 
@@ -1449,7 +1528,7 @@ function shoutPhraseForLevel(level){
 }
 
 function humanProposeRaise(){
-if(endModalOpen||G.turn!==0||G.handOver||G.resolvingTrick||G.pendingLevel!==null||G.maoDe10||G.stakeLevel>=3||G.justAccepted||G.lastProposer===0)return;
+if(confirmModalOpen||G.turn!==0||G.handOver||G.resolvingTrick||G.pendingLevel!==null||G.maoDe10||G.stakeLevel>=3||G.justAccepted||G.lastProposer===0)return;
 ensureAudio();
 G.encobertaMode=false;
 proposeRaise(0);}
@@ -1469,8 +1548,7 @@ triggerShoutAudio(shout.key, player);
 say(`${shout.display} (${getSeatDisplayName(player)})`, true, true, 'truco');
 render();
 if(G.pendingRaiser===0){
-  clearAllTimers();
-  aiTimer=setTimeout(()=>aiRespondToRaise(1), getPauseMs());
+  scheduleAiStep(()=>aiRespondToRaise(1), getPauseMs(), 'respond');
 }
 else{showHumanRaiseResponse();}
 return true;}
@@ -1487,7 +1565,7 @@ triggerShoutAudio('aceito', responderPlayer);
 say(`${TEAM_NAMES[responderTeam]} aceitou (${G.stake} pts).`, true, false, 'win');
 G.turn=player;
 render();
-if(player!==0)aiPlay();}
+ensureAiTurnRuns();}
 
 function runFromRaise(responderTeam, reason='run'){
 const responderPlayer = responderTeam===0 ? 0 : pickRandom([1,3]);
@@ -1506,7 +1584,7 @@ if(G.handTelemetry && !G.handTelemetry.settled){
   learnFromHandOutcome(winner, learnReason, G.handTelemetry);
 }
 checkGame(winner);
-G.dealer=(G.dealer+1)%4;
+G.dealer=nextSeat(G.dealer);
 render();}
 
 function reraise(team){
@@ -1524,13 +1602,12 @@ triggerShoutAudio(shout.key, raiserPlayer);
 say(`${shout.display} (${getSeatDisplayName(raiserPlayer)})`, true, true, 'truco');
 render();
 if(team===0){
-  clearAllTimers();
-  aiTimer=setTimeout(()=>aiRespondToRaise(1), getPauseMs());
+  scheduleAiStep(()=>aiRespondToRaise(1), getPauseMs(), 'respond');
 }
 else{showHumanRaiseResponse();}}
 
 function confirmPartnerEscapeDecision(humanConfirmsRun){
-if(endModalOpen||!G||G.handOver||G.pendingLevel===null||!G.pendingPartnerEscapeConfirm)return;
+if(confirmModalOpen||!G||G.handOver||G.pendingLevel===null||!G.pendingPartnerEscapeConfirm)return;
 ensureAudio();
 G.pendingPartnerEscapeConfirm=false;
 if(humanConfirmsRun){
@@ -1538,22 +1615,21 @@ if(humanConfirmsRun){
   const runKey = runShout.startsWith('Vou') ? 'vou_nao' : 'fora';
   triggerShoutAudio(runKey, 2);
   say(`${runShout.toUpperCase()} Você confirmou a fuga.`, true, false, 'run');
-  aiTimer=setTimeout(()=>runFromRaise(0, 'run_by_team0'), Math.max(500, Math.round(getPauseMs()*0.6)));
+  scheduleAiStep(()=>runFromRaise(0, 'run_by_team0'), Math.max(500, Math.round(getPauseMs()*0.6)), 'run');
 } else {
   triggerShoutAudio('aceito', 0);
   say(`Você segurou o pedido (${valueOf(G.pendingLevel)} pts)!`, true, true, 'truco');
-  aiTimer=setTimeout(()=>acceptRaise(0), Math.max(500, Math.round(getPauseMs()*0.6)));
+  scheduleAiStep(()=>acceptRaise(0), Math.max(500, Math.round(getPauseMs()*0.6)), 'accept');
 }
 }
 
 function humanTryRun(responderTeam){
-if(endModalOpen||!G||G.handOver||G.pendingLevel===null)return;
+if(confirmModalOpen||!G||G.handOver||G.pendingLevel===null)return;
 ensureAudio();
 G.pendingRunDecision=true;
 say('Consultando o parceiro...', true, false, 'alert');
 render();
-clearAllTimers();
-aiTimer=setTimeout(()=>{
+scheduleAiStep(()=>{
 if(!G||G.handOver||G.pendingLevel===null){if(G)G.pendingRunDecision=false;return;}
 const partnerRuns=aiPartnerRunDecision();
 G.pendingRunDecision=false;
@@ -1568,9 +1644,9 @@ if(partnerRuns){
 else{
   triggerShoutAudio('aceito', 2);
   say(`Parceiro segurou (${valueOf(G.pendingLevel)} pts).`, true, true, 'truco');
-  aiTimer=setTimeout(()=>acceptRaise(responderTeam), Math.max(600, Math.round(getPauseMs()*0.7)));
+  scheduleAiStep(()=>acceptRaise(responderTeam), Math.max(600, Math.round(getPauseMs()*0.7)), 'accept');
 }
-}, getPauseMs());}
+}, getPauseMs(), 'consult');}
 
 function aiPartnerRunDecision(){
 const hand=G.players[2]||[];
@@ -1608,7 +1684,7 @@ return Math.random()<Math.min(.88,Math.max(0.03,base+bonus));}
 
 function aiRespondToRaise(responderTeam){
 if(!G||G.handOver||G.pendingLevel===null||G.pendingRaiser===responderTeam)return;
-const hand=G.players[1].concat(G.players[3]);
+const hand = responderTeam===0 ? G.players[0].concat(G.players[2]) : G.players[1].concat(G.players[3]);
 const manilhas=hand.filter(c=>strength(c)>=100).length;
 const highCommons=hand.filter(c=>strength(c)>=8&&strength(c)<100).length;
 const diff=G.difficulty;
@@ -1636,12 +1712,12 @@ else acceptRaise(responderTeam);}
 function showHumanRaiseResponse(){render();}
 
 function aiPlay(){
-if(!G||G.handOver||G.resolvingTrick||G.turn===0||G.plays.length>=4)return;
-if(G.pendingLevel!==null||G.pendingMao10)return;
+if(!G||G.handOver||G.matchOver||G.resolvingTrick||G.turn===0||G.plays.length>=4)return;
+if(G.pendingLevel!==null||G.pendingMao10||G.pendingPartnerEscapeConfirm)return;
+const expectedSeat=G.turn;
+scheduleAiStep(()=>{
+if(!G||G.handOver||G.matchOver||G.resolvingTrick||G.turn!==expectedSeat||G.turn===0||G.plays.length>=4||G.pendingLevel!==null||G.pendingMao10||G.pendingPartnerEscapeConfirm)return;
 const p=G.turn;
-clearAllTimers();
-aiTimer=setTimeout(()=>{
-if(!G||G.handOver||G.resolvingTrick||G.turn!==p||G.plays.length>=4||G.pendingLevel!==null||G.pendingMao10)return;
 const hand=G.players[p];
 if(!hand || hand.length===0)return;
 if(!G.justAccepted&&!G.maoDe10&&G.stakeLevel<3&&G.lastProposer!==p%2){
@@ -1649,7 +1725,7 @@ if(evaluateAiRaise(hand,p%2)){proposeRaise(p);return;}
 }
 G.justAccepted=false;
 if(G.trickNo>=1&&G.difficulty!=='easy'&&G.plays.length>0){
-const partnerPos=(p===1)?3:1;
+const partnerPos=(p+2)%4;
 const partnerPlay=G.plays.find(x=>x.p===partnerPos&&!x.encoberta);
 if(partnerPlay){
 const faceUp=G.plays.filter(x=>!x.encoberta);
@@ -1659,7 +1735,6 @@ if(strength(partnerPlay.c)===faceMax&&Math.random()<encChance){
 const weakestIdx=hand.reduce((best,c,i)=>strength(c)<strength(hand[best])?i:best,0);
 const c=hand.splice(weakestIdx,1)[0];
 put(p,c,true);
-if(!G.handOver&&!G.resolvingTrick&&G.turn!==0&&G.plays.length<4&&G.pendingLevel===null)aiPlay();
 return;
 }}}
 let idx;
@@ -1674,19 +1749,24 @@ let choice=ordered[0];
 if(!partnerWinning){const winning=ordered.find(x=>x.v>currentMax);if(winning)choice=winning;}
 idx=choice.i;}
 const c=hand.splice(idx,1)[0];put(p,c,false);
-if(!G.handOver&&!G.resolvingTrick&&G.turn!==0&&G.plays.length<4&&G.pendingLevel===null)aiPlay();
-}, getPauseMs());}
+}, getPauseMs(), expectedSeat);}
 
 function checkGame(w){
 if(G.score[w]>=12){
-G.gameHistory[G.game-1]={score:[...G.score],winner:w};
+const finishedGameIdx = Math.min(2, G.game - 1);
+G.gameHistory[finishedGameIdx]={score:[...G.score],winner:w};
 G.games[w]++;
 const gMsg = `Jogo ${G.game}: ${TEAM_NAMES[w]} venceu.`;
 say(gMsg, true, true, w===0?'win':'alert');
 if(G.games[w]>=2){
-  G.matchOver=true;
-  clearSavedMatchState();
-  say(`Fim de partida: ${TEAM_NAMES[w]} venceu a queda.`, true, true, w===0?'win':'alert');
+  quedas[w]++;
+  saveQuedas();
+  G.games=[0,0];
+  G.score=[0,0];
+  G.game=1;
+  G.gameHistory=[null,null,null];
+  G.handsLog=[];
+  say(`Queda para ${TEAM_NAMES[w]}! Jogos zerados e novo jogo iniciado.`, true, true, w===0?'win':'alert');
 }else{
   G.game++;G.score=[0,0];
   say(`Jogo ${G.game} iniciado.`, true, false, 'alert');
@@ -1705,10 +1785,14 @@ function openVoiceStudio(fromSec){
   $('voiceStudio').classList.remove('hide');
 }
 
-function renderScoreboard(){const rows=[];for(let i=0;i<3;i++){const h=G.gameHistory[i];let a='—',b='—',st='Aguardando';if(h){a=h.score[0];b=h.score[1];st=h.winner===0?'Vitória sua dupla':h.winner===1?'Vitória adversários':(i===G.game-1?'Em andamento':'Aguardando');}if(i===G.game-1&&!G.matchOver){a=G.score[0];b=G.score[1];st='Em andamento';}rows.push(`<tr><td>Jogo ${i+1}</td><td>${a}</td><td>${b}</td><td class="status">${st}</td></tr>`);}$('scoreRows').innerHTML=rows.join('');$('fallStatus').textContent=`Queda: sua dupla ${G.games[0]} × ${G.games[1]} adversários (vence quem ganhar 2 jogos)`;}
+function renderScoreboard(){const rows=[];for(let i=0;i<3;i++){const h=G.gameHistory[i];let a='—',b='—',st='Aguardando';if(h){a=h.score[0];b=h.score[1];st=h.winner===0?'Vitória sua dupla':h.winner===1?'Vitória adversários':(i===G.game-1?'Em andamento':'Aguardando');}if(i===G.game-1&&!G.matchOver){a=G.score[0];b=G.score[1];st='Em andamento';}rows.push(`<tr><td>Jogo ${i+1}</td><td>${a}</td><td>${b}</td><td class="status">${st}</td></tr>`);}$('scoreRows').innerHTML=rows.join('');$('fallStatus').textContent=`Jogos: sua dupla ${G.games[0]} × ${G.games[1]} adversários (2 jogos = 1 queda) • Quedas: ${quedas[0]} × ${quedas[1]}`;}
 
+quedas = loadQuedas();
+updateQuedasDisplay();
 loadCustomVoices();
 updatePartnerMaliceUI();
+$('resetQuedasSetup').onclick=()=>openConfirmModal('Zerar quedas?', 'Deseja zerar o placar de quedas (0 × 0)?', resetQuedasNow);
+$('resetQuedasMini').onclick=()=>openConfirmModal('Zerar quedas?', 'Deseja zerar o placar de quedas (0 × 0)?', resetQuedasNow);
 $('resetPartnerMalice').onclick=()=>{
   partnerMemory = defaultPartnerMemory();
   savePartnerMemory();
@@ -1729,6 +1813,7 @@ $('closeVoiceStudio').onclick=()=>{
   if(mediaRecorder && mediaRecorder.state==='recording') mediaRecorder.stop();
   $('voiceStudio').classList.add('hide');
   $(previousSectionId).classList.remove('hide');
+  if(previousSectionId==='game') ensureAiTurnRuns();
 };
 $('clearSeatRecordings').onclick=()=>{
   customVoicesByPlayer[selectedStudioPlayer]={};
@@ -1769,10 +1854,10 @@ $('endGame').onclick=()=>{
     executeEndGame();
     return;
   }
-  openEndConfirmModal();
+  openConfirmModal('Encerrar partida?', 'Deseja realmente sair da partida atual?', executeEndGame);
 };
-$('confirmEndYes').onclick=executeEndGame;
-$('confirmEndNo').onclick=closeEndConfirmModal;
+$('confirmYes').onclick=acceptConfirmModal;
+$('confirmNo').onclick=closeConfirmModal;
 $('toggleInfo').onclick=()=>{
 const isCurrentlyHidden=$('infoPanels').classList.contains('hide');
 $('infoPanels').classList.toggle('hide');
