@@ -6,7 +6,7 @@
 <style>
 :root{--gold:#f4d37b;--green:#12613f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#19764e,#062c1d);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}main{max-width:1100px;margin:auto;padding:6px}.panel{background:#062e21c9;border:1px solid #ffffff26;border-radius:15px;padding:12px;margin:8px 0;box-shadow:0 7px 22px #00170e55}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}label{display:block;color:#d5e8dc;font-size:.9rem;margin-bottom:5px}select,button{font:600 .95rem system-ui;border:0;border-radius:10px;padding:11px 13px}select{width:100%;background:#fff;color:#123d2b}button{background:var(--gold);color:#38280a;cursor:pointer}button.secondary{background:#e8f1eb;color:#123d2b}button.red{background:#ad3038;color:white}button:disabled{opacity:.45;cursor:not-allowed}
 
-/* ===== HUD COMPACTO (sem carta de espadas) ===== */
+/* ===== HUD COMPACTO ===== */
 .hud{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:5px 8px;border-radius:10px;background:#042419e6;border:1px solid #f4d37b4d;margin:4px 0;box-shadow:0 4px 12px rgba(0,0,0,.35);font-size:.78rem}
 .hud-quedas{display:flex;flex-direction:column;align-items:center;line-height:1.1}
 .hud-quedas small{font-size:.58rem;color:#cde0d4;letter-spacing:.5px}
@@ -19,7 +19,7 @@
 .hud-btns{display:flex;gap:4px}
 .hud-btns button{padding:4px 7px;font-size:.68rem;border-radius:6px;min-width:auto}
 
-/* ===== MESA COMPACTA EM CRUZ ===== */
+/* ===== MESA ===== */
 .table{position:relative;overflow:visible;background:radial-gradient(ellipse,#218455,#0b4b31);border:5px solid #70482b;border-radius:18px;padding:6px;box-shadow:inset 0 0 25px #001d12;margin:6px 0}
 .cross{display:grid;grid-template-columns:1fr 1.4fr 1fr;grid-template-rows:auto 1.3fr auto;grid-template-areas:"tl tc tr" "ml c mr" "bl bc br";gap:3px;min-height:280px}
 .seat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:1px;justify-content:center}
@@ -34,7 +34,7 @@
 .seat-label{padding:2px 6px;border-radius:6px;background:#052e20ad;font-size:.65rem;font-weight:700;color:#d5e8dc;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .seat-label.active{outline:2px solid var(--gold);color:var(--gold);background:#0b3a26}
 
-/* ===== LEQUE DE CARTAS DOS JOGADORES ===== */
+/* ===== LEQUE ===== */
 .seat-hand{position:relative;display:flex;justify-content:center;align-items:center;min-height:70px;width:100%;padding:2px 0}
 .seat-hand .card-stack{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:64px}
 .seat-hand .card-stack .card{position:absolute;top:0;left:50%}
@@ -48,7 +48,7 @@
 .seat-hand .card .suit-center{font-size:1.15rem}
 .seat-hand .card .art-box{inset:11px 8px}
 
-/* ===== VAZA CENTRAL ===== */
+/* ===== VAZA ===== */
 .center-cross{grid-area:c;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:6px;background:radial-gradient(circle,#1d6b47 0%,#0a3a25 100%);border-radius:50%/30%;border:2px dashed #ffffff33;min-height:130px}
 .center-cross .vaza{font-size:.62rem;opacity:.75;letter-spacing:1.5px;font-weight:700}
 .center-cross .played{display:flex;justify-content:center;align-items:flex-end;gap:0;flex-wrap:nowrap;min-height:120px;position:relative;width:100%;padding:0 4px}
@@ -81,7 +81,7 @@
 .card.card-back{background:radial-gradient(circle at center,#1d6b47 0%,#083522 100%);color:var(--gold);border:1.5px solid #d9b65c;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:3px}
 .card.card-back .back-svg{width:100%;height:100%;display:block}
 
-/* ===== MÃO DO JOGADOR ===== */
+/* ===== MÃO ===== */
 .hand-panel{padding:8px 10px}
 .hand{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:6px 0}
 .hand button{padding:0;background:none;flex:0 0 auto}
@@ -100,7 +100,7 @@
 #message.shout-glow{box-shadow:0 0 20px rgba(244,211,123,.7),0 0 40px rgba(255,89,100,.35);animation:pulseGlow .8s ease-out}
 @keyframes pulseGlow{0%{box-shadow:0 0 0 rgba(244,211,123,0)}30%{box-shadow:0 0 24px rgba(244,211,123,.85),0 0 48px rgba(255,89,100,.45)}100%{box-shadow:0 0 0 rgba(244,211,123,0)}}
 
-/* ===== TENTOS COM 4 DE ESPADAS GRANDE ===== */
+/* ===== TENTOS ===== */
 .tentos-box{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:4px 0;padding:6px 8px;border-radius:9px;background:#042419cc;border:1px solid #f4d37b44}
 .tentos-team{display:flex;align-items:center;gap:6px;min-width:0}
 .tentos-team.left{justify-content:flex-start;flex-direction:row}
@@ -112,7 +112,7 @@
 .tentos-points{font-size:.82rem;font-weight:900;color:var(--gold);white-space:nowrap}
 .tentos-vs{font-size:.7rem;color:#cde0d4;font-weight:700;padding:0 2px}
 
-/* ===== CARTA DE ESPADAS — GRANDE, AO LADO DOS PONTOS ===== */
+/* ===== ESPADAS ===== */
 .spade-big{width:48px;height:68px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .spade-big svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.65))}
 .spade-big.face-up svg{filter:drop-shadow(0 0 10px rgba(244,211,123,.9)) drop-shadow(0 0 20px rgba(255,89,100,.5)) drop-shadow(0 4px 8px rgba(0,0,0,.7));animation:spadeGlow 1.6s ease-in-out infinite alternate}
@@ -191,7 +191,7 @@ main.shake{animation:screenShake .6s ease-out}
 <main id="appRoot">
 <section id="setup" class="panel"><div class="brand"><h1 style="margin:0;font-size:1.3rem;color:var(--gold)">🃏 TRUCO MINEIRO</h1><small>Quatro jogadores • duas duplas</small></div><h2 style="margin:.4em 0">Nova partida</h2><div class="namebox"><label for="playerName">Seu nome (jogador)</label><input id="playerName" type="text" maxlength="30" placeholder="Digite seu nome" autocomplete="name"></div><div class="row"><div><label for="difficulty">Nível dos adversários</label><select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></div><div><label for="starting">Quem começa?</label><select id="starting"><option value="you">Você</option><option value="random">Aleatório</option></select></div><div><label for="pauseTime">Pausa entre jogadas (X)</label><select id="pauseTime"><option value="0.5">0,5 segundo (Rápido)</option><option value="1">1 segundo</option><option value="1.5" selected>1,5 segundos</option><option value="2">2 segundos</option><option value="3">3 segundos (Calmo)</option><option value="4">4 segundos</option></select></div></div><p class="muted">Cada jogo vai até 12 pontos; vencer 2 jogos soma 1 queda e zera os jogos.</p><div class="malice-box"><span id="setupQuedasSummary">🏆 Quedas: 0 × 0</span><button type="button" class="secondary" id="resetQuedasSetup">🔄 Zerar quedas</button></div><div class="malice-box"><span id="partnerMaliceSummary">🧠 Parceiro: carregando...</span><button type="button" class="secondary" id="resetPartnerMalice" style="padding:5px 9px;font-size:.76rem">Zerar aprendizado</button></div><div class="row" style="margin-top:10px"><button id="start">Começar partida</button><button class="secondary" id="showRules">Regras</button></div></section>
 
-<section id="rules" class="panel hide"><h2>Regras configuradas</h2><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>: jogar (4 pts) ou correr (+2 imediato aos adversários). Se ambas as duplas estiverem em 10, é obrigatório jogar.</li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar. O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, os adversários retomam a rodada.</li><li>Cada mão é decidida em até três vazas; quem vencer duas leva a mão.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p><button id="hideRules" class="secondary">Voltar</button></section>
+<section id="rules" class="panel hide"><h2>Regras configuradas</h2><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>: jogar (4 pts) ou correr (+2 imediato aos adversários). Se ambas as duplas estiverem em 10, é obrigatório jogar.</li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar. O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, os adversários retomam a rodada.</li><li><strong>Quem ganha a mão é o pé:</strong> na próxima mão, começa quem ganhou a mão anterior.</li><li>Cada mão é decidida em até três vazas; quem vencer duas leva a mão.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p><button id="hideRules" class="secondary">Voltar</button></section>
 
 <section id="game" class="hide">
 <div class="hud">
@@ -301,35 +301,17 @@ let quedas=[0,0];
 let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
 let chosenVoice=null;
 
-/* ============ SVG DO 4 DE ESPADAS ============ */
+/* ============ ESPADAS ============ */
 function spadeFourSVG(){
   return `<svg viewBox="0 0 60 84" aria-hidden="true">
-    <defs>
-      <linearGradient id="spadeGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fffdf8"/>
-        <stop offset="100%" stop-color="#f0e6d2"/>
-      </linearGradient>
-    </defs>
+    <defs><linearGradient id="spadeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffdf8"/><stop offset="100%" stop-color="#f0e6d2"/></linearGradient></defs>
     <rect x="2" y="2" width="56" height="80" rx="6" fill="url(#spadeGrad)" stroke="#c9b896" stroke-width="1.2"/>
     <rect x="4" y="4" width="52" height="76" rx="4" fill="none" stroke="#e8dcc2" stroke-width="0.6"/>
     <text x="8" y="20" font-family="Georgia,'Times New Roman',serif" font-size="15" font-weight="900" fill="#0d2b1f">4</text>
-    <g transform="translate(17,30) scale(0.7)">
-      <path d="M0,-11 C4,-5 9,-2 9,4 C9,8 6,11 3,11 C2,11 1,10 0,9 C-1,10 -2,11 -3,11 C-6,11 -9,8 -9,4 C-9,-2 -4,-5 0,-11 Z" fill="#0d2b1f"/>
-      <path d="M-3,11 L3,11 L2,18 L-2,18 Z" fill="#0d2b1f"/>
-      <ellipse cx="-3" cy="-6" rx="2" ry="3" fill="#1a5c3f" opacity="0.35"/>
-    </g>
-    <g transform="translate(30,52)">
-      <path d="M0,-14 C5,-7 12,-3 12,5 C12,11 8,14 4,14 C3,14 2,13 0,11 C-2,13 -3,14 -4,14 C-8,14 -12,11 -12,5 C-12,-3 -5,-7 0,-14 Z" fill="#0d2b1f"/>
-      <path d="M-4,14 L4,14 L3,23 L-3,23 Z" fill="#0d2b1f"/>
-      <ellipse cx="-4" cy="-8" rx="2.5" ry="4" fill="#1a5c3f" opacity="0.4"/>
-    </g>
-    <g transform="translate(43,30) scale(0.7)">
-      <path d="M0,-11 C4,-5 9,-2 9,4 C9,8 6,11 3,11 C2,11 1,10 0,9 C-1,10 -2,11 -3,11 C-6,11 -9,8 -9,4 C-9,-2 -4,-5 0,-11 Z" fill="#0d2b1f"/>
-      <path d="M-3,11 L3,11 L2,18 L-2,18 Z" fill="#0d2b1f"/>
-    </g>
-    <g transform="rotate(180 52 64)">
-      <text x="8" y="20" font-family="Georgia,'Times New Roman',serif" font-size="15" font-weight="900" fill="#0d2b1f">4</text>
-    </g>
+    <g transform="translate(17,30) scale(0.7)"><path d="M0,-11 C4,-5 9,-2 9,4 C9,8 6,11 3,11 C2,11 1,10 0,9 C-1,10 -2,11 -3,11 C-6,11 -9,8 -9,4 C-9,-2 -4,-5 0,-11 Z" fill="#0d2b1f"/><path d="M-3,11 L3,11 L2,18 L-2,18 Z" fill="#0d2b1f"/></g>
+    <g transform="translate(30,52)"><path d="M0,-14 C5,-7 12,-3 12,5 C12,11 8,14 4,14 C3,14 2,13 0,11 C-2,13 -3,14 -4,14 C-8,14 -12,11 -12,5 C-12,-3 -5,-7 0,-14 Z" fill="#0d2b1f"/><path d="M-4,14 L4,14 L3,23 L-3,23 Z" fill="#0d2b1f"/></g>
+    <g transform="translate(43,30) scale(0.7)"><path d="M0,-11 C4,-5 9,-2 9,4 C9,8 6,11 3,11 C2,11 1,10 0,9 C-1,10 -2,11 -3,11 C-6,11 -9,8 -9,4 C-9,-2 -4,-5 0,-11 Z" fill="#0d2b1f"/><path d="M-3,11 L3,11 L2,18 L-2,18 Z" fill="#0d2b1f"/></g>
+    <g transform="rotate(180 52 64)"><text x="8" y="20" font-family="Georgia,'Times New Roman',serif" font-size="15" font-weight="900" fill="#0d2b1f">4</text></g>
     <text x="47" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#0d2b1f" opacity="0.4">♠</text>
   </svg>`;
 }
@@ -338,26 +320,12 @@ function updateSpadeIndicators(){
   const hasTeam0Jogo=G.games[0]>0;
   const hasTeam1Jogo=G.games[1]>0;
   if($('spadeTentos0')){
-    if(hasTeam0Jogo){
-      $('spadeTentos0').innerHTML=spadeFourSVG();
-      $('spadeTentos0').className='spade-big face-up';
-      $('spadeTentos0').title='Sua dupla tem jogo!';
-    } else {
-      $('spadeTentos0').innerHTML='';
-      $('spadeTentos0').className='spade-big empty';
-      $('spadeTentos0').title='';
-    }
+    if(hasTeam0Jogo){$('spadeTentos0').innerHTML=spadeFourSVG();$('spadeTentos0').className='spade-big face-up';$('spadeTentos0').title='Sua dupla tem jogo!';}
+    else{$('spadeTentos0').innerHTML='';$('spadeTentos0').className='spade-big empty';$('spadeTentos0').title='';}
   }
   if($('spadeTentos1')){
-    if(hasTeam1Jogo){
-      $('spadeTentos1').innerHTML=spadeFourSVG();
-      $('spadeTentos1').className='spade-big face-up';
-      $('spadeTentos1').title='Adversários têm jogo!';
-    } else {
-      $('spadeTentos1').innerHTML='';
-      $('spadeTentos1').className='spade-big empty';
-      $('spadeTentos1').title='';
-    }
+    if(hasTeam1Jogo){$('spadeTentos1').innerHTML=spadeFourSVG();$('spadeTentos1').className='spade-big face-up';$('spadeTentos1').title='Adversários têm jogo!';}
+    else{$('spadeTentos1').innerHTML='';$('spadeTentos1').className='spade-big empty';$('spadeTentos1').title='';}
   }
 }
 
@@ -374,9 +342,9 @@ function getMaliceLevelLabel(){const score=(partnerMemory.handsObserved*1.2)+(pa
 function updatePartnerMaliceUI(){const el=$('partnerMaliceSummary');if(el){const hw=partnerMemory.humanRaiseWins,hl=partnerMemory.humanRaiseLosses;const trustPct=(hw+hl)>0?Math.round(hw/(hw+hl)*100):50;el.textContent=`🧠 Parceiro: ${getMaliceLevelLabel()} • Blefe ${Math.round(partnerMemory.bluffSuspicion*100)}% • Confiança em você ${trustPct}%`;}const tel=$('partnerTelemetry');if(tel){tel.textContent=`Malícia do parceiro (${getMaliceLevelLabel()}): ${partnerMemory.handsObserved} mãos | Cautela ${Math.round(partnerMemory.partnerCaution*100)}%`;}}
 function learnFromHandOutcome(winnerTeam,reason,handCtx){if(!handCtx)return;partnerMemory.handsObserved+=1;const lr=0.08;if(handCtx.hadOppRaise){partnerMemory.oppRaises+=1;if(winnerTeam===0){partnerMemory.oppBluffWins+=1;partnerMemory.bluffSuspicion=Math.min(0.75,partnerMemory.bluffSuspicion+lr);partnerMemory.aggressionBias=Math.min(0.25,partnerMemory.aggressionBias+0.025);}else if(reason==='run_by_team0'){partnerMemory.oppRunWins+=1;partnerMemory.bluffSuspicion=Math.max(0.05,partnerMemory.bluffSuspicion-0.02);}}if(handCtx.hadTeam0Raise){if(winnerTeam===0){partnerMemory.partnerRaiseWins+=1;partnerMemory.aggressionBias=Math.min(0.25,partnerMemory.aggressionBias+0.03);partnerMemory.partnerCaution=Math.max(0,partnerMemory.partnerCaution-0.03);}else if(winnerTeam===1){partnerMemory.partnerRaiseLosses+=1;partnerMemory.aggressionBias=Math.max(-0.20,partnerMemory.aggressionBias-0.025);partnerMemory.partnerCaution=Math.min(0.85,partnerMemory.partnerCaution+0.05);}}if(handCtx.humanRaised){if(winnerTeam===0){partnerMemory.humanRaiseWins+=1;partnerMemory.partnerCaution=Math.max(0,partnerMemory.partnerCaution-0.015);}else{partnerMemory.humanRaiseLosses+=1;partnerMemory.partnerCaution=Math.min(0.85,partnerMemory.partnerCaution+0.02);}}if(handCtx.team0WeakRaise&&winnerTeam!==0){partnerMemory.partnerWeakRaiseLosses+=1;partnerMemory.partnerCaution=Math.min(0.9,partnerMemory.partnerCaution+0.06);partnerMemory.aggressionBias=Math.max(-0.25,partnerMemory.aggressionBias-0.04);}savePartnerMemory();}
 
-function persistMatchState(){try{if(!G){localStorage.removeItem(MATCH_STATE_KEY);return;}const snapshot={difficulty:G.difficulty,score:[...G.score],games:[...G.games],gameHistory:G.gameHistory.map(h=>h?{score:[...h.score],winner:h.winner}:null),game:G.game,hand:G.hand,dealer:G.dealer,trickNo:G.trickNo,trickWins:[...G.trickWins],trickHighStrength:[...G.trickHighStrength],plays:G.plays.map(x=>({p:x.p,c:x.c,encoberta:!!x.encoberta})),players:G.players.map(hand=>hand.map(c=>({r:c.r,s:c.s}))),stake:G.stake,stakeLevel:G.stakeLevel,pendingLevel:G.pendingLevel,pendingRaiser:G.pendingRaiser,pendingPlayer:G.pendingPlayer,lastProposer:G.lastProposer,justAccepted:!!G.justAccepted,handOver:!!G.handOver,handWinner:G.handWinner,handsLog:[...G.handsLog],matchOver:!!G.matchOver,turn:G.turn,leadPlayer:G.leadPlayer,handStarter:G.handStarter,logs:[...G.logs],maoDe10:!!G.maoDe10,pendingMao10:!!G.pendingMao10,mao10AiAlsoAt10:!!G.mao10AiAlsoAt10,handTelemetry:G.handTelemetry?{...G.handTelemetry}:createHandTelemetry(),statusMsg:G.statusMsg||'Sua vez.'};localStorage.setItem(MATCH_STATE_KEY,JSON.stringify(snapshot));}catch(e){}}
+function persistMatchState(){try{if(!G){localStorage.removeItem(MATCH_STATE_KEY);return;}const snapshot={difficulty:G.difficulty,score:[...G.score],games:[...G.games],gameHistory:G.gameHistory.map(h=>h?{score:[...h.score],winner:h.winner}:null),game:G.game,hand:G.hand,dealer:G.dealer,nextStarter:G.nextStarter??null,trickNo:G.trickNo,trickWins:[...G.trickWins],trickHighStrength:[...G.trickHighStrength],plays:G.plays.map(x=>({p:x.p,c:x.c,encoberta:!!x.encoberta})),players:G.players.map(hand=>hand.map(c=>({r:c.r,s:c.s}))),stake:G.stake,stakeLevel:G.stakeLevel,pendingLevel:G.pendingLevel,pendingRaiser:G.pendingRaiser,pendingPlayer:G.pendingPlayer,lastProposer:G.lastProposer,justAccepted:!!G.justAccepted,handOver:!!G.handOver,handWinner:G.handWinner,handsLog:[...G.handsLog],matchOver:!!G.matchOver,turn:G.turn,leadPlayer:G.leadPlayer,handStarter:G.handStarter,logs:[...G.logs],maoDe10:!!G.maoDe10,pendingMao10:!!G.pendingMao10,mao10AiAlsoAt10:!!G.mao10AiAlsoAt10,handTelemetry:G.handTelemetry?{...G.handTelemetry}:createHandTelemetry(),statusMsg:G.statusMsg||'Sua vez.'};localStorage.setItem(MATCH_STATE_KEY,JSON.stringify(snapshot));}catch(e){}}
 function clearSavedMatchState(){try{localStorage.removeItem(MATCH_STATE_KEY);}catch(e){}}
-function loadSavedMatchState(){try{const raw=localStorage.getItem(MATCH_STATE_KEY);if(!raw)return null;const s=JSON.parse(raw);if(!s||!Array.isArray(s.score)||!Array.isArray(s.games)||!Array.isArray(s.players)||s.players.length!==4)return null;return{difficulty:s.difficulty||'normal',score:[Number(s.score[0])||0,Number(s.score[1])||0],games:[Number(s.games[0])||0,Number(s.games[1])||0],gameHistory:Array.isArray(s.gameHistory)?s.gameHistory:[null,null,null],game:Number(s.game)||1,hand:Number(s.hand)||1,dealer:Number(s.dealer)||0,trickNo:Number(s.trickNo)||0,trickWins:Array.isArray(s.trickWins)?s.trickWins:[],trickHighStrength:Array.isArray(s.trickHighStrength)?s.trickHighStrength:[],plays:Array.isArray(s.plays)?s.plays:[],players:s.players.map(h=>Array.isArray(h)?h:[]),stake:Number(s.stake)||2,stakeLevel:Number(s.stakeLevel)||0,pendingLevel:s.pendingLevel??null,pendingRaiser:s.pendingRaiser??null,pendingPlayer:s.pendingPlayer??null,lastProposer:s.lastProposer??null,justAccepted:!!s.justAccepted,handOver:!!s.handOver,handWinner:s.handWinner??null,handsLog:Array.isArray(s.handsLog)?s.handsLog:[],matchOver:!!s.matchOver,turn:typeof s.turn==='number'?s.turn:0,leadPlayer:typeof s.leadPlayer==='number'?s.leadPlayer:0,handStarter:typeof s.handStarter==='number'?s.handStarter:0,logs:Array.isArray(s.logs)?s.logs:[],maoDe10:!!s.maoDe10,pendingMao10:!!s.pendingMao10,mao10AiAlsoAt10:!!s.mao10AiAlsoAt10,resolvingTrick:false,handTelemetry:s.handTelemetry?{...createHandTelemetry(),...s.handTelemetry}:createHandTelemetry(),statusMsg:s.statusMsg||'Partida retomada.'};}catch(e){return null;}}
+function loadSavedMatchState(){try{const raw=localStorage.getItem(MATCH_STATE_KEY);if(!raw)return null;const s=JSON.parse(raw);if(!s||!Array.isArray(s.score)||!Array.isArray(s.games)||!Array.isArray(s.players)||s.players.length!==4)return null;return{difficulty:s.difficulty||'normal',score:[Number(s.score[0])||0,Number(s.score[1])||0],games:[Number(s.games[0])||0,Number(s.games[1])||0],gameHistory:Array.isArray(s.gameHistory)?s.gameHistory:[null,null,null],game:Number(s.game)||1,hand:Number(s.hand)||1,dealer:Number(s.dealer)||0,nextStarter:s.nextStarter??null,trickNo:Number(s.trickNo)||0,trickWins:Array.isArray(s.trickWins)?s.trickWins:[],trickHighStrength:Array.isArray(s.trickHighStrength)?s.trickHighStrength:[],plays:Array.isArray(s.plays)?s.plays:[],players:s.players.map(h=>Array.isArray(h)?h:[]),stake:Number(s.stake)||2,stakeLevel:Number(s.stakeLevel)||0,pendingLevel:s.pendingLevel??null,pendingRaiser:s.pendingRaiser??null,pendingPlayer:s.pendingPlayer??null,lastProposer:s.lastProposer??null,justAccepted:!!s.justAccepted,handOver:!!s.handOver,handWinner:s.handWinner??null,handsLog:Array.isArray(s.handsLog)?s.handsLog:[],matchOver:!!s.matchOver,turn:typeof s.turn==='number'?s.turn:0,leadPlayer:typeof s.leadPlayer==='number'?s.leadPlayer:0,handStarter:typeof s.handStarter==='number'?s.handStarter:0,logs:Array.isArray(s.logs)?s.logs:[],maoDe10:!!s.maoDe10,pendingMao10:!!s.pendingMao10,mao10AiAlsoAt10:!!s.mao10AiAlsoAt10,resolvingTrick:false,handTelemetry:s.handTelemetry?{...createHandTelemetry(),...s.handTelemetry}:createHandTelemetry(),statusMsg:s.statusMsg||'Partida retomada.'};}catch(e){return null;}}
 function resumeSavedMatchIfAvailable(){const saved=loadSavedMatchState();if(!saved)return false;G=saved;if(G.difficulty&&$('difficulty').querySelector(`option[value="${G.difficulty}"]`))$('difficulty').value=G.difficulty;$('setup').classList.add('hide');$('rules').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');render();if(G.matchOver)return true;if(G.handOver){scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);return true;}if(G.pendingMao10)return true;if(G.pendingLevel!==null){if(G.pendingRaiser===0)scheduleAiStep(()=>aiRespondToRaise(1),getPauseMs(),null);return true;}ensureAiTurnRuns();return true;}
 
 function openConfirmModal(title,message,onYes){if(confirmModalOpen)return;confirmModalOpen=true;pendingConfirmAction=onYes;$('confirmTitle').textContent=title;$('confirmMessage').textContent=message;disabledForModal=[];document.querySelectorAll('#appRoot button, #appRoot select, #appRoot input').forEach(el=>{if(!el.disabled){el.disabled=true;disabledForModal.push(el);}});$('confirmBackdrop').classList.remove('hide');$('confirmNo').focus();}
@@ -437,6 +405,7 @@ function startBgMusic(){
 }
 function stopBgMusic(){bgMusicPlaying=false;clearTimeout(bgMusicTimer);bgMusicTimer=null;}
 
+/* ============ VOZES ============ */
 function pickBestPtVoice(){
   if(!window.speechSynthesis)return null;
   try{
@@ -444,55 +413,42 @@ function pickBestPtVoice(){
     const pt=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('pt'));
     if(!pt.length)return null;
     const preferredNames=['Luciana','Francisca','Google português do Brasil','Microsoft Maria','Microsoft Francisca','Microsoft Thalita','Microsoft Brenda','Daniel','Felipe'];
-    for(const name of preferredNames){
-      const found=pt.find(v=>v.name&&v.name.includes(name));
-      if(found)return found;
-    }
-    const nonLocal=pt.find(v=>v.localService===false);
-    if(nonLocal)return nonLocal;
+    for(const name of preferredNames){const found=pt.find(v=>v.name&&v.name.includes(name));if(found)return found;}
+    const nonLocal=pt.find(v=>v.localService===false);if(nonLocal)return nonLocal;
     return pt[0];
   }catch(e){return null;}
 }
-function prepareVoices(){
-  if(!window.speechSynthesis)return;
+function prepareVoices(){if(!window.speechSynthesis)return;try{window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>{chosenVoice=pickBestPtVoice();};chosenVoice=pickBestPtVoice();}catch(e){}}
+
+let speechQueue=[];
+let speechBusy=false;
+function enqueueSpeech(text, opts){speechQueue.push({text, opts});if(!speechBusy)drainSpeechQueue();}
+function drainSpeechQueue(){
+  if(speechBusy)return;if(!speechQueue.length)return;
+  if(!soundEnabled||!window.speechSynthesis){speechQueue=[];return;}
+  speechBusy=true;
+  const {text, opts}=speechQueue.shift();
   try{
-    window.speechSynthesis.getVoices();
-    window.speechSynthesis.onvoiceschanged=()=>{chosenVoice=pickBestPtVoice();};
-    chosenVoice=pickBestPtVoice();
-  }catch(e){}
-}
-function speak(text,opts={}){
-  if(!soundEnabled||!window.speechSynthesis)return;
-  try{
-    window.speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
     u.lang=opts.lang||'pt-BR';
     u.volume=opts.volume!==undefined?opts.volume:1.0;
     u.rate=opts.rate!==undefined?opts.rate:1.0;
     u.pitch=opts.pitch!==undefined?opts.pitch:1.0;
     if(chosenVoice)u.voice=chosenVoice;
+    u.onend=()=>{speechBusy=false; setTimeout(drainSpeechQueue, 60);};
+    u.onerror=()=>{speechBusy=false; setTimeout(drainSpeechQueue, 60);};
     window.speechSynthesis.speak(u);
-  }catch(e){}
+    setTimeout(()=>{if(speechBusy){speechBusy=false; drainSpeechQueue();}}, 2500);
+  }catch(e){speechBusy=false; setTimeout(drainSpeechQueue, 60);}
 }
-function voiceForSeat(seat){
-  return [
-    {pitch:1.05, rate:1.05},
-    {pitch:0.90, rate:1.00},
-    {pitch:1.15, rate:1.08},
-    {pitch:0.80, rate:0.95}
-  ][seat] || {pitch:1.0, rate:1.0};
-}
+function speak(text,opts={}){if(!soundEnabled)return;enqueueSpeech(text, opts);}
+function voiceForSeat(seat){return[{pitch:1.05,rate:1.05},{pitch:0.90,rate:1.00},{pitch:1.15,rate:1.08},{pitch:0.80,rate:0.95}][seat]||{pitch:1.0,rate:1.0};}
 function speakShout(kind,seat=0){
   const v=voiceForSeat(seat);
-  const texts={
-    truco:['Truco!','Truco, ladrão!','Toma truco!','Truco nele!'],
-    seis:['Toma seis!','Seis pato!','É seis!','Seis nele!'],
-    nove:['Toma nove!','Nove pato!','É nove!','Nove nele!'],
-    fora:['Tô fora!','Vou não!','Corro!','Fujo!'],
-    aceito:['Aceito!','Desce!','Quero!','Manda!']
-  };
+  const texts={truco:['Truco!','Truco, ladrão!','Toma truco!','Truco nele!'],seis:['Toma seis!','Seis pato!','É seis!','Seis nele!'],nove:['Toma nove!','Nove pato!','É nove!','Nove nele!'],fora:['Tô fora!','Vou não!','Corro!','Fujo!'],aceito:['Aceito!','Desce!','Quero!','Manda!']};
   const arr=texts[kind]||['Truco!'];
-  speak(arr[Math.floor(Math.random()*arr.length)], {pitch:v.pitch, rate:v.rate, volume:1.0});
+  const phrase=arr[Math.floor(Math.random()*arr.length)];
+  speak(phrase, {pitch:v.pitch, rate:v.rate, volume:1.0});
 }
 function speakVictory(text,win){speak(text, {pitch:win?1.15:0.85, rate:win?1.1:0.95, volume:1.0});}
 function speakInfo(text){speak(text, {pitch:1.0, rate:1.0, volume:0.95});}
@@ -505,10 +461,8 @@ function playQuedaFanfare(win){playNoise(0.4,0.25,0);playTone(win?60:80,'sawtoot
 function showBanner(text,type='shout',level=0){
   const overlay=$('bannerOverlay');if(!overlay)return;
   clearTimeout(bannerTimer);overlay.innerHTML='';overlay.className='banner-overlay';
-  if(type==='lose')overlay.classList.add('lose');
-  else if(type==='info')overlay.classList.add('info');
-  const isLose=type==='lose';
-  const isInfo=type==='info';
+  if(type==='lose')overlay.classList.add('lose');else if(type==='info')overlay.classList.add('info');
+  const isLose=type==='lose';const isInfo=type==='info';
   const rings=isLose?3:type==='shout'?2:type==='info'?1:3;
   const particles=Math.round((isInfo?18:30)*(1+level*0.15));
   const flash=document.createElement('div');flash.className='banner-flash';overlay.appendChild(flash);
@@ -521,23 +475,14 @@ function showBanner(text,type='shout',level=0){
   bannerTimer=setTimeout(()=>{overlay.classList.add('hide');overlay.innerHTML='';if(mainEl)mainEl.classList.remove('shake');},duration);
 }
 
-function pulseMessage(text, options={}){
-  const el=$('message');
-  if(!el)return;
-  el.textContent=text;
-  el.classList.remove('pop','shout-glow');
-  void el.offsetWidth;
-  el.classList.add('pop');
-  if(options.glow)el.classList.add('shout-glow');
-  setTimeout(()=>el.classList.remove('pop'),300);
-}
+function pulseMessage(text, options={}){const el=$('message');if(!el)return;el.textContent=text;el.classList.remove('pop','shout-glow');void el.offsetWidth;el.classList.add('pop');if(options.glow)el.classList.add('shout-glow');setTimeout(()=>el.classList.remove('pop'),300);}
 
 function announce(text,bannerText,type,level=0,seat=0){
   if(!G)return;
   G.logs.unshift(text);$('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');
   G.statusMsg=text;
   pulseMessage(text, {glow:type!=='info'});
-  if(type==='shout'){playBurst(level);showBanner(bannerText||text,type,level);speakShout(bannerText==='TRUCO!'?'truco':bannerText==='SEIS!'?'seis':bannerText==='NOVE!'?'nove':'truco',seat);}
+  if(type==='shout'){playBurst(level);showBanner(bannerText||text,type,level);const kind=bannerText==='TRUCO!'?'truco':bannerText==='SEIS!'?'seis':bannerText==='NOVE!'?'nove':'truco';setTimeout(()=>speakShout(kind, seat), 120);}
   else if(type==='win'){playFanfare(true);showBanner(bannerText||'VOCÊ GANHOU!',type,level);speakVictory(bannerText||text,true);}
   else if(type==='lose'){playFanfare(false);showBanner(bannerText||'ADVERSÁRIO GANHOU!',type,level);speakVictory(bannerText||text,false);}
   else if(type==='game-win'){playQuedaFanfare(true);showBanner(bannerText||'VOCÊ FEZ O JOGO!',type,level);speakVictory(bannerText||text,true);}
@@ -551,9 +496,9 @@ function announce(text,bannerText,type,level=0,seat=0){
 function say(t,sfx=null){if(!G)return;G.logs.unshift(t);$('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');G.statusMsg=t;pulseMessage(t,{glow:false});if(sfx)playSfx(sfx);persistMatchState();}
 function createHandTelemetry(){return{hadOppRaise:false,hadTeam0Raise:false,humanRaised:false,humanRan:false,humanAccepted:false,team0WeakRaise:false,settled:false};}
 
-function start(){clearAllTimers();ensureAudio();prepareVoices();savePlayerName();savePausePref();G={difficulty:$('difficulty').value,score:[0,0],games:[0,0],gameHistory:[null,null,null],game:1,hand:0,dealer:$('starting').value==='you'?3:Math.floor(Math.random()*4),trickNo:0,trickWins:[],trickHighStrength:[],plays:[],players:[[],[],[],[]],stake:2,stakeLevel:0,pendingLevel:null,pendingRaiser:null,pendingPlayer:null,lastProposer:null,justAccepted:false,handOver:false,handWinner:null,handsLog:[],matchOver:false,turn:0,leadPlayer:0,handStarter:0,logs:[],maoDe10:false,encobertaMode:false,pendingMao10:false,mao10AiAlsoAt10:false,resolvingTrick:false,handTelemetry:createHandTelemetry(),statusMsg:'Preparando...'};persistMatchState();$('setup').classList.add('hide');$('rules').classList.add('hide');$('game').classList.remove('hide');deal();startBgMusic();}
+function start(){clearAllTimers();ensureAudio();prepareVoices();savePlayerName();savePausePref();G={difficulty:$('difficulty').value,score:[0,0],games:[0,0],gameHistory:[null,null,null],game:1,hand:0,dealer:$('starting').value==='you'?3:Math.floor(Math.random()*4),nextStarter:null,trickNo:0,trickWins:[],trickHighStrength:[],plays:[],players:[[],[],[],[]],stake:2,stakeLevel:0,pendingLevel:null,pendingRaiser:null,pendingPlayer:null,lastProposer:null,justAccepted:false,handOver:false,handWinner:null,handsLog:[],matchOver:false,turn:0,leadPlayer:0,handStarter:0,logs:[],maoDe10:false,encobertaMode:false,pendingMao10:false,mao10AiAlsoAt10:false,resolvingTrick:false,handTelemetry:createHandTelemetry(),statusMsg:'Preparando...'};persistMatchState();$('setup').classList.add('hide');$('rules').classList.add('hide');$('game').classList.remove('hide');deal();startBgMusic();}
 
-function deal(){if(G.matchOver)return;clearAllTimers();G.hand++;if(!G.handsLog||(G.handsLog.length>0&&G.handsLog[0].game!==G.game))G.handsLog=[];G.trickNo=0;G.trickWins=[];G.trickHighStrength=[];G.plays=[];G.players=[[],[],[],[]];G.stakeLevel=0;G.pendingLevel=null;G.pendingRaiser=null;G.pendingPlayer=null;G.lastProposer=null;G.justAccepted=false;G.handOver=false;G.handWinner=null;G.encobertaMode=false;G.pendingMao10=false;G.maoDe10=false;G.mao10AiAlsoAt10=false;G.resolvingTrick=false;G.handTelemetry=createHandTelemetry();const d=makeDeck();for(let i=0;i<3;i++)for(let p=0;p<4;p++)G.players[p].push(d.pop());G.handStarter=nextSeat(G.dealer);G.turn=-1;G.leadPlayer=G.handStarter;persistMatchState();handleMao10Offer();}
+function deal(){if(G.matchOver)return;clearAllTimers();G.hand++;if(!G.handsLog||(G.handsLog.length>0&&G.handsLog[0].game!==G.game))G.handsLog=[];G.trickNo=0;G.trickWins=[];G.trickHighStrength=[];G.plays=[];G.players=[[],[],[],[]];G.stakeLevel=0;G.pendingLevel=null;G.pendingRaiser=null;G.pendingPlayer=null;G.lastProposer=null;G.justAccepted=false;G.handOver=false;G.handWinner=null;G.encobertaMode=false;G.pendingMao10=false;G.maoDe10=false;G.mao10AiAlsoAt10=false;G.resolvingTrick=false;G.handTelemetry=createHandTelemetry();const d=makeDeck();for(let i=0;i<3;i++)for(let p=0;p<4;p++)G.players[p].push(d.pop());G.turn=-1;persistMatchState();handleMao10Offer();}
 
 function handleMao10Offer(){
   const humanAt10=G.score[0]===10,aiAt10=G.score[1]===10;
@@ -563,7 +508,17 @@ function handleMao10Offer(){
   scheduleAiStep(()=>{
     const aiYes=aiWantsMao10();
     if(aiYes){announce('Adversários jogam mão de 10 (4 pts).','MÃO DE 10','shout',3);G.maoDe10=true;G.stake=4;persistMatchState();scheduleAiStep(()=>startNormalHand(),getPauseMs(),null);}
-    else{const decider=pickRandom([1,3]);announce(`${PLAYER_NAMES[decider]} correu da mão de 10 (+2 pts).`,'CORREU','info',0);G.score[0]+=2;G.dealer=nextSeat(G.dealer);if(G.score[0]>=12){G.handOver=true;checkGame(0);render();return;}G.handOver=true;render();scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);}
+    else{
+      const decider=pickRandom([1,3]);
+      announce(`${PLAYER_NAMES[decider]} correu da mão de 10 (+2 pts).`,'CORREU','info',0);
+      G.score[0]+=2;
+      // quem ganhou a mão de 10 (time 0) sai na próxima: um jogador do time 0 (parceiro ou você)
+      G.nextStarter = pickRandom([0,2]);
+      G.dealer=nextSeat(G.dealer);
+      if(G.score[0]>=12){G.handOver=true;checkGame(0);render();return;}
+      G.handOver=true;render();
+      scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);
+    }
   },getPauseMs(),null);
 }
 
@@ -573,12 +528,32 @@ function resolveMao10(humanYes){
   G.pendingMao10=false;
   if(humanYes){announce('Mão de 10 aceita (4 pts).','MÃO DE 10','shout',3);G.maoDe10=true;G.stake=4;render();scheduleAiStep(()=>startNormalHand(),getPauseMs(),null);return;}
   announce(`Você correu da mão de 10 (+2 pts adversários).`,'CORREU','info',0);
-  G.score[1]+=2;G.dealer=nextSeat(G.dealer);
+  G.score[1]+=2;
+  // quem ganhou (time 1) sai na próxima
+  G.nextStarter = pickRandom([1,3]);
+  G.dealer=nextSeat(G.dealer);
   if(G.score[1]>=12){G.handOver=true;checkGame(1);render();return;}
-  G.handOver=true;render();scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);
+  G.handOver=true;render();
+  scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);
 }
 
-function startNormalHand(){if(!G||G.matchOver)return;G.handStarter=nextSeat(G.dealer);G.leadPlayer=G.handStarter;G.turn=G.handStarter;if(G.maoDe10){announce(`Mão de 10 (4 pts). Sai: ${getSeatDisplayName(G.turn)}.`,'MÃO DE 10','info',0);}else{G.stake=2;announce(`Nova mão (2 pts). Sai: ${getSeatDisplayName(G.turn)}.`,'NOVA MÃO','info',0);}render();ensureAiTurnRuns();}
+function startNormalHand(){
+  if(!G||G.matchOver)return;
+  // ===== PÉ: quem ganhou a mão anterior começa =====
+  if(G.nextStarter!==null && G.nextStarter!==undefined && G.nextStarter>=0 && G.nextStarter<4){
+    G.handStarter = G.nextStarter;
+  } else {
+    // primeira mão: usa o "quem começa" escolhido no setup
+    G.handStarter = nextSeat(G.dealer);
+  }
+  G.leadPlayer=G.handStarter;
+  G.turn=G.handStarter;
+  const starterName=getSeatDisplayName(G.turn);
+  if(G.maoDe10){announce(`Mão de 10 (4 pts). Pé: ${starterName}.`,'MÃO DE 10','info',0);}
+  else{G.stake=2;announce(`Nova mão (2 pts). Pé: ${starterName}.`,'NOVA MÃO','info',0);}
+  render();
+  ensureAiTurnRuns();
+}
 
 function aiWantsMao10(){const hand=G.players[1].concat(G.players[3]);const manilhas=hand.filter(c=>strength(c)>=100).length;const highCommons=hand.filter(c=>strength(c)>=8&&strength(c)<100).length;let base;if(manilhas>=2)base=.9;else if(manilhas===1&&highCommons>=1)base=.7;else if(manilhas===1)base=.5;else if(highCommons>=2)base=.4;else if(highCommons===1)base=.2;else base=.05;if(G.difficulty==='easy')base*=.6;else if(G.difficulty==='hard')base=Math.min(.95,base+.15);return Math.random()<base;}
 
@@ -586,22 +561,9 @@ function renderTentos(){
   const pts0=G.score[0], pts1=G.score[1];
   if($('tentosNós'))$('tentosNós').textContent=pts0+' pts';
   if($('tentosEles'))$('tentosEles').textContent=pts1+' pts';
-  const full0=Math.floor(pts0/2), rem0=pts0%2;
-  const full1=Math.floor(pts1/2), rem1=pts1%2;
-  if($('tentosDots0')){
-    let html='';
-    for(let i=0;i<full0;i++)html+='<span class="kernel"></span>';
-    if(rem0)html+='<span class="kernel" style="opacity:.5"></span>';
-    if(!html)html='<span style="font-size:.68rem;opacity:.5">—</span>';
-    $('tentosDots0').innerHTML=html;
-  }
-  if($('tentosDots1')){
-    let html='';
-    for(let i=0;i<full1;i++)html+='<span class="kernel"></span>';
-    if(rem1)html+='<span class="kernel" style="opacity:.5"></span>';
-    if(!html)html='<span style="font-size:.68rem;opacity:.5">—</span>';
-    $('tentosDots1').innerHTML=html;
-  }
+  const full0=Math.floor(pts0/2), rem0=pts0%2;const full1=Math.floor(pts1/2), rem1=pts1%2;
+  if($('tentosDots0')){let html='';for(let i=0;i<full0;i++)html+='<span class="kernel"></span>';if(rem0)html+='<span class="kernel" style="opacity:.5"></span>';if(!html)html='<span style="font-size:.68rem;opacity:.5">—</span>';$('tentosDots0').innerHTML=html;}
+  if($('tentosDots1')){let html='';for(let i=0;i<full1;i++)html+='<span class="kernel"></span>';if(rem1)html+='<span class="kernel" style="opacity:.5"></span>';if(!html)html='<span style="font-size:.68rem;opacity:.5">—</span>';$('tentosDots1').innerHTML=html;}
   updateSpadeIndicators();
 }
 
@@ -613,20 +575,11 @@ $('hudPts0').textContent=G.score[0];$('hudPts1').textContent=G.score[1];
 $('hudHandNo').textContent=G.hand;
 $('hudStake').textContent=G.maoDe10?'MÃO 10 · 4':`${G.stake} PTS`;
 for(let p=0;p<4;p++){const lbl=$('label'+p);if(lbl){lbl.textContent=getSeatDisplayName(p);lbl.classList.toggle('active',!G.handOver&&G.turn===p&&!G.resolvingTrick&&G.pendingLevel===null);}}
-
 const seatHandMap={1:'seatHand1',2:'seatHand2',3:'seatHand3'};
-for(const p of [1,2,3]){
-  const cont=$(seatHandMap[p]);if(!cont)continue;
-  const cards=G.players[p]||[];
-  if(cards.length===0){cont.innerHTML='';continue;}
-  cont.innerHTML=`<div class="card-stack">${cards.map(()=>cardBackHTML()).join('')}</div><div class="count">${cards.length} carta${cards.length===1?'':'s'}</div>`;
-}
-
+for(const p of [1,2,3]){const cont=$(seatHandMap[p]);if(!cont)continue;const cards=G.players[p]||[];if(cards.length===0){cont.innerHTML='';continue;}cont.innerHTML=`<div class="card-stack">${cards.map(()=>cardBackHTML()).join('')}</div><div class="count">${cards.length} carta${cards.length===1?'':'s'}</div>`;}
 $('trickNo').textContent=G.handOver?Math.max(1,G.trickNo):Math.min(G.trickNo+1,3);
-const playedEl=$('played');
-playedEl.className='played'+(G.plays.length>=4?' four':'');
+const playedEl=$('played');playedEl.className='played'+(G.plays.length>=4?' four':'');
 playedEl.innerHTML=G.plays.map(x=>`<div><small>${getSeatDisplayName(x.p)}</small>${x.encoberta?cardBackHTML():htmlCard(x.c)}</div>`).join('');
-
 const canPlay=!G.handOver&&!G.resolvingTrick&&G.pendingLevel===null&&G.turn===0&&!G.pendingMao10;
 $('hand').innerHTML=G.players[0].map((c,i)=>`<button ${canPlay?'':'disabled'} data-card="${i}">${htmlCard(c)}</button>`).join('');
 $('hand').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>play(Number(b.dataset.card))));
@@ -634,9 +587,7 @@ $('hand').classList.toggle('encoberta',G.encobertaMode);
 const msgText=G.encobertaMode&&canPlay?'Escolha uma carta encoberta':(G.statusMsg||'Sua vez');
 if($('message').textContent!==msgText)pulseMessage(msgText);
 $('nextHand').disabled=!G.handOver||G.matchOver;
-
-renderTentos();
-renderProgress();renderActions();renderScoreboard();renderHandsHistory();updatePartnerMaliceUI();updateQuedasDisplay();persistMatchState();
+renderTentos();renderProgress();renderActions();renderScoreboard();renderHandsHistory();updatePartnerMaliceUI();updateQuedasDisplay();persistMatchState();
 }
 
 function renderProgress(){const parts=[];for(let i=0;i<3;i++){const t=G.trickWins[i];if(t===undefined)parts.push(`<span class="tag" style="opacity:.35">V${i+1}:—</span>`);else if(t===-1)parts.push(`<span class="tag" style="opacity:.6">V${i+1}:emp</span>`);else if(t===0)parts.push(`<span class="tag" style="background:rgba(244,211,123,0.2);color:var(--gold);font-weight:700">V${i+1}:Nós</span>`);else parts.push(`<span class="tag" style="background:rgba(173,48,56,0.25);color:#ff9b9b;font-weight:700">V${i+1}:Eles</span>`);}if(G.handWinner===null)parts.push(`<span class="tag" style="opacity:.35">🏆—</span>`);else if(G.handWinner===0)parts.push(`<span class="tag" style="background:var(--gold);color:#38280a;font-weight:800">🏆Nós</span>`);else parts.push(`<span class="tag" style="background:#ad3038;color:#fff;font-weight:800">🏆Eles</span>`);$('progress').innerHTML=parts.join('');}
@@ -647,21 +598,9 @@ function renderScoreboard(){const rows=[];for(let i=0;i<3;i++){const h=G.gameHis
 
 function renderActions(){
 const b=$('betActions');b.innerHTML='';
-if(G.pendingMao10){
-  const y=document.createElement('button');y.textContent='🃏 Jogar mão de 10 (4 pts)';y.onclick=()=>resolveMao10(true);b.appendChild(y);
-  if(!G.mao10AiAlsoAt10){const n=document.createElement('button');n.textContent='Correr (+2 deles)';n.className='secondary';n.onclick=()=>resolveMao10(false);b.appendChild(n);}
-  return;
-}
+if(G.pendingMao10){const y=document.createElement('button');y.textContent='🃏 Jogar mão de 10 (4 pts)';y.onclick=()=>resolveMao10(true);b.appendChild(y);if(!G.mao10AiAlsoAt10){const n=document.createElement('button');n.textContent='Correr (+2 deles)';n.className='secondary';n.onclick=()=>resolveMao10(false);b.appendChild(n);}return;}
 if(G.handOver||G.matchOver||G.resolvingTrick){return;}
-if(G.pendingLevel!==null){
-  if(G.pendingRaiser===1){
-    const pending=G.pendingLevel;const newStake=valueOf(pending);
-    const a=document.createElement('button');a.textContent=`Aceitar (${newStake})`;a.onclick=()=>acceptRaise(0);b.appendChild(a);
-    const r=document.createElement('button');r.textContent='Correr';r.className='red';r.onclick=()=>humanTryRun(0);b.appendChild(r);
-    if(pending<3){const rr=document.createElement('button');rr.textContent=`Pedir ${CALLS[pending]} (${valueOf(pending+1)})`;rr.className='secondary';rr.onclick=()=>reraise(0);b.appendChild(rr);}
-  }
-  return;
-}
+if(G.pendingLevel!==null){if(G.pendingRaiser===1){const pending=G.pendingLevel;const newStake=valueOf(pending);const a=document.createElement('button');a.textContent=`Aceitar (${newStake})`;a.onclick=()=>acceptRaise(0);b.appendChild(a);const r=document.createElement('button');r.textContent='Correr';r.className='red';r.onclick=()=>humanTryRun(0);b.appendChild(r);if(pending<3){const rr=document.createElement('button');rr.textContent=`Pedir ${CALLS[pending]} (${valueOf(pending+1)})`;rr.className='secondary';rr.onclick=()=>reraise(0);b.appendChild(rr);}}return;}
 if(G.turn===0){
   if(G.encobertaMode){const c=document.createElement('button');c.textContent='✕ Cancelar';c.className='red';c.onclick=()=>{G.encobertaMode=false;render();};b.appendChild(c);}
   else{
@@ -671,15 +610,7 @@ if(G.turn===0){
 }
 }
 
-function play(index){
-  if(confirmModalOpen||G.turn!==0||G.handOver||G.resolvingTrick||G.pendingLevel!==null||G.pendingMao10)return;
-  if(!G.players[0]||!G.players[0][index])return;
-  ensureAudio();G.justAccepted=false;
-  const isEnc=G.encobertaMode&&G.trickNo>=1;
-  const c=G.players[0].splice(index,1)[0];
-  G.encobertaMode=false;
-  put(0,c,isEnc);
-}
+function play(index){if(confirmModalOpen||G.turn!==0||G.handOver||G.resolvingTrick||G.pendingLevel!==null||G.pendingMao10)return;if(!G.players[0]||!G.players[0][index])return;ensureAudio();G.justAccepted=false;const isEnc=G.encobertaMode&&G.trickNo>=1;const c=G.players[0].splice(index,1)[0];G.encobertaMode=false;put(0,c,isEnc);}
 
 function put(p,c,encoberta){
   G.plays.push({p,c,encoberta:!!encoberta});
@@ -697,8 +628,7 @@ const faceUp=G.plays.filter(x=>!x.encoberta);let winner=-1,trickTopCard=null;
 if(faceUp.length>0){const max=Math.max(...faceUp.map(x=>strength(x.c)));const top=faceUp.filter(x=>strength(x.c)===max);const teams=[...new Set(top.map(x=>x.p%2))];winner=teams.length===1?teams[0]:-1;if(winner!==-1){const wp=top.find(x=>x.p%2===winner);G.leadPlayer=wp.p;trickTopCard=wp;}else{G.leadPlayer=G.handStarter;trickTopCard=top[0];}}else{G.leadPlayer=G.handStarter;}
 G.trickWins.push(winner);
 G.trickHighStrength.push(trickTopCard?{p:trickTopCard.p,team:trickTopCard.p%2,val:strength(trickTopCard.c)}:null);
-const vazaNum=G.trickNo+1;
-const vazaMsg=winner<0?`${vazaNum}ª vaza empatada`:`${vazaNum}ª vaza: ${winner===0?'Nós':'Eles'}`;
+const vazaNum=G.trickNo+1;const vazaMsg=winner<0?`${vazaNum}ª vaza empatada`:`${vazaNum}ª vaza: ${winner===0?'Nós':'Eles'}`;
 G.plays=[];G.trickNo++;
 const t1=G.trickWins[0],t2=G.trickWins[1],t3=G.trickWins[2];let handWinner=null;
 if(G.trickNo===2){if(t1!==-1&&t1===t2)handWinner=t1;else if(t1!==-1&&t2===-1)handWinner=t1;else if(t1===-1&&t2!==-1){const h2=G.trickHighStrength[1];handWinner=(h2&&h2.team!==undefined)?h2.team:t2;}}
@@ -712,6 +642,13 @@ scheduleAiStep(()=>{if(!G||G.handOver)return;if(G.turn===0){announce(`${G.trickN
 function finishHand(w,reason='tricks'){
 if(!G)return;G.score[w]+=G.stake;G.handOver=true;G.handWinner=w;
 G.handsLog.push({game:G.game,hand:G.hand,winner:w,stake:G.stake});
+// ===== PÉ: quem ganhou a mão é o próximo a sair =====
+// escolhe um jogador do time vencedor (o que tiver jogado a última carta vencedora, se conhecida; senão alterna)
+let nextP = w===0 ? pickRandom([0,2]) : pickRandom([1,3]);
+// tenta usar quem ganhou a última vaza se for do time vencedor
+const lastTop=G.trickHighStrength[G.trickHighStrength.length-1];
+if(lastTop && lastTop.p!=null && (lastTop.p%2)===w) nextP=lastTop.p;
+G.nextStarter=nextP;
 if(G.handTelemetry&&!G.handTelemetry.settled){G.handTelemetry.settled=true;learnFromHandOutcome(w,reason,G.handTelemetry);}
 const msg=w===0?`Você ganhou a mão (+${G.stake})`:`Adversário ganhou a mão (+${G.stake})`;
 const bannerText=w===0?'VOCÊ GANHOU!':'ADVERSÁRIO GANHOU!';
@@ -757,6 +694,11 @@ function runFromRaise(responderTeam,reason='run'){
   announce(`${TEAM_NAMES[responderTeam]} correu (+${runValue} pts ${TEAM_NAMES[winner]})`,'CORREU','info',0);
   speakShout('fora',responderPlayer);
   if(G.handTelemetry&&!G.handTelemetry.settled){G.handTelemetry.settled=true;learnFromHandOutcome(winner,responderTeam===0?'run_by_team0':reason,G.handTelemetry);}
+  // ===== PÉ em corrida: quem pediu o truco (ganhou os pontos) sai =====
+  let nextP = winner===0 ? pickRandom([0,2]) : pickRandom([1,3]);
+  const lastTop=G.trickHighStrength[G.trickHighStrength.length-1];
+  if(lastTop && lastTop.p!=null && (lastTop.p%2)===winner) nextP=lastTop.p;
+  G.nextStarter=nextP;
   checkGame(winner);G.dealer=nextSeat(G.dealer);render();
 }
 
@@ -868,20 +810,11 @@ function aiRespondToRaise(responderTeam){
   const opponentShowedManilha=teamBeatenByRemaining();
   const noChanceToWin=losingTrick&&G.trickNo>=1;
   if(G.pendingLevel<3&&!acceptingWinsGame&&!noChanceToWin){
-    if(opponentShowedManilha&&manilhas===0){/* não re-aumenta */}
+    if(opponentShowedManilha&&manilhas===0){}
     else{
       let rr=0;
-      if(responderTeam===1){
-        if(manilhas>=2)rr={easy:.1,normal:.25,hard:.4}[diff];
-        else if(manilhas===1&&highCommons>=1)rr={easy:.04,normal:.12,hard:.25}[diff];
-        else if(manilhas===1)rr={easy:.02,normal:.05,hard:.12}[diff];
-        else if(highCommons>=2)rr={easy:.01,normal:.04,hard:.08}[diff];
-      } else {
-        if(manilhas>=2)rr={easy:.2,normal:.4,hard:.6}[diff];
-        else if(manilhas===1&&highCommons>=1)rr={easy:.1,normal:.25,hard:.45}[diff];
-        else if(manilhas===1)rr={easy:.05,normal:.12,hard:.25}[diff];
-        else if(highCommons>=2)rr={easy:.03,normal:.10,hard:.2}[diff];
-      }
+      if(responderTeam===1){if(manilhas>=2)rr={easy:.1,normal:.25,hard:.4}[diff];else if(manilhas===1&&highCommons>=1)rr={easy:.04,normal:.12,hard:.25}[diff];else if(manilhas===1)rr={easy:.02,normal:.05,hard:.12}[diff];else if(highCommons>=2)rr={easy:.01,normal:.04,hard:.08}[diff];}
+      else{if(manilhas>=2)rr={easy:.2,normal:.4,hard:.6}[diff];else if(manilhas===1&&highCommons>=1)rr={easy:.1,normal:.25,hard:.45}[diff];else if(manilhas===1)rr={easy:.05,normal:.12,hard:.25}[diff];else if(highCommons>=2)rr={easy:.03,normal:.10,hard:.2}[diff];}
       if(responderTeam===0)rr=Math.min(0.75,Math.max(0.02,rr+partnerMemory.aggressionBias*0.5));
       if(Math.random()<rr){reraise(responderTeam);return;}
     }
@@ -939,7 +872,7 @@ function checkGame(w){
       const bannerText=w===0?'VOCÊ FEZ O JOGO!':'ADVERSÁRIO FEZ O JOGO!';
       announce(gameMsg,bannerText,w===0?'game-win':'game-lose');
       const currentSnapshot=G;
-      G.games=[0,0];G.score=[0,0];G.game=1;G.gameHistory=[null,null,null];G.handsLog=[];
+      G.games=[0,0];G.score=[0,0];G.game=1;G.gameHistory=[null,null,null];G.handsLog=[];G.nextStarter=null;
       setTimeout(()=>{
         if(G!==currentSnapshot)return;
         const quedaBanner=w===0?'QUEDA SUA!':'QUEDA DELES!';
@@ -947,7 +880,7 @@ function checkGame(w){
         if(G)render();
       },2000);
     }else{
-      G.game++;G.score=[0,0];
+      G.game++;G.score=[0,0];G.nextStarter=null;
       const bannerText=w===0?'VOCÊ FEZ O JOGO!':'ADVERSÁRIO FEZ O JOGO!';
       announce(`Jogo ${G.game-1}: ${TEAM_NAMES[w]} venceu.`,bannerText,w===0?'game-win':'game-lose');
       G.logs.unshift(`Jogo ${G.game} iniciado.`);$('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');
