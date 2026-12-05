@@ -6,7 +6,7 @@
 <style>
 :root{--gold:#f4d37b;--green:#12613f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#19764e,#062c1d);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}main{max-width:1100px;margin:auto;padding:6px}.panel{background:#062e21c9;border:1px solid #ffffff26;border-radius:15px;padding:12px;margin:8px 0;box-shadow:0 7px 22px #00170e55}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}label{display:block;color:#d5e8dc;font-size:.9rem;margin-bottom:5px}select,button{font:600 .95rem system-ui;border:0;border-radius:10px;padding:11px 13px}select{width:100%;background:#fff;color:#123d2b}button{background:var(--gold);color:#38280a;cursor:pointer}button.secondary{background:#e8f1eb;color:#123d2b}button.red{background:#ad3038;color:white}button:disabled{opacity:.45;cursor:not-allowed}
 
-/* ===== HUD COMPACTO ===== */
+/* ===== HUD ===== */
 .hud{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:5px 8px;border-radius:10px;background:#042419e6;border:1px solid #f4d37b4d;margin:4px 0;box-shadow:0 4px 12px rgba(0,0,0,.35);font-size:.78rem}
 .hud-quedas{display:flex;flex-direction:column;align-items:center;line-height:1.1}
 .hud-quedas small{font-size:.58rem;color:#cde0d4;letter-spacing:.5px}
@@ -22,7 +22,7 @@
 /* ===== MESA ===== */
 .table{position:relative;overflow:visible;background:radial-gradient(ellipse,#218455,#0b4b31);border:5px solid #70482b;border-radius:18px;padding:6px;box-shadow:inset 0 0 25px #001d12;margin:6px 0}
 .cross{display:grid;grid-template-columns:1fr 1.4fr 1fr;grid-template-rows:auto 1.3fr auto;grid-template-areas:"tl tc tr" "ml c mr" "bl bc br";gap:3px;min-height:280px}
-.seat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:1px;justify-content:center}
+.seat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:1px;justify-content:center;border-radius:12px;transition:all .3s ease;position:relative}
 .seat-top{grid-area:tc}
 .seat-bottom{grid-area:bc}
 .seat-left{grid-area:ml}
@@ -31,13 +31,22 @@
 .seat-tr{grid-area:tr}
 .seat-bl{grid-area:bl}
 .seat-br{grid-area:br}
-.seat-label{padding:2px 6px;border-radius:6px;background:#052e20ad;font-size:.65rem;font-weight:700;color:#d5e8dc;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* Destaque do próximo a jogar */
+.seat.next-to-play{background:radial-gradient(circle at center,rgba(244,211,123,.18) 0%,rgba(244,211,123,0) 75%);box-shadow:0 0 0 2px rgba(244,211,123,.45),0 0 22px rgba(244,211,123,.35);animation:nextPulse 1.4s ease-in-out infinite}
+@keyframes nextPulse{0%,100%{box-shadow:0 0 0 2px rgba(244,211,123,.35),0 0 14px rgba(244,211,123,.25)}50%{box-shadow:0 0 0 3px rgba(244,211,123,.85),0 0 28px rgba(244,211,123,.65)}}
+.seat.next-to-play .seat-label{background:var(--gold);color:#38280a;font-weight:900;box-shadow:0 0 12px rgba(244,211,123,.7)}
+.seat.next-to-play .seat-label::after{content:' ▶';font-size:.8em;margin-left:2px}
+.seat.next-to-play .card-stack .card{animation:cardGlow 1.4s ease-in-out infinite}
+@keyframes cardGlow{0%,100%{box-shadow:0 3px 8px #00190f99,0 0 8px rgba(244,211,123,.35)}50%{box-shadow:0 4px 12px #00190f99,0 0 18px rgba(244,211,123,.9),0 0 32px rgba(244,211,123,.4)}}
+
+.seat-label{padding:2px 6px;border-radius:6px;background:#052e20ad;font-size:.65rem;font-weight:700;color:#d5e8dc;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;transition:all .3s ease}
 .seat-label.active{outline:2px solid var(--gold);color:var(--gold);background:#0b3a26}
 
 /* ===== LEQUE ===== */
 .seat-hand{position:relative;display:flex;justify-content:center;align-items:center;min-height:70px;width:100%;padding:2px 0}
 .seat-hand .card-stack{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:64px}
-.seat-hand .card-stack .card{position:absolute;top:0;left:50%}
+.seat-hand .card-stack .card{position:absolute;top:0;left:50%;transition:box-shadow .3s ease}
 .seat-hand .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 18px)) rotate(-7deg);z-index:1}
 .seat-hand .card-stack .card:nth-child(2){transform:translateX(-50%) rotate(0deg);z-index:2}
 .seat-hand .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 18px)) rotate(7deg);z-index:3}
@@ -191,7 +200,7 @@ main.shake{animation:screenShake .6s ease-out}
 <main id="appRoot">
 <section id="setup" class="panel"><div class="brand"><h1 style="margin:0;font-size:1.3rem;color:var(--gold)">🃏 TRUCO MINEIRO</h1><small>Quatro jogadores • duas duplas</small></div><h2 style="margin:.4em 0">Nova partida</h2><div class="namebox"><label for="playerName">Seu nome (jogador)</label><input id="playerName" type="text" maxlength="30" placeholder="Digite seu nome" autocomplete="name"></div><div class="row"><div><label for="difficulty">Nível dos adversários</label><select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></div><div><label for="starting">Quem começa?</label><select id="starting"><option value="you">Você</option><option value="random">Aleatório</option></select></div><div><label for="pauseTime">Pausa entre jogadas (X)</label><select id="pauseTime"><option value="0.5">0,5 segundo (Rápido)</option><option value="1">1 segundo</option><option value="1.5" selected>1,5 segundos</option><option value="2">2 segundos</option><option value="3">3 segundos (Calmo)</option><option value="4">4 segundos</option></select></div></div><p class="muted">Cada jogo vai até 12 pontos; vencer 2 jogos soma 1 queda e zera os jogos.</p><div class="malice-box"><span id="setupQuedasSummary">🏆 Quedas: 0 × 0</span><button type="button" class="secondary" id="resetQuedasSetup">🔄 Zerar quedas</button></div><div class="malice-box"><span id="partnerMaliceSummary">🧠 Parceiro: carregando...</span><button type="button" class="secondary" id="resetPartnerMalice" style="padding:5px 9px;font-size:.76rem">Zerar aprendizado</button></div><div class="row" style="margin-top:10px"><button id="start">Começar partida</button><button class="secondary" id="showRules">Regras</button></div></section>
 
-<section id="rules" class="panel hide"><h2>Regras configuradas</h2><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>: jogar (4 pts) ou correr (+2 imediato aos adversários). Se ambas as duplas estiverem em 10, é obrigatório jogar.</li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar. O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, os adversários retomam a rodada.</li><li><strong>Quem ganha a mão é o pé:</strong> na próxima mão, começa quem ganhou a mão anterior.</li><li>Cada mão é decidida em até três vazas; quem vencer duas leva a mão.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p><button id="hideRules" class="secondary">Voltar</button></section>
+<section id="rules" class="panel hide"><h2>Regras configuradas</h2><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>: jogar (4 pts) ou correr (+2 imediato aos adversários). Se ambas as duplas estiverem em 10, é obrigatório jogar.</li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar. O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, os adversários retomam a rodada.</li><li><strong>Quem ganha a mão é o pé:</strong> na próxima mão, começa quem ganhou a mão anterior.</li><li><strong>Sentido anti-horário:</strong> a ordem de jogadas segue o sentido anti-horário (pela direita): Você → Adversário 2 → Parceiro → Adversário 1 → Você.</li><li>Cada mão é decidida em até três vazas; quem vencer duas leva a mão.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p><button id="hideRules" class="secondary">Voltar</button></section>
 
 <section id="game" class="hide">
 <div class="hud">
@@ -209,11 +218,11 @@ main.shake{animation:screenShake .6s ease-out}
 
 <div class="table">
   <div class="cross">
-    <div class="seat seat-top">
+    <div class="seat seat-top" id="seatBox2">
       <div class="seat-label" id="label2">Parceiro</div>
       <div class="seat-hand" id="seatHand2"></div>
     </div>
-    <div class="seat seat-left">
+    <div class="seat seat-left" id="seatBox1">
       <div class="seat-label" id="label1">Adversário 1</div>
       <div class="seat-hand" id="seatHand1"></div>
     </div>
@@ -221,11 +230,11 @@ main.shake{animation:screenShake .6s ease-out}
       <div class="vaza">VAZA <span id="trickNo">1</span></div>
       <div class="played" id="played"></div>
     </div>
-    <div class="seat seat-right">
+    <div class="seat seat-right" id="seatBox3">
       <div class="seat-label" id="label3">Adversário 2</div>
       <div class="seat-hand" id="seatHand3"></div>
     </div>
-    <div class="seat seat-bottom">
+    <div class="seat seat-bottom" id="seatBox0">
       <div class="seat-label" id="label0">Você</div>
     </div>
   </div>
@@ -289,8 +298,10 @@ const LEVELS=[2,4,8,12];
 const CALLS=['TRUCO','SEIS','NOVE'];
 const TEAM_NAMES=['Sua dupla','Adversários'];
 const PLAYER_NAMES=['Você','Adversário 1','Parceiro','Adversário 2'];
-const NEXT_SEAT={0:1,1:2,2:3,3:0};
-const nextSeat=p=>NEXT_SEAT[p]??((p+1)%4);
+/* ===== SENTIDO ANTI-HORÁRIO (pela direita) =====
+   Você (0) → Adversário 2 (3) → Parceiro (2) → Adversário 1 (1) → Você (0) */
+const NEXT_SEAT={0:3,3:2,2:1,1:0};
+const nextSeat=p=>NEXT_SEAT[p]??((p+3)%4);
 
 const PARTNER_MEMORY_KEY='trucoMineiroPartnerMaliciaV1';
 const MATCH_STATE_KEY='trucoMineiroSavedMatchV2';
@@ -512,7 +523,6 @@ function handleMao10Offer(){
       const decider=pickRandom([1,3]);
       announce(`${PLAYER_NAMES[decider]} correu da mão de 10 (+2 pts).`,'CORREU','info',0);
       G.score[0]+=2;
-      // quem ganhou a mão de 10 (time 0) sai na próxima: um jogador do time 0 (parceiro ou você)
       G.nextStarter = pickRandom([0,2]);
       G.dealer=nextSeat(G.dealer);
       if(G.score[0]>=12){G.handOver=true;checkGame(0);render();return;}
@@ -529,7 +539,6 @@ function resolveMao10(humanYes){
   if(humanYes){announce('Mão de 10 aceita (4 pts).','MÃO DE 10','shout',3);G.maoDe10=true;G.stake=4;render();scheduleAiStep(()=>startNormalHand(),getPauseMs(),null);return;}
   announce(`Você correu da mão de 10 (+2 pts adversários).`,'CORREU','info',0);
   G.score[1]+=2;
-  // quem ganhou (time 1) sai na próxima
   G.nextStarter = pickRandom([1,3]);
   G.dealer=nextSeat(G.dealer);
   if(G.score[1]>=12){G.handOver=true;checkGame(1);render();return;}
@@ -539,11 +548,9 @@ function resolveMao10(humanYes){
 
 function startNormalHand(){
   if(!G||G.matchOver)return;
-  // ===== PÉ: quem ganhou a mão anterior começa =====
   if(G.nextStarter!==null && G.nextStarter!==undefined && G.nextStarter>=0 && G.nextStarter<4){
     G.handStarter = G.nextStarter;
   } else {
-    // primeira mão: usa o "quem começa" escolhido no setup
     G.handStarter = nextSeat(G.dealer);
   }
   G.leadPlayer=G.handStarter;
@@ -574,7 +581,21 @@ $('hudJogo0').textContent=G.games[0];$('hudJogo1').textContent=G.games[1];
 $('hudPts0').textContent=G.score[0];$('hudPts1').textContent=G.score[1];
 $('hudHandNo').textContent=G.hand;
 $('hudStake').textContent=G.maoDe10?'MÃO 10 · 4':`${G.stake} PTS`;
-for(let p=0;p<4;p++){const lbl=$('label'+p);if(lbl){lbl.textContent=getSeatDisplayName(p);lbl.classList.toggle('active',!G.handOver&&G.turn===p&&!G.resolvingTrick&&G.pendingLevel===null);}}
+
+// Determina quem é o "próximo a jogar" (destaque)
+const nextToPlay = (!G.handOver && !G.resolvingTrick && G.pendingLevel===null && G.turn>=0 && G.turn<4) ? G.turn : -1;
+for(let p=0;p<4;p++){
+  const lbl=$('label'+p);
+  const box=$('seatBox'+p);
+  if(lbl){
+    lbl.textContent=getSeatDisplayName(p);
+    lbl.classList.toggle('active', nextToPlay===p);
+  }
+  if(box){
+    box.classList.toggle('next-to-play', nextToPlay===p);
+  }
+}
+
 const seatHandMap={1:'seatHand1',2:'seatHand2',3:'seatHand3'};
 for(const p of [1,2,3]){const cont=$(seatHandMap[p]);if(!cont)continue;const cards=G.players[p]||[];if(cards.length===0){cont.innerHTML='';continue;}cont.innerHTML=`<div class="card-stack">${cards.map(()=>cardBackHTML()).join('')}</div><div class="count">${cards.length} carta${cards.length===1?'':'s'}</div>`;}
 $('trickNo').textContent=G.handOver?Math.max(1,G.trickNo):Math.min(G.trickNo+1,3);
@@ -642,10 +663,7 @@ scheduleAiStep(()=>{if(!G||G.handOver)return;if(G.turn===0){announce(`${G.trickN
 function finishHand(w,reason='tricks'){
 if(!G)return;G.score[w]+=G.stake;G.handOver=true;G.handWinner=w;
 G.handsLog.push({game:G.game,hand:G.hand,winner:w,stake:G.stake});
-// ===== PÉ: quem ganhou a mão é o próximo a sair =====
-// escolhe um jogador do time vencedor (o que tiver jogado a última carta vencedora, se conhecida; senão alterna)
 let nextP = w===0 ? pickRandom([0,2]) : pickRandom([1,3]);
-// tenta usar quem ganhou a última vaza se for do time vencedor
 const lastTop=G.trickHighStrength[G.trickHighStrength.length-1];
 if(lastTop && lastTop.p!=null && (lastTop.p%2)===w) nextP=lastTop.p;
 G.nextStarter=nextP;
@@ -694,7 +712,6 @@ function runFromRaise(responderTeam,reason='run'){
   announce(`${TEAM_NAMES[responderTeam]} correu (+${runValue} pts ${TEAM_NAMES[winner]})`,'CORREU','info',0);
   speakShout('fora',responderPlayer);
   if(G.handTelemetry&&!G.handTelemetry.settled){G.handTelemetry.settled=true;learnFromHandOutcome(winner,responderTeam===0?'run_by_team0':reason,G.handTelemetry);}
-  // ===== PÉ em corrida: quem pediu o truco (ganhou os pontos) sai =====
   let nextP = winner===0 ? pickRandom([0,2]) : pickRandom([1,3]);
   const lastTop=G.trickHighStrength[G.trickHighStrength.length-1];
   if(lastTop && lastTop.p!=null && (lastTop.p%2)===winner) nextP=lastTop.p;
