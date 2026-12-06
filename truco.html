@@ -21,7 +21,7 @@
 
 /* ===== MESA ===== */
 .table{position:relative;overflow:visible;background:radial-gradient(ellipse,#218455,#0b4b31);border:5px solid #70482b;border-radius:18px;padding:6px;box-shadow:inset 0 0 25px #001d12;margin:6px 0}
-.cross{display:grid;grid-template-columns:1fr 1.4fr 1fr;grid-template-rows:auto 1.3fr auto;grid-template-areas:"tl tc tr" "ml c mr" "bl bc br";gap:3px;min-height:280px}
+.cross{display:grid;grid-template-columns:1fr 1.4fr 1fr;grid-template-rows:auto 1.3fr auto;grid-template-areas:"tl tc tr" "ml c mr" "bl bc br";gap:3px;min-height:300px}
 .seat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:1px;justify-content:center;border-radius:12px;transition:all .3s ease;position:relative}
 .seat-top{grid-area:tc}
 .seat-bottom{grid-area:bc}
@@ -58,7 +58,7 @@
 .seat-hand .card .art-box{inset:11px 8px}
 
 /* ===== VAZA ===== */
-.center-cross{grid-area:c;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:6px;background:radial-gradient(circle,#1d6b47 0%,#0a3a25 100%);border-radius:50%/30%;border:2px dashed #ffffff33;min-height:130px}
+.center-cross{grid-area:c;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:6px;background:radial-gradient(circle,#1d6b47 0%,#0a3a25 100%);border-radius:50%/30%;border:2px dashed #ffffff33;min-height:145px}
 .center-cross .vaza{font-size:.62rem;opacity:.75;letter-spacing:1.5px;font-weight:700}
 .center-cross .played{display:flex;justify-content:center;align-items:flex-end;gap:0;flex-wrap:nowrap;min-height:120px;position:relative;width:100%;padding:0 4px}
 .center-cross .played > div{display:flex;flex-direction:column;align-items:center;position:relative;margin-left:-50px;transition:transform .2s}
@@ -160,8 +160,8 @@ main.shake{animation:screenShake .6s ease-out}
 @media(max-width:640px){
   main{padding:4px}
   .table{padding:4px;border-width:4px;border-radius:14px}
-  .cross{min-height:220px;gap:2px;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto 1.2fr auto}
-  .center-cross{min-height:110px;padding:3px}
+  .cross{min-height:235px;gap:2px;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto 1.2fr auto}
+  .center-cross{min-height:125px;padding:3px}
   .center-cross .played{min-height:100px;padding:0 2px}
   .center-cross .played .card{width:74px;height:108px;padding:3px 4px;border-radius:7px}
   .center-cross .played .card .corner{font-size:.88rem;width:14px}
@@ -298,8 +298,6 @@ const LEVELS=[2,4,8,12];
 const CALLS=['TRUCO','SEIS','NOVE'];
 const TEAM_NAMES=['Sua dupla','Adversários'];
 const PLAYER_NAMES=['Você','Adversário 1','Parceiro','Adversário 2'];
-/* ===== SENTIDO ANTI-HORÁRIO (pela direita) =====
-   Você (0) → Adversário 2 (3) → Parceiro (2) → Adversário 1 (1) → Você (0) */
 const NEXT_SEAT={0:3,3:2,2:1,1:0};
 const nextSeat=p=>NEXT_SEAT[p]??((p+3)%4);
 
@@ -312,7 +310,6 @@ let quedas=[0,0];
 let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
 let chosenVoice=null;
 
-/* ============ ESPADAS ============ */
 function spadeFourSVG(){
   return `<svg viewBox="0 0 60 84" aria-hidden="true">
     <defs><linearGradient id="spadeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffdf8"/><stop offset="100%" stop-color="#f0e6d2"/></linearGradient></defs>
@@ -582,7 +579,6 @@ $('hudPts0').textContent=G.score[0];$('hudPts1').textContent=G.score[1];
 $('hudHandNo').textContent=G.hand;
 $('hudStake').textContent=G.maoDe10?'MÃO 10 · 4':`${G.stake} PTS`;
 
-// Determina quem é o "próximo a jogar" (destaque)
 const nextToPlay = (!G.handOver && !G.resolvingTrick && G.pendingLevel===null && G.turn>=0 && G.turn<4) ? G.turn : -1;
 for(let p=0;p<4;p++){
   const lbl=$('label'+p);
