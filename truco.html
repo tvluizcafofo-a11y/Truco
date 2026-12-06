@@ -649,7 +649,23 @@ const vazaNum=G.trickNo+1;const vazaMsg=winner<0?`${vazaNum}ª vaza empatada`:`$
 G.plays=[];G.trickNo++;
 const t1=G.trickWins[0],t2=G.trickWins[1],t3=G.trickWins[2];let handWinner=null;
 if(G.trickNo===2){if(t1!==-1&&t1===t2)handWinner=t1;else if(t1!==-1&&t2===-1)handWinner=t1;else if(t1===-1&&t2!==-1){const h2=G.trickHighStrength[1];handWinner=(h2&&h2.team!==undefined)?h2.team:t2;}}
-if(G.trickNo===3&&handWinner===null){if(t3!==-1)handWinner=t3;else handWinner=G.handStarter%2;}
+
+
+
+
+if(G.trickNo===3&&handWinner===null){
+  if(t3!==-1) handWinner=t3;
+  else if(t1!==-1) handWinner=t1;       // 3ª empatada → quem ganhou a 1ª leva
+  else if(t2!==-1) handWinner=t2;       // se a 1ª também empatou, decide a 2ª
+  else {
+    const h1=G.trickHighStrength[0];
+    const h2=G.trickHighStrength[1];
+    handWinner = (h1&&h1.team!==undefined) ? h1.team
+                : (h2&&h2.team!==undefined) ? h2.team
+                : G.handStarter%2;
+  }
+}
+
 say(vazaMsg,winner===0?'win':'alert');
 if(handWinner!==null){render();scheduleAiStep(()=>finishHand(handWinner,'tricks'),getPauseMs(),'finish');return;}
 G.turn=G.leadPlayer;render();
