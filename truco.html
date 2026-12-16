@@ -66,18 +66,18 @@
 .seat-hand .card .corner-suit{font-size:.54rem}
 .seat-hand .card .art-box{inset:11px 8px}
 
-/* ===== MÃO DE 10: revelar cartas do parceiro (DOBRO DO TAMANHO) ===== */
+/* ===== MÃO DE 10: revelar cartas do parceiro (2x normal + 40% = 2.8x) ===== */
 .seat.revealed{background:radial-gradient(circle at center,rgba(244,211,123,.24) 0%,rgba(244,211,123,0) 78%);box-shadow:0 0 0 2px rgba(244,211,123,.55),0 0 28px rgba(244,211,123,.4)}
 .seat.revealed .seat-label{background:var(--gold);color:#38280a;font-weight:900;box-shadow:0 0 14px rgba(244,211,123,.85)}
-.seat-hand.revealed{min-height:180px;padding:8px 0}
-.seat-hand.revealed .card-stack{height:170px}
-.seat-hand.revealed .card{width:104px;height:152px;padding:6px 7px;border-radius:9px;--pip:2rem}
-.seat-hand.revealed .card .corner{font-size:1.15rem;width:18px}
-.seat-hand.revealed .card .corner-suit{font-size:.95rem}
-.seat-hand.revealed .card .art-box{inset:23px 15px}
-.seat-hand.revealed .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 40px)) rotate(-8deg)}
-.seat-hand.revealed .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 40px)) rotate(8deg)}
-.seat-hand.revealed .card-stack .card{box-shadow:0 6px 16px #000c,0 0 0 2px rgba(244,211,123,.8)}
+.seat-hand.revealed{min-height:252px;padding:12px 0}
+.seat-hand.revealed .card-stack{height:238px}
+.seat-hand.revealed .card{width:146px;height:213px;padding:8px 9px;border-radius:11px;--pip:2.8rem}
+.seat-hand.revealed .card .corner{font-size:1.6rem;width:25px}
+.seat-hand.revealed .card .corner-suit{font-size:1.33rem}
+.seat-hand.revealed .card .art-box{inset:32px 21px}
+.seat-hand.revealed .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 56px)) rotate(-8deg)}
+.seat-hand.revealed .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 56px)) rotate(8deg)}
+.seat-hand.revealed .card-stack .card{box-shadow:0 8px 22px #000c,0 0 0 3px rgba(244,211,123,.85)}
 
 .center-cross{grid-area:c;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:6px;background:radial-gradient(circle,#1d6b47 0%,#0a3a25 100%);border-radius:50%/30%;border:2px dashed #ffffff33;min-height:145px}
 .center-cross .vaza{font-size:.62rem;opacity:.75;letter-spacing:1.5px;font-weight:700}
@@ -210,15 +210,15 @@ main.shake{animation:screenShake .6s ease-out}
   .seat-hand .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 13px)) rotate(7deg)}
   .seat-hand .count{font-size:.52rem}
 
-  /* revelado em mobile — dobrado */
-  .seat-hand.revealed{min-height:130px}
-  .seat-hand.revealed .card-stack{height:120px}
-  .seat-hand.revealed .card{width:76px;height:112px;padding:4px 5px;border-radius:7px;--pip:1.5rem}
-  .seat-hand.revealed .card .corner{font-size:.85rem;width:13px}
-  .seat-hand.revealed .card .corner-suit{font-size:.7rem}
-  .seat-hand.revealed .card .art-box{inset:17px 11px}
-  .seat-hand.revealed .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 28px)) rotate(-8deg)}
-  .seat-hand.revealed .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 28px)) rotate(8deg)}
+  /* revelado em mobile — 2.8x do normal */
+  .seat-hand.revealed{min-height:182px;padding:6px 0}
+  .seat-hand.revealed .card-stack{height:168px}
+  .seat-hand.revealed .card{width:106px;height:157px;padding:5px 6px;border-radius:9px;--pip:2.1rem}
+  .seat-hand.revealed .card .corner{font-size:1.2rem;width:18px}
+  .seat-hand.revealed .card .corner-suit{font-size:.98rem}
+  .seat-hand.revealed .card .art-box{inset:24px 15px}
+  .seat-hand.revealed .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 39px)) rotate(-8deg)}
+  .seat-hand.revealed .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 39px)) rotate(8deg)}
 
   .hand{padding:20px 4px 6px;min-height:170px}
   .hand button{margin-left:-30px}
@@ -391,6 +391,7 @@ const MATCH_STATE_KEY='trucoMineiroSavedMatchV2';
 const QUEDAS_KEY='trucoMineiroQuedasV1';
 const NOMES_KEY='trucoMineiroNomesV1';
 const COACHING_KEY='trucoMineiroCoachingV1';
+const DIFFICULTY_KEY='trucoMineiroDifficultyV1';
 
 let PLAYER_NAMES=[...PLAYER_NAMES_DEFAULT];
 function loadNames(){
@@ -416,6 +417,19 @@ function saveNames(){
   }
   try{ localStorage.setItem(NOMES_KEY, JSON.stringify(PLAYER_NAMES)); }catch(e){}
   if($('label0')) $('label0').textContent = PLAYER_NAMES[0];
+}
+
+// ===== Persistência do nível do último jogo =====
+function saveDifficultyPref(){
+  try{ if($('difficulty')) localStorage.setItem(DIFFICULTY_KEY,$('difficulty').value); }catch(e){}
+}
+function loadDifficultyPref(){
+  try{
+    const saved=localStorage.getItem(DIFFICULTY_KEY);
+    if(saved && $('difficulty') && $('difficulty').querySelector(`option[value="${saved}"]`)){
+      $('difficulty').value=saved;
+    }
+  }catch(e){}
 }
 
 let G=null, aiTimer=null, scheduledSeat=null, bannerTimer=null, audioCtx=null, soundEnabled=true;
@@ -559,7 +573,7 @@ function learnFromHandOutcome(winnerTeam,reason,handCtx){if(!handCtx)return;part
 function persistMatchState(){try{if(!G){localStorage.removeItem(MATCH_STATE_KEY);return;}const snapshot={difficulty:G.difficulty,score:[...G.score],games:[...G.games],gameHistory:G.gameHistory.map(h=>h?{score:[...h.score],winner:h.winner}:null),game:G.game,hand:G.hand,dealer:G.dealer,nextStarter:G.nextStarter??null,trickNo:G.trickNo,trickWins:[...G.trickWins],trickHighStrength:[...G.trickHighStrength],plays:G.plays.map(x=>({p:x.p,c:x.c,encoberta:!!x.encoberta})),players:G.players.map(hand=>hand.map(c=>({r:c.r,s:c.s}))),stake:G.stake,stakeLevel:G.stakeLevel,pendingLevel:G.pendingLevel,pendingRaiser:G.pendingRaiser,pendingPlayer:G.pendingPlayer,lastProposer:G.lastProposer,justAccepted:!!G.justAccepted,handOver:!!G.handOver,handWinner:G.handWinner,handsLog:[...G.handsLog],matchOver:!!G.matchOver,turn:G.turn,leadPlayer:G.leadPlayer,handStarter:G.handStarter,logs:[...G.logs],maoDe10:!!G.maoDe10,pendingMao10:!!G.pendingMao10,mao10AiAlsoAt10:!!G.mao10AiAlsoAt10,handTelemetry:G.handTelemetry?{...G.handTelemetry}:createHandTelemetry(),statusMsg:G.statusMsg||'Sua vez.'};localStorage.setItem(MATCH_STATE_KEY,JSON.stringify(snapshot));}catch(e){}}
 function clearSavedMatchState(){try{localStorage.removeItem(MATCH_STATE_KEY);}catch(e){}}
 function loadSavedMatchState(){try{const raw=localStorage.getItem(MATCH_STATE_KEY);if(!raw)return null;const s=JSON.parse(raw);if(!s||!Array.isArray(s.score)||!Array.isArray(s.games)||!Array.isArray(s.players)||s.players.length!==4)return null;return{difficulty:s.difficulty||'normal',score:[Number(s.score[0])||0,Number(s.score[1])||0],games:[Number(s.games[0])||0,Number(s.games[1])||0],gameHistory:Array.isArray(s.gameHistory)?s.gameHistory:[null,null,null],game:Number(s.game)||1,hand:Number(s.hand)||1,dealer:Number(s.dealer)||0,nextStarter:s.nextStarter??null,trickNo:Number(s.trickNo)||0,trickWins:Array.isArray(s.trickWins)?s.trickWins:[],trickHighStrength:Array.isArray(s.trickHighStrength)?s.trickHighStrength:[],plays:Array.isArray(s.plays)?s.plays:[],players:s.players.map(h=>Array.isArray(h)?h:[]),stake:Number(s.stake)||2,stakeLevel:Number(s.stakeLevel)||0,pendingLevel:s.pendingLevel??null,pendingRaiser:s.pendingRaiser??null,pendingPlayer:s.pendingPlayer??null,lastProposer:s.lastProposer??null,justAccepted:!!s.justAccepted,handOver:!!s.handOver,handWinner:s.handWinner??null,handsLog:Array.isArray(s.handsLog)?s.handsLog:[],matchOver:!!s.matchOver,turn:typeof s.turn==='number'?s.turn:0,leadPlayer:typeof s.leadPlayer==='number'?s.leadPlayer:0,handStarter:typeof s.handStarter==='number'?s.handStarter:0,logs:Array.isArray(s.logs)?s.logs:[],maoDe10:!!s.maoDe10,pendingMao10:!!s.pendingMao10,mao10AiAlsoAt10:!!s.mao10AiAlsoAt10,resolvingTrick:false,handTelemetry:s.handTelemetry?{...createHandTelemetry(),...s.handTelemetry}:createHandTelemetry(),statusMsg:s.statusMsg||'Partida retomada.'};}catch(e){return null;}}
-function resumeSavedMatchIfAvailable(){const saved=loadSavedMatchState();if(!saved)return false;G=saved;if(G.difficulty&&$('difficulty').querySelector(`option[value="${G.difficulty}"]`))$('difficulty').value=G.difficulty;$('welcome').classList.add('hide');$('setup').classList.add('hide');$('rules').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');render();if(G.matchOver)return true;if(G.handOver){scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);return true;}if(G.pendingMao10)return true;if(G.pendingLevel!==null){if(G.pendingRaiser===0)scheduleAiStep(()=>aiRespondToRaise(1),getPauseMs(),null);return true;}ensureAiTurnRuns();return true;}
+function resumeSavedMatchIfAvailable(){const saved=loadSavedMatchState();if(!saved)return false;G=saved;if(G.difficulty&&$('difficulty').querySelector(`option[value="${G.difficulty}"]`))$('difficulty').value=G.difficulty;saveDifficultyPref();$('welcome').classList.add('hide');$('setup').classList.add('hide');$('rules').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');render();if(G.matchOver)return true;if(G.handOver){scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);return true;}if(G.pendingMao10)return true;if(G.pendingLevel!==null){if(G.pendingRaiser===0)scheduleAiStep(()=>aiRespondToRaise(1),getPauseMs(),null);return true;}ensureAiTurnRuns();return true;}
 
 function openConfirmModal(title,message,onYes){if(confirmModalOpen||coachingModalOpen)return;confirmModalOpen=true;pendingConfirmAction=onYes;$('confirmTitle').textContent=title;$('confirmMessage').textContent=message;disabledForModal=[];document.querySelectorAll('#appRoot button, #appRoot select, #appRoot input').forEach(el=>{if(!el.disabled){el.disabled=true;disabledForModal.push(el);}});$('confirmBackdrop').classList.remove('hide');$('confirmNo').focus();}
 function closeConfirmModal(){if(!confirmModalOpen)return;confirmModalOpen=false;pendingConfirmAction=null;$('confirmBackdrop').classList.add('hide');disabledForModal.forEach(el=>el.disabled=false);disabledForModal=[];if(G){render();ensureAiTurnRuns();}}
@@ -735,7 +749,7 @@ function say(t,sfx=null){if(!G)return;G.logs.unshift(t);$('log').innerHTML=G.log
 function createHandTelemetry(){return{hadOppRaise:false,hadTeam0Raise:false,humanRaised:false,humanRan:false,humanAccepted:false,team0WeakRaise:false,settled:false};}
 
 function start(){
-  clearAllTimers();ensureAudio();prepareVoices();saveNames();savePausePref();
+  clearAllTimers();ensureAudio();prepareVoices();saveNames();savePausePref();saveDifficultyPref();
   G={difficulty:$('difficulty').value,score:[0,0],games:[0,0],gameHistory:[null,null,null],game:1,hand:0,dealer:$('starting').value==='you'?3:Math.floor(Math.random()*4),nextStarter:null,trickNo:0,trickWins:[],trickHighStrength:[],plays:[],players:[[],[],[],[]],stake:2,stakeLevel:0,pendingLevel:null,pendingRaiser:null,pendingPlayer:null,lastProposer:null,justAccepted:false,handOver:false,handWinner:null,handsLog:[],matchOver:false,turn:0,leadPlayer:0,handStarter:0,logs:[],maoDe10:false,encobertaMode:false,pendingMao10:false,mao10AiAlsoAt10:false,resolvingTrick:false,handTelemetry:createHandTelemetry(),statusMsg:'Preparando...'};
   persistMatchState();
   $('welcome').classList.add('hide');
@@ -908,10 +922,38 @@ function put(p,c,encoberta){
 
 function cardCallout(p,c,encoberta){const who=getSeatDisplayName(p);if(encoberta)return `${who} jogou encoberta`;return `${who}: ${c.r}${c.s}`;}
 
+/* ==== resolveTrick: regra "vencedor da última vaza é mão" (com fallback p/ último vencedor em empate) ==== */
 function resolveTrick(){
 if(!G||G.handOver)return;G.resolvingTrick=false;
-const faceUp=G.plays.filter(x=>!x.encoberta);let winner=-1,trickTopCard=null;
-if(faceUp.length>0){const max=Math.max(...faceUp.map(x=>strength(x.c)));const top=faceUp.filter(x=>strength(x.c)===max);const teams=[...new Set(top.map(x=>x.p%2))];winner=teams.length===1?teams[0]:-1;if(winner!==-1){const wp=top.find(x=>x.p%2===winner);G.leadPlayer=wp.p;trickTopCard=wp;}else{G.leadPlayer=G.handStarter;trickTopCard=top[0];}}else{G.leadPlayer=G.handStarter;}
+const faceUp=G.plays.filter(x=>!x.encoberta);
+let winner=-1,trickTopCard=null,leadNextPlayer=null;
+if(faceUp.length>0){
+  const max=Math.max(...faceUp.map(x=>strength(x.c)));
+  const top=faceUp.filter(x=>strength(x.c)===max);
+  const teams=[...new Set(top.map(x=>x.p%2))];
+  winner=teams.length===1?teams[0]:-1;
+  if(winner!==-1){
+    const wp=top.find(x=>x.p%2===winner);
+    leadNextPlayer=wp.p;
+    trickTopCard=wp;
+  }else{
+    trickTopCard=top[0];
+  }
+}
+// "Sempre será mão o vencedor da última vaza".
+// Se a vaza atual empatou (sem vencedor), usa o vencedor da última vaza que teve vencedor;
+// se nenhuma vaza teve vencedor ainda, mantém o handStarter (quem começou a mão).
+if(leadNextPlayer===null){
+  for(let i=G.trickWins.length-1;i>=0;i--){
+    if(G.trickWins[i]!==-1){
+      const hp=G.trickHighStrength[i];
+      if(hp&&hp.p!=null){ leadNextPlayer=hp.p; }
+      break;
+    }
+  }
+}
+if(leadNextPlayer===null) leadNextPlayer=G.handStarter;
+G.leadPlayer=leadNextPlayer;
 G.trickWins.push(winner);
 G.trickHighStrength.push(trickTopCard?{p:trickTopCard.p,team:trickTopCard.p%2,val:strength(trickTopCard.c)}:null);
 const vazaNum=G.trickNo+1;const vazaMsg=winner<0?`${vazaNum}ª vaza empatada`:`${vazaNum}ª vaza: ${winner===0?'Nós':'Eles'}`;
@@ -1266,6 +1308,8 @@ function showRules(){
 }
 
 quedas=loadQuedas();loadNames();updateQuedasDisplay();prepareVoices();updatePartnerMaliceUI();
+loadDifficultyPref();
+$('difficulty').addEventListener('change',saveDifficultyPref);
 $('resetQuedasSetup').onclick=()=>openConfirmModal('Zerar quedas?','Zerar placar de quedas?',resetQuedasNow);
 $('resetPartnerMalice').onclick=()=>{partnerMemory=defaultPartnerMemory();savePartnerMemory();};
 $('pauseTime').addEventListener('change',savePausePref);loadPausePref();
