@@ -66,18 +66,18 @@
 .seat-hand .card .corner-suit{font-size:.54rem}
 .seat-hand .card .art-box{inset:11px 8px}
 
-/* ===== MÃO DE 10: revelar cartas do parceiro ===== */
-.seat.revealed{background:radial-gradient(circle at center,rgba(244,211,123,.16) 0%,rgba(244,211,123,0) 72%)}
-.seat.revealed .seat-label{background:var(--gold);color:#38280a;font-weight:900;box-shadow:0 0 12px rgba(244,211,123,.7)}
-.seat-hand.revealed{min-height:100px;padding:4px 0}
-.seat-hand.revealed .card-stack{height:96px}
-.seat-hand.revealed .card{width:72px;height:102px;padding:4px 5px;border-radius:7px;--pip:1.15rem}
-.seat-hand.revealed .card .corner{font-size:.75rem;width:11px}
-.seat-hand.revealed .card .corner-suit{font-size:.62rem}
-.seat-hand.revealed .card .art-box{inset:15px 10px}
-.seat-hand.revealed .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 22px)) rotate(-8deg)}
-.seat-hand.revealed .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 22px)) rotate(8deg)}
-.seat-hand.revealed .card-stack .card{box-shadow:0 4px 12px #000c,0 0 0 2px rgba(244,211,123,.7)}
+/* ===== MÃO DE 10: revelar cartas do parceiro (DOBRO DO TAMANHO) ===== */
+.seat.revealed{background:radial-gradient(circle at center,rgba(244,211,123,.24) 0%,rgba(244,211,123,0) 78%);box-shadow:0 0 0 2px rgba(244,211,123,.55),0 0 28px rgba(244,211,123,.4)}
+.seat.revealed .seat-label{background:var(--gold);color:#38280a;font-weight:900;box-shadow:0 0 14px rgba(244,211,123,.85)}
+.seat-hand.revealed{min-height:180px;padding:8px 0}
+.seat-hand.revealed .card-stack{height:170px}
+.seat-hand.revealed .card{width:104px;height:152px;padding:6px 7px;border-radius:9px;--pip:2rem}
+.seat-hand.revealed .card .corner{font-size:1.15rem;width:18px}
+.seat-hand.revealed .card .corner-suit{font-size:.95rem}
+.seat-hand.revealed .card .art-box{inset:23px 15px}
+.seat-hand.revealed .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 40px)) rotate(-8deg)}
+.seat-hand.revealed .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 40px)) rotate(8deg)}
+.seat-hand.revealed .card-stack .card{box-shadow:0 6px 16px #000c,0 0 0 2px rgba(244,211,123,.8)}
 
 .center-cross{grid-area:c;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:6px;background:radial-gradient(circle,#1d6b47 0%,#0a3a25 100%);border-radius:50%/30%;border:2px dashed #ffffff33;min-height:145px}
 .center-cross .vaza{font-size:.62rem;opacity:.75;letter-spacing:1.5px;font-weight:700}
@@ -210,15 +210,15 @@ main.shake{animation:screenShake .6s ease-out}
   .seat-hand .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 13px)) rotate(7deg)}
   .seat-hand .count{font-size:.52rem}
 
-  /* revelado em mobile */
-  .seat-hand.revealed{min-height:84px}
-  .seat-hand.revealed .card-stack{height:80px}
-  .seat-hand.revealed .card{width:60px;height:84px;padding:3px 4px;border-radius:6px;--pip:0.9rem}
-  .seat-hand.revealed .card .corner{font-size:.62rem;width:9px}
-  .seat-hand.revealed .card .corner-suit{font-size:.5rem}
-  .seat-hand.revealed .card .art-box{inset:12px 8px}
-  .seat-hand.revealed .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 18px)) rotate(-8deg)}
-  .seat-hand.revealed .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 18px)) rotate(8deg)}
+  /* revelado em mobile — dobrado */
+  .seat-hand.revealed{min-height:130px}
+  .seat-hand.revealed .card-stack{height:120px}
+  .seat-hand.revealed .card{width:76px;height:112px;padding:4px 5px;border-radius:7px;--pip:1.5rem}
+  .seat-hand.revealed .card .corner{font-size:.85rem;width:13px}
+  .seat-hand.revealed .card .corner-suit{font-size:.7rem}
+  .seat-hand.revealed .card .art-box{inset:17px 11px}
+  .seat-hand.revealed .card-stack .card:nth-child(1){transform:translateX(calc(-50% - 28px)) rotate(-8deg)}
+  .seat-hand.revealed .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 28px)) rotate(8deg)}
 
   .hand{padding:20px 4px 6px;min-height:170px}
   .hand button{margin-left:-30px}
@@ -756,7 +756,6 @@ function handleMao10Offer(){
       announce('Mão de 10: ambas as duplas em 10 — obrigatório jogar!','MÃO DE 10','info',0);
     }else{
       announce('Mão de 10: veja as cartas do parceiro e decida!','VEJA AS CARTAS DO PARCEIRO','info',0);
-      // Banner ampliado (3,5s) para dar tempo de ver as cartas do parceiro
       clearTimeout(bannerTimer);
       bannerTimer=setTimeout(()=>{
         const overlay=$('bannerOverlay');
@@ -1045,11 +1044,8 @@ function teamWeHaveTrick(){
 function aiPartnerRunDecision(){
   const hand=G.players[2]||[];if(hand.length===0)return true;
   const weHaveTrick = teamWeHaveTrick();
-  // Regra base: zap/7♥ + vaza + pode ganhar a vaza atual → fica (não corre)
   if(partnerHasStrongCardForRaise(hand) && weHaveTrick && partnerCanWinCurrentTrick(hand)) return false;
-  // Regra base: só cartas abaixo de 3 + zero vazas → corre
   if(partnerHasOnlyBelowThree(hand) && !weHaveTrick) return true;
-  // Instruções (coaching) do usuário
   if(coaching.rules.manilhas_accept&&hand.filter(c=>strength(c)>=100).length>=2)return false;
   if(coaching.rules.win_accept&&hasGuaranteedWin(hand))return false;
   const manilhas=hand.filter(c=>strength(c)>=100).length;const highCommons=hand.filter(c=>strength(c)>=8&&strength(c)<100).length;
@@ -1080,13 +1076,11 @@ function teamBeatenByRemaining(){
 function evaluateAiRaise(hand,team){
   if(G.lastProposer===team)return false;
   if(G.maoDe10||G.stakeLevel>=3)return false;
-  // Regra base do parceiro: zap/7♥ + vaza + pode ganhar a vaza atual → DEVE pedir
   if(team === 0){
     if(partnerHasStrongCardForRaise(hand) && teamWeHaveTrick() && partnerCanWinCurrentTrick(hand)) return true;
   }
   if(teamCannotWinCurrentTrick(team)&&G.trickNo>=1)return false;
   if(teamBeatenByRemaining()){const myManilhas=hand.filter(c=>strength(c)>=100).length;if(myManilhas===0)return false;}
-  // Regra base do parceiro: só cartas abaixo de 3 + zero vazas → NÃO deve trucar
   if(team === 0){
     if(partnerHasOnlyBelowThree(hand) && !teamWeHaveTrick()) return false;
   }
@@ -1142,12 +1136,10 @@ function aiRespondToRaise(responderTeam){
   const noChanceToWin=losingTrick&&G.trickNo>=1;
   if(responderTeam===0&&!acceptingWinsGame){
     const partnerHand=G.players[2]||[];
-    // Regra base: zap/7♥ + vaza + pode ganhar → aumenta (ou aceita se já estiver no máximo)
     if(partnerHasStrongCardForRaise(partnerHand) && teamWeHaveTrick() && partnerCanWinCurrentTrick(partnerHand)){
       if(G.pendingLevel<3){ reraise(0); return; }
       acceptRaise(0); return;
     }
-    // Regra base: só cartas abaixo de 3 + zero vazas → corre
     if(partnerHasOnlyBelowThree(partnerHand) && !teamWeHaveTrick()){
       runFromRaise(0); return;
     }
@@ -1302,9 +1294,6 @@ $('toggleInfo').onclick=()=>{const hidden=$('infoPanels').classList.contains('hi
 $('btnCoaching').onclick=openCoachingModal;
 $('coachingClose').onclick=closeCoachingModal;
 window.addEventListener('beforeunload',()=>{if(G&&!G.matchOver)persistMatchState();});
-
-if(!resumeSavedMatchViaSaved()){ /* placeholder */ }
-function resumeSavedMatchViaSaved(){ return resumeSavedMatchIfAvailable(); }
 
 if(!resumeSavedMatchIfAvailable()){
   showWelcome();
