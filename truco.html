@@ -755,7 +755,15 @@ function handleMao10Offer(){
     if(aiAt10){
       announce('Mão de 10: ambas as duplas em 10 — obrigatório jogar!','MÃO DE 10','info',0);
     }else{
-      announce('Mão de 10: veja as cartas do parceiro e decida!','MÃO DE 10','info',0);
+      announce('Mão de 10: veja as cartas do parceiro e decida!','VEJA AS CARTAS DO PARCEIRO','info',0);
+      // Banner ampliado (3,5s) para dar tempo de ver as cartas do parceiro
+      clearTimeout(bannerTimer);
+      bannerTimer=setTimeout(()=>{
+        const overlay=$('bannerOverlay');
+        if(overlay){overlay.classList.add('hide');overlay.innerHTML='';}
+        const mainEl=document.querySelector('main');
+        if(mainEl)mainEl.classList.remove('shake');
+      },3500);
     }
     render();return;
   }
@@ -1017,8 +1025,31 @@ function humanTryRun(responderTeam){
   },getPauseMs(),'consult');
 }
 
+function partnerHasStrongCardForRaise(hand){
+  return hand.some(c => (c.r === '4' && c.s === '♣') || (c.r === '7' && c.s === '♥'));
+}
+function partnerCanWinCurrentTrick(hand){
+  const faceUp = G.plays.filter(x => !x.encoberta);
+  if(faceUp.length === 0) return true;
+  const tableMax = Math.max(...faceUp.map(x => strength(x.c)));
+  const bestInHand = hand.length ? Math.max(...hand.map(c => strength(c))) : -1;
+  return bestInHand > tableMax;
+}
+function partnerHasOnlyBelowThree(hand){
+  return hand.length > 0 && hand.every(c => strength(c) < 10);
+}
+function teamWeHaveTrick(){
+  return G.trickWins.includes(0);
+}
+
 function aiPartnerRunDecision(){
   const hand=G.players[2]||[];if(hand.length===0)return true;
+  const weHaveTrick = teamWeHaveTrick();
+  // Regra base: zap/7♥ + vaza + pode ganhar a vaza atual → fica (não corre)
+  if(partnerHasStrongCardForRaise(hand) && weHaveTrick && partnerCanWinCurrentTrick(hand)) return false;
+  // Regra base: só cartas abaixo de 3 + zero vazas → corre
+  if(partnerHasOnlyBelowThree(hand) && !weHaveTrick) return true;
+  // Instruções (coaching) do usuário
   if(coaching.rules.manilhas_accept&&hand.filter(c=>strength(c)>=100).length>=2)return false;
   if(coaching.rules.win_accept&&hasGuaranteedWin(hand))return false;
   const manilhas=hand.filter(c=>strength(c)>=100).length;const highCommons=hand.filter(c=>strength(c)>=8&&strength(c)<100).length;
@@ -1049,8 +1080,16 @@ function teamBeatenByRemaining(){
 function evaluateAiRaise(hand,team){
   if(G.lastProposer===team)return false;
   if(G.maoDe10||G.stakeLevel>=3)return false;
+  // Regra base do parceiro: zap/7♥ + vaza + pode ganhar a vaza atual → DEVE pedir
+  if(team === 0){
+    if(partnerHasStrongCardForRaise(hand) && teamWeHaveTrick() && partnerCanWinCurrentTrick(hand)) return true;
+  }
   if(teamCannotWinCurrentTrick(team)&&G.trickNo>=1)return false;
   if(teamBeatenByRemaining()){const myManilhas=hand.filter(c=>strength(c)>=100).length;if(myManilhas===0)return false;}
+  // Regra base do parceiro: só cartas abaixo de 3 + zero vazas → NÃO deve trucar
+  if(team === 0){
+    if(partnerHasOnlyBelowThree(hand) && !teamWeHaveTrick()) return false;
+  }
   const manilhas=hand.filter(c=>strength(c)>=100).length;
   const highCommons=hand.filter(c=>strength(c)>=8&&strength(c)<100).length;
   const medCommons=hand.filter(c=>strength(c)>=5&&strength(c)<8).length;
@@ -1103,6 +1142,15 @@ function aiRespondToRaise(responderTeam){
   const noChanceToWin=losingTrick&&G.trickNo>=1;
   if(responderTeam===0&&!acceptingWinsGame){
     const partnerHand=G.players[2]||[];
+    // Regra base: zap/7♥ + vaza + pode ganhar → aumenta (ou aceita se já estiver no máximo)
+    if(partnerHasStrongCardForRaise(partnerHand) && teamWeHaveTrick() && partnerCanWinCurrentTrick(partnerHand)){
+      if(G.pendingLevel<3){ reraise(0); return; }
+      acceptRaise(0); return;
+    }
+    // Regra base: só cartas abaixo de 3 + zero vazas → corre
+    if(partnerHasOnlyBelowThree(partnerHand) && !teamWeHaveTrick()){
+      runFromRaise(0); return;
+    }
     const partnerManilhas=partnerHand.filter(c=>strength(c)>=100).length;
     if(coaching.rules.manilhas_raise&&partnerManilhas>=2&&G.pendingLevel<3){
       reraise(0);return;
@@ -1254,6 +1302,9 @@ $('toggleInfo').onclick=()=>{const hidden=$('infoPanels').classList.contains('hi
 $('btnCoaching').onclick=openCoachingModal;
 $('coachingClose').onclick=closeCoachingModal;
 window.addEventListener('beforeunload',()=>{if(G&&!G.matchOver)persistMatchState();});
+
+if(!resumeSavedMatchViaSaved()){ /* placeholder */ }
+function resumeSavedMatchViaSaved(){ return resumeSavedMatchIfAvailable(); }
 
 if(!resumeSavedMatchIfAvailable()){
   showWelcome();
