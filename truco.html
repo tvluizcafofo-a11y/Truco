@@ -66,7 +66,11 @@
 .seat-hand .card .corner-suit{font-size:.54rem}
 .seat-hand .card .art-box{inset:11px 8px}
 
-/* ===== MÃO DE 10: revelar cartas do parceiro (2x normal + 40% = 2.8x) ===== */
+/* ===== Bolinha vermelha de quem vai dar as cartas ===== */
+.dealer-dot{position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a 0%,#ff2d2d 55%,#b80000 100%);box-shadow:0 0 10px rgba(255,45,45,.85),0 0 0 2px rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.35);z-index:25;pointer-events:none;animation:dealerPulse 1.4s ease-in-out infinite}
+@keyframes dealerPulse{0%,100%{box-shadow:0 0 8px rgba(255,45,45,.7),0 0 0 2px rgba(255,255,255,.3),inset 0 -2px 3px rgba(0,0,0,.35)}50%{box-shadow:0 0 16px rgba(255,45,45,1),0 0 0 3px rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.35)}}
+
+/* ===== MÃO DE 10: revelar cartas do parceiro (2.8x) ===== */
 .seat.revealed{background:radial-gradient(circle at center,rgba(244,211,123,.24) 0%,rgba(244,211,123,0) 78%);box-shadow:0 0 0 2px rgba(244,211,123,.55),0 0 28px rgba(244,211,123,.4)}
 .seat.revealed .seat-label{background:var(--gold);color:#38280a;font-weight:900;box-shadow:0 0 14px rgba(244,211,123,.85)}
 .seat-hand.revealed{min-height:252px;padding:12px 0}
@@ -210,6 +214,8 @@ main.shake{animation:screenShake .6s ease-out}
   .seat-hand .card-stack .card:nth-child(3){transform:translateX(calc(-50% + 13px)) rotate(7deg)}
   .seat-hand .count{font-size:.52rem}
 
+  .dealer-dot{width:12px;height:12px;top:2px;left:2px}
+
   /* revelado em mobile — 2.8x do normal */
   .seat-hand.revealed{min-height:182px;padding:6px 0}
   .seat-hand.revealed .card-stack{height:168px}
@@ -271,7 +277,7 @@ main.shake{animation:screenShake .6s ease-out}
 
 <div class="row"><div><label for="difficulty">Nível dos adversários</label><select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></div><div><label for="starting">Quem começa?</label><select id="starting"><option value="you">Jogador 0</option><option value="random">Aleatório</option></select></div><div><label for="pauseTime">Pausa entre jogadas (X)</label><select id="pauseTime"><option value="0.5">0,5 segundo (Rápido)</option><option value="1">1 segundo</option><option value="1.5" selected>1,5 segundos</option><option value="2">2 segundos</option><option value="3">3 segundos (Calmo)</option><option value="4">4 segundos</option></select></div></div><p class="muted">Cada jogo vai até 12 pontos; vencer 2 jogos soma 1 queda e zera os jogos.</p><div class="malice-box"><span id="setupQuedasSummary">🏆 Quedas: 0 × 0</span><button type="button" class="secondary" id="resetQuedasSetup">🔄 Zerar quedas</button></div><div class="malice-box"><span id="partnerMaliceSummary">🧠 Parceiro: carregando...</span><button type="button" class="secondary" id="resetPartnerMalice" style="padding:5px 9px;font-size:.76rem">Zerar aprendizado</button></div><div class="row" style="margin-top:10px"><button id="start">▶ Começar partida</button><button class="secondary" id="showRules">📖 Regras</button></div></section>
 
-<section id="rules" class="panel hide"><div class="brand"><h2 style="margin:0;font-size:1.15rem;color:var(--gold)">📖 Regras</h2><button class="secondary" id="hideRules" style="padding:6px 12px;font-size:.82rem">← Voltar</button></div><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>: jogar (4 pts) ou correr (+2 imediato aos adversários). Se ambas as duplas estiverem em 10, é obrigatório jogar. Quando só a sua dupla está em 10, você pode ver as cartas do parceiro para decidir.</li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar. O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, <strong>vence quem ganhou a 1ª</strong>.</li><li><strong>Quem ganha a mão é o pé:</strong> na próxima mão, começa quem ganhou a mão anterior.</li><li><strong>Sentido anti-horário:</strong> Você → Adversário 2 → Parceiro → Adversário 1 → Você.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li><li><strong>Instruções ao parceiro:</strong> no botão 🎓 você pode ensinar o parceiro a pedir/aceitar em situações específicas. As instruções valem para jogadas futuras.</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p></section>
+<section id="rules" class="panel hide"><div class="brand"><h2 style="margin:0;font-size:1.15rem;color:var(--gold)">📖 Regras</h2><button class="secondary" id="hideRules" style="padding:6px 12px;font-size:.82rem">← Voltar</button></div><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>: jogar (4 pts) ou correr (+2 imediato aos adversários). Se ambas as duplas estiverem em 10, é obrigatório jogar. Quando só a sua dupla está em 10, você pode ver as cartas do parceiro para decidir.</li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar. O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, <strong>vence quem ganhou a 1ª</strong>.</li><li><strong>Quem ganha a mão é o pé:</strong> na próxima mão, começa quem ganhou a mão anterior.</li><li><strong>Sentido anti-horário:</strong> Você → Adversário 2 → Parceiro → Adversário 1 → Você.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li><li><strong>Instruções ao parceiro:</strong> no botão 🎓 você pode ensinar o parceiro a pedir/aceitar em situações específicas. As instruções valem para jogadas futuras.</li><li><strong>Bolinha vermelha:</strong> fica ao lado das cartas de quem vai dar as cartas na próxima rodada (o dealer roda a cada mão).</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p></section>
 
 <section id="game" class="hide">
 <div class="hud">
@@ -419,7 +425,6 @@ function saveNames(){
   if($('label0')) $('label0').textContent = PLAYER_NAMES[0];
 }
 
-// ===== Persistência do nível do último jogo =====
 function saveDifficultyPref(){
   try{ if($('difficulty')) localStorage.setItem(DIFFICULTY_KEY,$('difficulty').value); }catch(e){}
 }
@@ -438,7 +443,7 @@ let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
 let coachingModalOpen=false;
 let chosenVoice=null;
 
-// ===== COACHING (instruções para o parceiro) =====
+// ===== COACHING =====
 function defaultCoaching(){return{rules:{win_raise:false,manilhas_raise:false,win_accept:false,manilhas_accept:false}};}
 let coaching=loadCoaching();
 function loadCoaching(){try{const raw=localStorage.getItem(COACHING_KEY);if(!raw)return defaultCoaching();const parsed=JSON.parse(raw);return{rules:{...defaultCoaching().rules,...(parsed.rules||{})}};}catch(e){return defaultCoaching();}}
@@ -872,8 +877,9 @@ for(const p of [1,2,3]){
   const cards=G.players[p]||[];
   const showFace = revealPartner && p===2;
   cont.classList.toggle('revealed', showFace);
-  if(cards.length===0){cont.innerHTML='';continue;}
-  cont.innerHTML=`<div class="card-stack">${cards.map(c=>showFace?htmlCard(c):cardBackHTML()).join('')}</div><div class="count">${cards.length} carta${cards.length===1?'':'s'}</div>`;
+  const dealerDot = (G.dealer === p) ? '<span class="dealer-dot" aria-label="Quem dará as cartas"></span>' : '';
+  if(cards.length===0){cont.innerHTML=dealerDot;continue;}
+  cont.innerHTML=`<div class="card-stack">${cards.map(c=>showFace?htmlCard(c):cardBackHTML()).join('')}</div><div class="count">${cards.length} carta${cards.length===1?'':'s'}</div>${dealerDot}`;
 }
 $('trickNo').textContent=G.handOver?Math.max(1,G.trickNo):Math.min(G.trickNo+1,3);
 const playedEl=$('played');playedEl.className='played'+(G.plays.length>=4?' four':'');
@@ -881,7 +887,8 @@ playedEl.innerHTML=G.plays.map(x=>`<div><small>${getSeatDisplayName(x.p)}</small
 const canPlay=!G.handOver&&!G.resolvingTrick&&G.pendingLevel===null&&G.turn===0&&!G.pendingMao10;
 const handEl=$('hand');
 handEl.dataset.count=G.players[0].length;
-handEl.innerHTML=G.players[0].map((c,i)=>`<button ${canPlay?'':'disabled'} data-card="${i}">${htmlCard(c)}</button>`).join('');
+const dealerDotHuman = (G.dealer === 0) ? '<span class="dealer-dot" aria-label="Você dará as cartas"></span>' : '';
+handEl.innerHTML=G.players[0].map((c,i)=>`<button ${canPlay?'':'disabled'} data-card="${i}">${htmlCard(c)}</button>`).join('')+dealerDotHuman;
 handEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>play(Number(b.dataset.card))));
 handEl.classList.toggle('encoberta',G.encobertaMode);
 const msgText=G.encobertaMode&&canPlay?'Escolha uma carta encoberta':(G.statusMsg||'Sua vez');
@@ -922,7 +929,6 @@ function put(p,c,encoberta){
 
 function cardCallout(p,c,encoberta){const who=getSeatDisplayName(p);if(encoberta)return `${who} jogou encoberta`;return `${who}: ${c.r}${c.s}`;}
 
-/* ==== resolveTrick: regra "vencedor da última vaza é mão" (com fallback p/ último vencedor em empate) ==== */
 function resolveTrick(){
 if(!G||G.handOver)return;G.resolvingTrick=false;
 const faceUp=G.plays.filter(x=>!x.encoberta);
@@ -940,9 +946,6 @@ if(faceUp.length>0){
     trickTopCard=top[0];
   }
 }
-// "Sempre será mão o vencedor da última vaza".
-// Se a vaza atual empatou (sem vencedor), usa o vencedor da última vaza que teve vencedor;
-// se nenhuma vaza teve vencedor ainda, mantém o handStarter (quem começou a mão).
 if(leadNextPlayer===null){
   for(let i=G.trickWins.length-1;i>=0;i--){
     if(G.trickWins[i]!==-1){
