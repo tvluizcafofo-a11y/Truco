@@ -216,7 +216,6 @@ main.shake{animation:screenShake .6s ease-out}
 
   .dealer-dot{width:12px;height:12px;top:2px;left:2px}
 
-  /* revelado em mobile — 2.8x do normal */
   .seat-hand.revealed{min-height:182px;padding:6px 0}
   .seat-hand.revealed .card-stack{height:168px}
   .seat-hand.revealed .card{width:106px;height:157px;padding:5px 6px;border-radius:9px;--pip:2.1rem}
@@ -277,7 +276,7 @@ main.shake{animation:screenShake .6s ease-out}
 
 <div class="row"><div><label for="difficulty">Nível dos adversários</label><select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select></div><div><label for="starting">Quem começa?</label><select id="starting"><option value="you">Jogador 0</option><option value="random">Aleatório</option></select></div><div><label for="pauseTime">Pausa entre jogadas (X)</label><select id="pauseTime"><option value="0.5">0,5 segundo (Rápido)</option><option value="1">1 segundo</option><option value="1.5" selected>1,5 segundos</option><option value="2">2 segundos</option><option value="3">3 segundos (Calmo)</option><option value="4">4 segundos</option></select></div></div><p class="muted">Cada jogo vai até 12 pontos; vencer 2 jogos soma 1 queda e zera os jogos.</p><div class="malice-box"><span id="setupQuedasSummary">🏆 Quedas: 0 × 0</span><button type="button" class="secondary" id="resetQuedasSetup">🔄 Zerar quedas</button></div><div class="malice-box"><span id="partnerMaliceSummary">🧠 Parceiro: carregando...</span><button type="button" class="secondary" id="resetPartnerMalice" style="padding:5px 9px;font-size:.76rem">Zerar aprendizado</button></div><div class="row" style="margin-top:10px"><button id="start">▶ Começar partida</button><button class="secondary" id="showRules">📖 Regras</button></div></section>
 
-<section id="rules" class="panel hide"><div class="brand"><h2 style="margin:0;font-size:1.15rem;color:var(--gold)">📖 Regras</h2><button class="secondary" id="hideRules" style="padding:6px 12px;font-size:.82rem">← Voltar</button></div><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>: jogar (4 pts) ou correr (+2 imediato aos adversários). Se ambas as duplas estiverem em 10, é obrigatório jogar. Quando só a sua dupla está em 10, você pode ver as cartas do parceiro para decidir.</li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar. O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, <strong>vence quem ganhou a 1ª</strong>.</li><li><strong>Quem ganha a mão é o pé:</strong> na próxima mão, começa quem ganhou a mão anterior.</li><li><strong>Sentido anti-horário:</strong> Você → Adversário 2 → Parceiro → Adversário 1 → Você.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li><li><strong>Instruções ao parceiro:</strong> no botão 🎓 você pode ensinar o parceiro a pedir/aceitar em situações específicas. As instruções valem para jogadas futuras.</li><li><strong>Bolinha vermelha:</strong> fica ao lado das cartas de quem vai dar as cartas na próxima rodada (o dealer roda a cada mão).</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p></section>
+<section id="rules" class="panel hide"><div class="brand"><h2 style="margin:0;font-size:1.15rem;color:var(--gold)">📖 Regras</h2><button class="secondary" id="hideRules" style="padding:6px 12px;font-size:.82rem">← Voltar</button></div><ul><li>Mão normal: 2 pontos.</li><li>Truco aceito: 4 pontos.</li><li>Pedido de 6 aceito: 8 pontos.</li><li>Pedido de 9 aceito: 12 pontos.</li><li><strong>Mão de 10:</strong> ao chegar a 10 pontos, a dupla <em>decide</em>: jogar (4 pts) ou correr (+2 imediato aos adversários). Se ambas as duplas estiverem em 10, é obrigatório jogar. Quando só a sua dupla está em 10, você pode ver as cartas do parceiro para decidir.</li><li><strong>Pedidos alternados:</strong> só a dupla adversária pode aumentar. O parceiro (IA) também pode pedir.</li><li><strong>Carta encoberta:</strong> a partir da 2ª vaza, qualquer jogador pode jogar uma carta virada para baixo. Ela não tem valor na vaza.</li><li><strong>Correr com parceiro:</strong> quando o adversário truca e o parceiro quer fugir, você decide se corre ou segura.</li><li><strong>Empates nas vazas:</strong> na 1ª vaza empatada, quem tiver a carta maior na 2ª vaza leva; na 2ª vaza empatada, vence quem ganhou a 1ª; na 3ª vaza empatada, <strong>vence quem ganhou a 1ª</strong>.</li><li><strong>Quem ganha a mão é o pé:</strong> na próxima mão, começa quem ganhou a mão anterior.</li><li><strong>Sentido anti-horário:</strong> Você → Adversário 2 → Parceiro → Adversário 1 → Você.</li><li>Cada jogo termina ao atingir 12 pontos. Vencer 2 jogos soma 1 queda e zera os jogos.</li><li>Manilhas fixas: 4♣ (Zap), 7♥, A♠ e 7♦.</li><li><strong>Instruções ao parceiro:</strong> no botão 🎓 você pode ensinar o parceiro a pedir/aceitar em situações específicas. As instruções valem para jogadas futuras.</li><li><strong>Bolinha vermelha:</strong> fica ao lado das cartas de quem vai dar as cartas na próxima rodada (o dealer roda a cada mão).</li><li><strong>Zap (4♣):</strong> se a dupla já tiver vencido uma vaza e jogar o Zap, a mão encerra imediatamente e a dupla ganha.</li></ul><p class="muted">Cartas comuns: 3, 2, A, K, J, Q, 7, 6, 5, 4.</p></section>
 
 <section id="game" class="hide">
 <div class="hud">
@@ -919,10 +918,44 @@ if(G.turn===0){
 
 function play(index){if(confirmModalOpen||coachingModalOpen||G.turn!==0||G.handOver||G.resolvingTrick||G.pendingLevel!==null||G.pendingMao10)return;if(!G.players[0]||!G.players[0][index])return;ensureAudio();G.justAccepted=false;const isEnc=G.encobertaMode&&G.trickNo>=1;const c=G.players[0].splice(index,1)[0];G.encobertaMode=false;put(0,c,isEnc);}
 
+/* ==== Regra do ZAP: se a dupla já venceu uma vaza e joga o Zap, encerra a mão imediatamente ==== */
+function zapWinsHandNow(p, c){
+  if(c.r !== '4' || c.s !== '♣') return false;
+  const team = p % 2;
+  const tricksAfter = [...G.trickWins, team];
+  const count = tricksAfter.length;
+  let handWinner = null;
+  const [t1, t2, t3] = tricksAfter;
+  if(count === 1) return false;
+  if(count === 2){
+    if(t1 !== -1 && t1 === t2) handWinner = t1;
+    else if(t1 !== -1 && t2 === -1) handWinner = t1;
+    else if(t1 === -1 && t2 !== -1) handWinner = t2;
+  }
+  if(count === 3 && handWinner === null){
+    if(t3 !== -1) handWinner = t3;
+    else if(t1 !== -1) handWinner = t1;
+    else if(t2 !== -1) handWinner = t2;
+    else handWinner = G.handStarter % 2;
+  }
+  return handWinner === team;
+}
+
 function put(p,c,encoberta){
   G.plays.push({p,c,encoberta:!!encoberta});
   const callout=cardCallout(p,c,!!encoberta);
   const isManilha=!encoberta&&strength(c)>=100;
+  
+  // ZAP: encerra a mão imediatamente se a dupla já venceu uma vaza
+  if(!encoberta && zapWinsHandNow(p, c)){
+    const team = p % 2;
+    const teamName = team === 0 ? 'Sua dupla' : 'Adversários';
+    say(`${getSeatDisplayName(p)}: 4♣ (ZAP!) — ${teamName} venceu a mão!`, 'manilha');
+    render();
+    scheduleAiStep(()=>finishHand(team, 'zap'), getPauseMs(), 'finish');
+    return;
+  }
+  
   if(G.plays.length===4){G.resolvingTrick=true;say(callout,isManilha?'manilha':'card');render();scheduleAiStep(resolveTrick,getPauseMs(),'resolve');}
   else{const afterSeat=nextSeat(p);G.turn=afterSeat;say(callout,isManilha?'manilha':'card');render();ensureAiTurnRuns();}
 }
@@ -1086,8 +1119,48 @@ function teamWeHaveTrick(){
   return G.trickWins.includes(0);
 }
 
+/* ==== IA: detectar que a dupla já perdeu definitivamente a mão ==== */
+function teamCannotWinCurrentTrick(team){
+  const teamPlays = G.plays.filter(x => !x.encoberta && x.p%2===team);
+  const oppPlays = G.plays.filter(x => !x.encoberta && x.p%2!==team);
+  if(oppPlays.length === 0) return false;
+  const maxOpp = Math.max(...oppPlays.map(x => strength(x.c)));
+  let maxTeam = 0;
+  for(const x of teamPlays) maxTeam = Math.max(maxTeam, strength(x.c));
+  for(const seat of [0, 1, 2, 3]){
+    if(seat % 2 === team){
+      const hand = G.players[seat] || [];
+      for(const c of hand) maxTeam = Math.max(maxTeam, strength(c));
+    }
+  }
+  return maxTeam < maxOpp;
+}
+
+function teamDefinitelyLostHand(team){
+  if(!teamCannotWinCurrentTrick(team)) return false;
+  const oppTeam = 1 - team;
+  const tricksAfter = [...G.trickWins, oppTeam];
+  const count = tricksAfter.length;
+  let handWinner = null;
+  const [t1, t2, t3] = tricksAfter;
+  if(count === 1) return false;
+  if(count === 2){
+    if(t1 !== -1 && t1 === t2) handWinner = t1;
+    else if(t1 !== -1 && t2 === -1) handWinner = t1;
+    else if(t1 === -1 && t2 !== -1) handWinner = t2;
+  }
+  if(count === 3 && handWinner === null){
+    if(t3 !== -1) handWinner = t3;
+    else if(t1 !== -1) handWinner = t1;
+    else if(t2 !== -1) handWinner = t2;
+    else handWinner = G.handStarter % 2;
+  }
+  return handWinner === oppTeam;
+}
+
 function aiPartnerRunDecision(){
   const hand=G.players[2]||[];if(hand.length===0)return true;
+  if(teamDefinitelyLostHand(0)) return true;
   const weHaveTrick = teamWeHaveTrick();
   if(partnerHasStrongCardForRaise(hand) && weHaveTrick && partnerCanWinCurrentTrick(hand)) return false;
   if(partnerHasOnlyBelowThree(hand) && !weHaveTrick) return true;
@@ -1101,14 +1174,6 @@ function aiPartnerRunDecision(){
   return Math.random()<(0.85-partnerMemory.bluffSuspicion*0.35-partnerMemory.partnerCaution*0.2);
 }
 
-function teamCannotWinCurrentTrick(team){
-  const teamPlays=G.plays.filter(x=>!x.encoberta&&x.p%2===team);
-  const oppPlays=G.plays.filter(x=>!x.encoberta&&x.p%2!==team);
-  if(oppPlays.length===0)return false;
-  const maxOpp=Math.max(...oppPlays.map(x=>strength(x.c)));
-  if(teamPlays.length>0){const maxTeam=Math.max(...teamPlays.map(x=>strength(x.c)));return maxTeam<maxOpp;}
-  return false;
-}
 function teamBeatenByRemaining(){
   const faceUp=G.plays.filter(x=>!x.encoberta);
   if(faceUp.length===0)return false;
@@ -1171,6 +1236,13 @@ function evaluatePartnerRaise(manilhas,highCommons,medCommons,diff){
 
 function aiRespondToRaise(responderTeam){
   if(!G||G.handOver||G.pendingLevel===null||G.pendingRaiser===responderTeam)return;
+  
+  // IA: se a dupla já perdeu definitivamente a mão, corre (100%)
+  if(teamDefinitelyLostHand(responderTeam)){
+    runFromRaise(responderTeam);
+    return;
+  }
+  
   const hand=responderTeam===0?G.players[0].concat(G.players[2]):G.players[1].concat(G.players[3]);
   const manilhas=hand.filter(c=>strength(c)>=100).length;
   const highCommons=hand.filter(c=>strength(c)>=8&&strength(c)<100).length;
