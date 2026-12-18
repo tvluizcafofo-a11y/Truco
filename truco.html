@@ -190,6 +190,20 @@ main.shake{animation:screenShake .6s ease-out}
 .names-grid .name-field label{font-size:.78rem;margin-bottom:3px}
 .names-grid .name-field input{width:100%;padding:9px 10px;border:1px solid #ffffff55;border-radius:9px;font:inherit;background:#fff;color:#123d2b;font-size:.9rem}
 
+/* ===== EMBARALHAMENTO ===== */
+.shuffle-overlay{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(25,118,78,.94) 0%,rgba(6,44,29,.98) 80%)}
+.shuffle-overlay.hide{display:none}
+.shuffle-deck{position:relative;width:88px;height:126px}
+.shuffle-card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:shuffleCardAnim 1.2s cubic-bezier(.4,0,.2,1) both;will-change:transform}
+.shuffle-card .card{width:100%;height:100%}
+@keyframes shuffleCardAnim{
+  0%{transform:translate(0,calc(var(--i) * -0.9px)) rotate(calc(var(--i) * 0.4deg)) scale(1)}
+  25%{transform:translate(calc(var(--sx1) * 1px),calc(var(--sy1) * 1px)) rotate(calc(var(--r1) * 1deg)) scale(1.08)}
+  55%{transform:translate(calc(var(--sx2) * 1px),calc(var(--sy2) * 1px)) rotate(calc(var(--r2) * 1deg)) scale(1.05)}
+  80%{transform:translate(calc(var(--sx3) * 1px),calc(var(--sy3) * 1px)) rotate(calc(var(--r3) * 1deg)) scale(1)}
+  100%{transform:translate(0,0) rotate(0deg) scale(1)}
+}
+
 @media(max-width:640px){
   main{padding:4px}
   .table{padding:4px;border-width:4px;border-radius:14px}
@@ -249,6 +263,9 @@ main.shake{animation:screenShake .6s ease-out}
   .tentos-team{gap:4px}
   .tentos-dots .kernel{width:9px;height:11px}
   .names-grid{grid-template-columns:1fr}
+
+  /* EMBARALHAMENTO mobile */
+  .shuffle-deck{width:68px;height:98px}
 }
 </style></head><body>
 <main id="appRoot">
@@ -354,6 +371,8 @@ main.shake{animation:screenShake .6s ease-out}
 </section>
 </main>
 
+<div id="shuffleOverlay" class="shuffle-overlay hide" aria-hidden="true"></div>
+
 <div id="bannerOverlay" class="banner-overlay hide" aria-live="assertive"></div>
 
 <div id="confirmBackdrop" class="confirm-backdrop hide" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
@@ -437,6 +456,7 @@ function loadDifficultyPref(){
 }
 
 let G=null, aiTimer=null, scheduledSeat=null, bannerTimer=null, audioCtx=null, soundEnabled=true;
+let shuffleTimer=null, shuffleSeq=0; /* EMBARALHAMENTO */
 let quedas=[0,0];
 let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
 let coachingModalOpen=false;
@@ -577,7 +597,12 @@ function learnFromHandOutcome(winnerTeam,reason,handCtx){if(!handCtx)return;part
 function persistMatchState(){try{if(!G){localStorage.removeItem(MATCH_STATE_KEY);return;}const snapshot={difficulty:G.difficulty,score:[...G.score],games:[...G.games],gameHistory:G.gameHistory.map(h=>h?{score:[...h.score],winner:h.winner}:null),game:G.game,hand:G.hand,dealer:G.dealer,nextStarter:G.nextStarter??null,trickNo:G.trickNo,trickWins:[...G.trickWins],trickHighStrength:[...G.trickHighStrength],plays:G.plays.map(x=>({p:x.p,c:x.c,encoberta:!!x.encoberta})),players:G.players.map(hand=>hand.map(c=>({r:c.r,s:c.s}))),stake:G.stake,stakeLevel:G.stakeLevel,pendingLevel:G.pendingLevel,pendingRaiser:G.pendingRaiser,pendingPlayer:G.pendingPlayer,lastProposer:G.lastProposer,justAccepted:!!G.justAccepted,handOver:!!G.handOver,handWinner:G.handWinner,handsLog:[...G.handsLog],matchOver:!!G.matchOver,turn:G.turn,leadPlayer:G.leadPlayer,handStarter:G.handStarter,logs:[...G.logs],maoDe10:!!G.maoDe10,pendingMao10:!!G.pendingMao10,mao10AiAlsoAt10:!!G.mao10AiAlsoAt10,handTelemetry:G.handTelemetry?{...G.handTelemetry}:createHandTelemetry(),statusMsg:G.statusMsg||'Sua vez.'};localStorage.setItem(MATCH_STATE_KEY,JSON.stringify(snapshot));}catch(e){}}
 function clearSavedMatchState(){try{localStorage.removeItem(MATCH_STATE_KEY);}catch(e){}}
 function loadSavedMatchState(){try{const raw=localStorage.getItem(MATCH_STATE_KEY);if(!raw)return null;const s=JSON.parse(raw);if(!s||!Array.isArray(s.score)||!Array.isArray(s.games)||!Array.isArray(s.players)||s.players.length!==4)return null;return{difficulty:s.difficulty||'normal',score:[Number(s.score[0])||0,Number(s.score[1])||0],games:[Number(s.games[0])||0,Number(s.games[1])||0],gameHistory:Array.isArray(s.gameHistory)?s.gameHistory:[null,null,null],game:Number(s.game)||1,hand:Number(s.hand)||1,dealer:Number(s.dealer)||0,nextStarter:s.nextStarter??null,trickNo:Number(s.trickNo)||0,trickWins:Array.isArray(s.trickWins)?s.trickWins:[],trickHighStrength:Array.isArray(s.trickHighStrength)?s.trickHighStrength:[],plays:Array.isArray(s.plays)?s.plays:[],players:s.players.map(h=>Array.isArray(h)?h:[]),stake:Number(s.stake)||2,stakeLevel:Number(s.stakeLevel)||0,pendingLevel:s.pendingLevel??null,pendingRaiser:s.pendingRaiser??null,pendingPlayer:s.pendingPlayer??null,lastProposer:s.lastProposer??null,justAccepted:!!s.justAccepted,handOver:!!s.handOver,handWinner:s.handWinner??null,handsLog:Array.isArray(s.handsLog)?s.handsLog:[],matchOver:!!s.matchOver,turn:typeof s.turn==='number'?s.turn:0,leadPlayer:typeof s.leadPlayer==='number'?s.leadPlayer:0,handStarter:typeof s.handStarter==='number'?s.handStarter:0,logs:Array.isArray(s.logs)?s.logs:[],maoDe10:!!s.maoDe10,pendingMao10:!!s.pendingMao10,mao10AiAlsoAt10:!!s.mao10AiAlsoAt10,resolvingTrick:false,handTelemetry:s.handTelemetry?{...createHandTelemetry(),...s.handTelemetry}:createHandTelemetry(),statusMsg:s.statusMsg||'Partida retomada.'};}catch(e){return null;}}
-function resumeSavedMatchIfAvailable(){const saved=loadSavedMatchState();if(!saved)return false;G=saved;if(G.difficulty&&$('difficulty').querySelector(`option[value="${G.difficulty}"]`))$('difficulty').value=G.difficulty;saveDifficultyPref();$('welcome').classList.add('hide');$('setup').classList.add('hide');$('rules').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');render();if(G.matchOver)return true;if(G.handOver){scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);return true;}if(G.pendingMao10)return true;if(G.pendingLevel!==null){if(G.pendingRaiser===0)scheduleAiStep(()=>aiRespondToRaise(1),getPauseMs(),null);return true;}ensureAiTurnRuns();return true;}
+function resumeSavedMatchIfAvailable(){const saved=loadSavedMatchState();if(!saved)return false;
+  /* EMBARALHAMENTO: se a partida salva está num estado "inicial sem mão" (ex.: reload durante a animação), não retoma */
+  if(saved.hand===0 && saved.players.every(p=>Array.isArray(p) && p.length===0)){
+    return false;
+  }
+  G=saved;if(G.difficulty&&$('difficulty').querySelector(`option[value="${G.difficulty}"]`))$('difficulty').value=G.difficulty;saveDifficultyPref();$('welcome').classList.add('hide');$('setup').classList.add('hide');$('rules').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML=G.logs.slice(0,9).map(t=>`<div>• ${t}</div>`).join('');render();if(G.matchOver)return true;if(G.handOver){scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);return true;}if(G.pendingMao10)return true;if(G.pendingLevel!==null){if(G.pendingRaiser===0)scheduleAiStep(()=>aiRespondToRaise(1),getPauseMs(),null);return true;}ensureAiTurnRuns();return true;}
 
 function openConfirmModal(title,message,onYes){if(confirmModalOpen||coachingModalOpen)return;confirmModalOpen=true;pendingConfirmAction=onYes;$('confirmTitle').textContent=title;$('confirmMessage').textContent=message;disabledForModal=[];document.querySelectorAll('#appRoot button, #appRoot select, #appRoot input').forEach(el=>{if(!el.disabled){el.disabled=true;disabledForModal.push(el);}});$('confirmBackdrop').classList.remove('hide');$('confirmNo').focus();}
 function closeConfirmModal(){if(!confirmModalOpen)return;confirmModalOpen=false;pendingConfirmAction=null;$('confirmBackdrop').classList.add('hide');disabledForModal.forEach(el=>el.disabled=false);disabledForModal=[];if(G){render();ensureAiTurnRuns();}}
@@ -586,10 +611,64 @@ function executeEndGame(){
   if(confirmModalOpen)closeConfirmModal();
   if(coachingModalOpen)closeCoachingModal();
   clearAllTimers();clearTimeout(bannerTimer);stopBgMusic();
+  stopShuffleAnimation(); /* EMBARALHAMENTO */
   G=null;clearSavedMatchState();
   $('game').classList.add('hide');
   $('welcome').classList.remove('hide');
   updateQuedasDisplay();
+}
+
+/* ===== EMBARALHAMENTO ===== */
+function playShuffleSound(){
+  if(!soundEnabled)return;
+  for(let i=0;i<6;i++){
+    playNoise(0.06, 0.14, i * 0.15);
+  }
+  playNoise(0.12, 0.08, 1.15);
+}
+
+function stopShuffleAnimation(){
+  if(shuffleTimer){clearTimeout(shuffleTimer);shuffleTimer=null;}
+  const overlay=$('shuffleOverlay');
+  if(overlay){overlay.classList.add('hide');overlay.innerHTML='';}
+}
+
+function runShuffleAnimation(cb){
+  const overlay=$('shuffleOverlay');
+  if(!overlay){ if(typeof cb==='function') cb(); return; }
+  if(shuffleTimer){clearTimeout(shuffleTimer);shuffleTimer=null;}
+  const mySeq=++shuffleSeq;
+  overlay.classList.remove('hide');
+  overlay.innerHTML='';
+  const deckEl=document.createElement('div');
+  deckEl.className='shuffle-deck';
+  for(let i=0;i<8;i++){
+    const cardEl=document.createElement('div');
+    cardEl.className='shuffle-card';
+    const sign=(i%2===0)?-1:1;
+    cardEl.style.setProperty('--i', i);
+    cardEl.style.setProperty('--sx1', sign * (60 + Math.random()*40));
+    cardEl.style.setProperty('--sy1', (Math.random()-0.5)*60);
+    cardEl.style.setProperty('--r1', sign * (20 + Math.random()*25));
+    cardEl.style.setProperty('--sx2', -sign * (50 + Math.random()*40));
+    cardEl.style.setProperty('--sy2', (Math.random()-0.5)*80);
+    cardEl.style.setProperty('--r2', -sign * (25 + Math.random()*25));
+    cardEl.style.setProperty('--sx3', sign * (30 + Math.random()*30));
+    cardEl.style.setProperty('--sy3', (Math.random()-0.5)*40);
+    cardEl.style.setProperty('--r3', sign * (15 + Math.random()*15));
+    cardEl.style.animationDelay=(i*0.03)+'s';
+    cardEl.innerHTML=cardBackHTML();
+    deckEl.appendChild(cardEl);
+  }
+  overlay.appendChild(deckEl);
+  playShuffleSound();
+  shuffleTimer=setTimeout(()=>{
+    if(mySeq!==shuffleSeq){return;}
+    shuffleTimer=null;
+    overlay.classList.add('hide');
+    overlay.innerHTML='';
+    if(G && !G.matchOver && typeof cb==='function') cb();
+  }, 1500);
 }
 
 function getPauseMs(){const v=parseFloat($('pauseTime').value);return isNaN(v)?1500:Math.round(v*1000);}
@@ -755,7 +834,6 @@ function createHandTelemetry(){return{hadOppRaise:false,hadTeam0Raise:false,huma
 function start(){
   clearAllTimers();ensureAudio();prepareVoices();saveNames();savePausePref();saveDifficultyPref();
   G={difficulty:$('difficulty').value,score:[0,0],games:[0,0],gameHistory:[null,null,null],game:1,hand:0,dealer:$('starting').value==='you'?3:Math.floor(Math.random()*4),nextStarter:null,trickNo:0,trickWins:[],trickHighStrength:[],plays:[],players:[[],[],[],[]],stake:2,stakeLevel:0,pendingLevel:null,pendingRaiser:null,pendingPlayer:null,lastProposer:null,justAccepted:false,handOver:false,handWinner:null,handsLog:[],matchOver:false,turn:0,leadPlayer:0,handStarter:0,logs:[],maoDe10:false,encobertaMode:false,pendingMao10:false,mao10AiAlsoAt10:false,resolvingTrick:false,handTelemetry:createHandTelemetry(),statusMsg:'Preparando...'};
-  persistMatchState();
   $('welcome').classList.add('hide');
   $('setup').classList.add('hide');
   $('rules').classList.add('hide');
@@ -763,7 +841,31 @@ function start(){
   deal();startBgMusic();
 }
 
-function deal(){if(G.matchOver)return;clearAllTimers();G.hand++;if(!G.handsLog||(G.handsLog.length>0&&G.handsLog[0].game!==G.game))G.handsLog=[];G.trickNo=0;G.trickWins=[];G.trickHighStrength=[];G.plays=[];G.players=[[],[],[],[]];G.stakeLevel=0;G.pendingLevel=null;G.pendingRaiser=null;G.pendingPlayer=null;G.lastProposer=null;G.justAccepted=false;G.handOver=false;G.handWinner=null;G.encobertaMode=false;G.pendingMao10=false;G.maoDe10=false;G.mao10AiAlsoAt10=false;G.resolvingTrick=false;G.handTelemetry=createHandTelemetry();const d=makeDeck();for(let i=0;i<3;i++)for(let p=0;p<4;p++)G.players[p].push(d.pop());G.turn=-1;persistMatchState();handleMao10Offer();}
+/* EMBARALHAMENTO: deal() mostra a animação e depois chama dealCards() */
+function deal(){
+  if(G.matchOver)return;
+  clearAllTimers();
+  runShuffleAnimation(() => {
+    if(!G || G.matchOver) return;
+    dealCards();
+  });
+}
+
+function dealCards(){
+  if(!G||G.matchOver)return;
+  G.hand++;
+  if(!G.handsLog||(G.handsLog.length>0&&G.handsLog[0].game!==G.game))G.handsLog=[];
+  G.trickNo=0;G.trickWins=[];G.trickHighStrength=[];G.plays=[];G.players=[[],[],[],[]];
+  G.stakeLevel=0;G.pendingLevel=null;G.pendingRaiser=null;G.pendingPlayer=null;
+  G.lastProposer=null;G.justAccepted=false;G.handOver=false;G.handWinner=null;
+  G.encobertaMode=false;G.pendingMao10=false;G.maoDe10=false;G.mao10AiAlsoAt10=false;
+  G.resolvingTrick=false;G.handTelemetry=createHandTelemetry();
+  const d=makeDeck();
+  for(let i=0;i<3;i++)for(let p=0;p<4;p++)G.players[p].push(d.pop());
+  G.turn=-1;
+  persistMatchState();
+  handleMao10Offer();
+}
 
 function handleMao10Offer(){
   const humanAt10=G.score[0]===10,aiAt10=G.score[1]===10;
@@ -918,7 +1020,6 @@ if(G.turn===0){
 
 function play(index){if(confirmModalOpen||coachingModalOpen||G.turn!==0||G.handOver||G.resolvingTrick||G.pendingLevel!==null||G.pendingMao10)return;if(!G.players[0]||!G.players[0][index])return;ensureAudio();G.justAccepted=false;const isEnc=G.encobertaMode&&G.trickNo>=1;const c=G.players[0].splice(index,1)[0];G.encobertaMode=false;put(0,c,isEnc);}
 
-/* ==== Regra do ZAP: se a dupla já venceu uma vaza e joga o Zap, encerra a mão imediatamente ==== */
 function zapWinsHandNow(p, c){
   if(c.r !== '4' || c.s !== '♣') return false;
   const team = p % 2;
@@ -945,8 +1046,6 @@ function put(p,c,encoberta){
   G.plays.push({p,c,encoberta:!!encoberta});
   const callout=cardCallout(p,c,!!encoberta);
   const isManilha=!encoberta&&strength(c)>=100;
-  
-  // ZAP: encerra a mão imediatamente se a dupla já venceu uma vaza
   if(!encoberta && zapWinsHandNow(p, c)){
     const team = p % 2;
     const teamName = team === 0 ? 'Sua dupla' : 'Adversários';
@@ -955,7 +1054,6 @@ function put(p,c,encoberta){
     scheduleAiStep(()=>finishHand(team, 'zap'), getPauseMs(), 'finish');
     return;
   }
-  
   if(G.plays.length===4){G.resolvingTrick=true;say(callout,isManilha?'manilha':'card');render();scheduleAiStep(resolveTrick,getPauseMs(),'resolve');}
   else{const afterSeat=nextSeat(p);G.turn=afterSeat;say(callout,isManilha?'manilha':'card');render();ensureAiTurnRuns();}
 }
@@ -1119,7 +1217,6 @@ function teamWeHaveTrick(){
   return G.trickWins.includes(0);
 }
 
-/* ==== IA: detectar que a dupla já perdeu definitivamente a mão ==== */
 function teamCannotWinCurrentTrick(team){
   const teamPlays = G.plays.filter(x => !x.encoberta && x.p%2===team);
   const oppPlays = G.plays.filter(x => !x.encoberta && x.p%2!==team);
@@ -1236,13 +1333,10 @@ function evaluatePartnerRaise(manilhas,highCommons,medCommons,diff){
 
 function aiRespondToRaise(responderTeam){
   if(!G||G.handOver||G.pendingLevel===null||G.pendingRaiser===responderTeam)return;
-  
-  // IA: se a dupla já perdeu definitivamente a mão, corre (100%)
   if(teamDefinitelyLostHand(responderTeam)){
     runFromRaise(responderTeam);
     return;
   }
-  
   const hand=responderTeam===0?G.players[0].concat(G.players[2]):G.players[1].concat(G.players[3]);
   const manilhas=hand.filter(c=>strength(c)>=100).length;
   const highCommons=hand.filter(c=>strength(c)>=8&&strength(c)<100).length;
