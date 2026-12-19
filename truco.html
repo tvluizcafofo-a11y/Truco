@@ -202,6 +202,31 @@ main.shake{animation:screenShake .6s ease-out}
 .shuffle-card-back::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px;color:rgba(255,238,210,.55);text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .shuffle-card-sheen{position:absolute;inset:0;border-radius:9px;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 45%);pointer-events:none}
 
+/* ===== FESTA DE QUEDA (fogos, confete, serpentina, balões) ===== */
+#celebrationOverlay{position:fixed;inset:0;pointer-events:none;z-index:210;overflow:hidden;display:none}
+#celebrationOverlay.active{display:block}
+
+.celeb-firework{position:absolute;width:1px;height:1px}
+.celeb-firework .fw-core{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 14px currentColor,0 0 30px currentColor;animation:celebCorePop .55s ease-out forwards}
+@keyframes celebCorePop{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(2)}}
+.celeb-firework .fw-ring{position:absolute;left:50%;top:50%;width:100px;height:100px;border-radius:50%;border:3px solid currentColor;box-shadow:0 0 18px currentColor,inset 0 0 18px currentColor;opacity:0;animation:celebRingExpand 1.05s ease-out forwards}
+@keyframes celebRingExpand{0%{opacity:.95;transform:translate(-50%,-50%) scale(.15)}100%{opacity:0;transform:translate(-50%,-50%) scale(7)}}
+.celeb-firework .fw-spark{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor,0 0 14px currentColor;opacity:0;animation:celebSparkFly var(--dur,1.1s) cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes celebSparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15)}}
+
+.celeb-confetti{position:absolute;top:-24px;pointer-events:none;opacity:.95;animation:celebConfettiFall var(--dur,3.6s) linear forwards}
+@keyframes celebConfettiFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--dx,0),110vh) rotate(720deg);opacity:.85}}
+
+.celeb-streamer{position:absolute;top:-140px;width:14px;height:170px;pointer-events:none;animation:celebStreamerFall var(--dur,4s) ease-in forwards}
+.celeb-streamer svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+@keyframes celebStreamerFall{0%{transform:translate(0,-30px) rotate(0deg);opacity:0}8%{opacity:1}100%{transform:translate(var(--dx,60px),110vh) rotate(var(--rot,720deg));opacity:.9}}
+
+.celeb-balloon{position:absolute;bottom:-260px;width:64px;height:82px;pointer-events:none;animation:celebBalloonRise var(--dur,5.5s) cubic-bezier(.3,.6,.4,1) forwards}
+.celeb-balloon .bb-body{position:absolute;inset:0;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.65) 0%,rgba(255,255,255,.18) 22%,var(--c,#c33) 68%,rgba(0,0,0,.4) 100%);box-shadow:inset -8px -10px 20px rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.45)}
+.celeb-balloon .bb-body::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:10px;background:var(--c,#c33);clip-path:polygon(50% 0%,100% 100%,0% 100%);transform:translateX(-50%);filter:brightness(.85)}
+.celeb-balloon .bb-string{position:absolute;left:50%;bottom:-76px;width:2px;height:68px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.1));transform:translateX(-50%);border-radius:2px}
+@keyframes celebBalloonRise{0%{transform:translate(0,0) rotate(-6deg);opacity:0}10%{opacity:1}50%{transform:translate(calc(var(--dx,20px) * .4),-55vh) rotate(4deg)}100%{transform:translate(var(--dx,20px),calc(-100vh - 260px)) rotate(-4deg);opacity:1}}
+
 @media(max-width:640px){
   main{padding:4px}
   .table{padding:4px;border-width:4px;border-radius:14px}
@@ -262,11 +287,9 @@ main.shake{animation:screenShake .6s ease-out}
   .tentos-dots .kernel{width:9px;height:11px}
   .names-grid{grid-template-columns:1fr}
 
-  /* EMBARALHAMENTO mobile — DOBRO do tamanho anterior (0.48 → 0.96) */
   .shuffle-stage{transform:scale(0.96);transform-origin:center center}
 }
 @media(max-width:420px){
-  /* EMBARALHAMENTO telas pequenas — DOBRO (0.36 → 0.72) */
   .shuffle-stage{transform:scale(0.72)}
 }
 </style></head><body>
@@ -374,6 +397,7 @@ main.shake{animation:screenShake .6s ease-out}
 </main>
 
 <div id="shuffleOverlay" class="shuffle-overlay hide" aria-hidden="true"></div>
+<div id="celebrationOverlay" aria-hidden="true"></div>
 
 <div id="bannerOverlay" class="banner-overlay hide" aria-live="assertive"></div>
 
@@ -459,6 +483,7 @@ function loadDifficultyPref(){
 
 let G=null, aiTimer=null, scheduledSeat=null, bannerTimer=null, audioCtx=null, soundEnabled=true;
 let shuffleTimer=null, shuffleSeq=0;
+let celebrationTimers = [];  /* ===== FESTA DE QUEDA ===== */
 let quedas=[0,0];
 let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
 let coachingModalOpen=false;
@@ -613,6 +638,7 @@ function executeEndGame(){
   if(coachingModalOpen)closeCoachingModal();
   clearAllTimers();clearTimeout(bannerTimer);stopBgMusic();
   stopShuffleAnimation();
+  stopCelebration();   /* ===== FESTA DE QUEDA ===== */
   G=null;clearSavedMatchState();
   $('game').classList.add('hide');
   $('welcome').classList.remove('hide');
@@ -789,6 +815,158 @@ function runShuffleAnimation(cb){
   }, totalDuration);
 }
 
+/* ===== FESTA DE QUEDA ===== */
+function playFireworkBoom(){
+  if(!soundEnabled) return;
+  playNoise(0.3, 0.12, 0);
+  playTone(90, 'sine', 0.25, 0.14, 0);
+}
+
+function spawnCelebFirework(x, y, color){
+  const overlay = $('celebrationOverlay');
+  if(!overlay) return;
+  const fw = document.createElement('div');
+  fw.className = 'celeb-firework';
+  fw.style.left = x + 'px';
+  fw.style.top = y + 'px';
+  fw.style.color = color;
+
+  const core = document.createElement('div');
+  core.className = 'fw-core';
+  fw.appendChild(core);
+
+  const ring = document.createElement('div');
+  ring.className = 'fw-ring';
+  fw.appendChild(ring);
+
+  const numSparks = 16 + Math.floor(Math.random() * 6);
+  const baseDur = 0.95 + Math.random() * 0.5;
+  for(let i = 0; i < numSparks; i++){
+    const spark = document.createElement('div');
+    spark.className = 'fw-spark';
+    const angle = (Math.PI * 2 * i) / numSparks + Math.random() * 0.25;
+    const dist = 90 + Math.random() * 110;
+    spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+    spark.style.setProperty('--dur', baseDur + 's');
+    spark.style.animationDelay = (Math.random() * 0.08) + 's';
+    fw.appendChild(spark);
+  }
+  overlay.appendChild(fw);
+  playFireworkBoom();
+  setTimeout(() => { if(fw.parentNode) fw.parentNode.removeChild(fw); }, 2200);
+}
+
+function spawnCelebConfetti(count){
+  const overlay = $('celebrationOverlay');
+  if(!overlay) return;
+  const colors = ['#ff3b3b','#ffd93d','#6bcB77','#4d96ff','#ff9f43','#f472b6','#a78bfa','#fbbf24','#10b981','#ef4444','#06b6d4','#e879f9'];
+  for(let i = 0; i < count; i++){
+    const c = document.createElement('div');
+    c.className = 'celeb-confetti';
+    c.style.left = (Math.random() * 100) + '%';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.setProperty('--dx', (Math.random() - 0.5) * 260 + 'px');
+    c.style.setProperty('--dur', (2.8 + Math.random() * 2.6) + 's');
+    c.style.animationDelay = (Math.random() * 0.8) + 's';
+    c.style.width = (6 + Math.random() * 9) + 'px';
+    c.style.height = (10 + Math.random() * 10) + 'px';
+    c.style.borderRadius = Math.random() < 0.25 ? '50%' : '2px';
+    overlay.appendChild(c);
+    setTimeout(() => { if(c.parentNode) c.parentNode.removeChild(c); }, 6000);
+  }
+}
+
+function spawnCelebStreamers(count){
+  const overlay = $('celebrationOverlay');
+  if(!overlay) return;
+  const colors = ['#ff3b3b','#ffd93d','#4d96ff','#ff9f43','#f472b6','#a78bfa','#10b981','#fbbf24'];
+  for(let i = 0; i < count; i++){
+    const s = document.createElement('div');
+    s.className = 'celeb-streamer';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.color = colors[Math.floor(Math.random() * colors.length)];
+    s.style.setProperty('--dx', (Math.random() - 0.5) * 180 + 'px');
+    s.style.setProperty('--rot', (Math.random() < 0.5 ? '-' : '') + (180 + Math.random() * 540) + 'deg');
+    s.style.setProperty('--dur', (3.4 + Math.random() * 2.2) + 's');
+    s.style.animationDelay = (Math.random() * 1.4) + 's';
+    s.innerHTML = '<svg viewBox="0 0 14 170" preserveAspectRatio="none"><path d="M7,0 C2,22 12,44 7,66 C2,88 12,110 7,132 C2,152 12,166 7,170" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+    overlay.appendChild(s);
+    setTimeout(() => { if(s.parentNode) s.parentNode.removeChild(s); }, 7000);
+  }
+}
+
+function spawnCelebBalloons(count){
+  const overlay = $('celebrationOverlay');
+  if(!overlay) return;
+  const colors = ['#e11d48','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#f43f5e','#14b8a6','#fbbf24','#fb7185'];
+  for(let i = 0; i < count; i++){
+    const b = document.createElement('div');
+    b.className = 'celeb-balloon';
+    b.style.left = (4 + Math.random() * 88) + '%';
+    b.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+    b.style.setProperty('--dx', (Math.random() - 0.5) * 120 + 'px');
+    b.style.setProperty('--dur', (4.5 + Math.random() * 3.5) + 's');
+    b.style.animationDelay = (Math.random() * 1.6) + 's';
+    b.innerHTML = '<div class="bb-body"></div><div class="bb-string"></div>';
+    overlay.appendChild(b);
+    setTimeout(() => { if(b.parentNode) b.parentNode.removeChild(b); }, 10000);
+  }
+}
+
+function stopCelebration(){
+  celebrationTimers.forEach(t => clearTimeout(t));
+  celebrationTimers = [];
+  const overlay = $('celebrationOverlay');
+  if(overlay){overlay.classList.remove('active');overlay.innerHTML='';}
+}
+
+function runCelebration(win){
+  stopCelebration();
+  const overlay = $('celebrationOverlay');
+  if(!overlay) return;
+  overlay.classList.add('active');
+  overlay.innerHTML = '';
+
+  const fwColors = ['#ff3b3b','#ffd93d','#4d96ff','#ff9f43','#f472b6','#a78bfa','#10b981','#fbbf24'];
+  const fwPositions = [
+    [15, 20], [85, 22], [22, 65], [78, 62],
+    [50, 15], [30, 45], [70, 45], [50, 78],
+    [10, 40], [90, 42]
+  ];
+  fwPositions.forEach((pos, i) => {
+    const t = setTimeout(() => {
+      if(!overlay.classList.contains('active')) return;
+      const x = pos[0] / 100 * window.innerWidth;
+      const y = pos[1] / 100 * window.innerHeight;
+      spawnCelebFirework(x, y, fwColors[i % fwColors.length]);
+    }, 80 + i * 380);
+    celebrationTimers.push(t);
+  });
+
+  const tConf1 = setTimeout(() => spawnCelebConfetti(100), 40);
+  celebrationTimers.push(tConf1);
+  const tConf2 = setTimeout(() => spawnCelebConfetti(70), 1600);
+  celebrationTimers.push(tConf2);
+  const tConf3 = setTimeout(() => spawnCelebConfetti(50), 3200);
+  celebrationTimers.push(tConf3);
+
+  const tStr1 = setTimeout(() => spawnCelebStreamers(12), 180);
+  celebrationTimers.push(tStr1);
+  const tStr2 = setTimeout(() => spawnCelebStreamers(8), 2200);
+  celebrationTimers.push(tStr2);
+
+  const tBal1 = setTimeout(() => spawnCelebBalloons(10), 120);
+  celebrationTimers.push(tBal1);
+  const tBal2 = setTimeout(() => spawnCelebBalloons(6), 1800);
+  celebrationTimers.push(tBal2);
+
+  const endT = setTimeout(() => {
+    stopCelebration();
+  }, 7000);
+  celebrationTimers.push(endT);
+}
+
 function getPauseMs(){const v=parseFloat($('pauseTime').value);return isNaN(v)?1500:Math.round(v*1000);}
 function clearAllTimers(){clearTimeout(aiTimer);aiTimer=null;scheduledSeat=null;}
 function scheduleAiStep(fn,delayMs,seatTag=null){clearAllTimers();scheduledSeat=seatTag;aiTimer=setTimeout(()=>{aiTimer=null;scheduledSeat=null;if(!G||G.matchOver||confirmModalOpen||coachingModalOpen)return;fn();},Math.max(50,delayMs));}
@@ -950,7 +1128,7 @@ function say(t,sfx=null){if(!G)return;G.logs.unshift(t);$('log').innerHTML=G.log
 function createHandTelemetry(){return{hadOppRaise:false,hadTeam0Raise:false,humanRaised:false,humanRan:false,humanAccepted:false,team0WeakRaise:false,settled:false};}
 
 function start(){
-  clearAllTimers();ensureAudio();prepareVoices();saveNames();savePausePref();saveDifficultyPref();
+  clearAllTimers();stopCelebration();ensureAudio();prepareVoices();saveNames();savePausePref();saveDifficultyPref();
   G={difficulty:$('difficulty').value,score:[0,0],games:[0,0],gameHistory:[null,null,null],game:1,hand:0,dealer:$('starting').value==='you'?3:Math.floor(Math.random()*4),nextStarter:null,trickNo:0,trickWins:[],trickHighStrength:[],plays:[],players:[[],[],[],[]],stake:2,stakeLevel:0,pendingLevel:null,pendingRaiser:null,pendingPlayer:null,lastProposer:null,justAccepted:false,handOver:false,handWinner:null,handsLog:[],matchOver:false,turn:0,leadPlayer:0,handStarter:0,logs:[],maoDe10:false,encobertaMode:false,pendingMao10:false,mao10AiAlsoAt10:false,resolvingTrick:false,handTelemetry:createHandTelemetry(),statusMsg:'Preparando...'};
   $('welcome').classList.add('hide');
   $('setup').classList.add('hide');
@@ -1550,6 +1728,8 @@ function checkGame(w){
         const quedaBanner=w===0?'QUEDA SUA!':'QUEDA DELES!';
         announce(`Queda para ${TEAM_NAMES[w]}! Jogos zerados.`,quedaBanner,w===0?'queda-win':'queda-lose');
         if(G)render();
+        /* ===== FESTA DE QUEDA: dispara fogos, confete, serpentina e balões ===== */
+        runCelebration(w === 0);
       },2000);
     }else{
       G.game++;G.score=[0,0];G.nextStarter=null;
