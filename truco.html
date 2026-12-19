@@ -190,19 +190,17 @@ main.shake{animation:screenShake .6s ease-out}
 .names-grid .name-field label{font-size:.78rem;margin-bottom:3px}
 .names-grid .name-field input{width:100%;padding:9px 10px;border:1px solid #ffffff55;border-radius:9px;font:inherit;background:#fff;color:#123d2b;font-size:.9rem}
 
-/* ===== EMBARALHAMENTO ===== */
+/* ===== EMBARALHAMENTO (riffle) — substitui a animação anterior ===== */
 .shuffle-overlay{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(25,118,78,.94) 0%,rgba(6,44,29,.98) 80%)}
 .shuffle-overlay.hide{display:none}
-.shuffle-deck{position:relative;width:88px;height:126px}
-.shuffle-card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:shuffleCardAnim 1.2s cubic-bezier(.4,0,.2,1) both;will-change:transform}
-.shuffle-card .card{width:100%;height:100%}
-@keyframes shuffleCardAnim{
-  0%{transform:translate(0,calc(var(--i) * -0.9px)) rotate(calc(var(--i) * 0.4deg)) scale(1)}
-  25%{transform:translate(calc(var(--sx1) * 1px),calc(var(--sy1) * 1px)) rotate(calc(var(--r1) * 1deg)) scale(1.08)}
-  55%{transform:translate(calc(var(--sx2) * 1px),calc(var(--sy2) * 1px)) rotate(calc(var(--r2) * 1deg)) scale(1.05)}
-  80%{transform:translate(calc(var(--sx3) * 1px),calc(var(--sy3) * 1px)) rotate(calc(var(--r3) * 1deg)) scale(1)}
-  100%{transform:translate(0,0) rotate(0deg) scale(1)}
-}
+.shuffle-stage{position:relative;width:900px;height:520px;display:flex;align-items:center;justify-content:center;perspective:1400px}
+.shuffle-deck-plane{position:relative;width:1px;height:1px;transform-style:preserve-3d;transform:rotateX(48deg) rotateZ(0deg)}
+.shuffle-table-shadow{position:absolute;width:150px;height:210px;left:-75px;top:-105px;background:rgba(0,0,0,.52);border-radius:12px;filter:blur(22px);transform:translateZ(-2px);transition:transform .6s ease, width .6s ease, opacity .6s ease}
+.shuffle-card{position:absolute;width:136px;height:196px;left:-68px;top:-98px;border-radius:9px;transform-style:preserve-3d;will-change:transform;background:#f4f2ec;border:1px solid #d5d0c5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 1px 1px rgba(0,0,0,.18)}
+.shuffle-card-back{position:absolute;inset:7px;border-radius:5px;border:2px solid #7a121b;background-color:#8c1721;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.14) 0%,transparent 65%),repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0px,rgba(255,255,255,.16) 1.5px,transparent 1.5px,transparent 7px),repeating-linear-gradient(-45deg,rgba(255,255,255,.16) 0px,rgba(255,255,255,.16) 1.5px,transparent 1.5px,transparent 7px);box-shadow:inset 0 0 12px rgba(0,0,0,.45);overflow:hidden}
+.shuffle-card-back::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,238,210,.35);border-radius:3px}
+.shuffle-card-back::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px;color:rgba(255,238,210,.55);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.shuffle-card-sheen{position:absolute;inset:0;border-radius:9px;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 45%);pointer-events:none}
 
 @media(max-width:640px){
   main{padding:4px}
@@ -264,8 +262,11 @@ main.shake{animation:screenShake .6s ease-out}
   .tentos-dots .kernel{width:9px;height:11px}
   .names-grid{grid-template-columns:1fr}
 
-  /* EMBARALHAMENTO mobile */
-  .shuffle-deck{width:68px;height:98px}
+  /* EMBARALHAMENTO — escala no mobile */
+  .shuffle-stage{transform:scale(0.48);transform-origin:center center}
+}
+@media(max-width:420px){
+  .shuffle-stage{transform:scale(0.36)}
 }
 </style></head><body>
 <main id="appRoot">
@@ -456,7 +457,7 @@ function loadDifficultyPref(){
 }
 
 let G=null, aiTimer=null, scheduledSeat=null, bannerTimer=null, audioCtx=null, soundEnabled=true;
-let shuffleTimer=null, shuffleSeq=0; /* EMBARALHAMENTO */
+let shuffleTimer=null, shuffleSeq=0;
 let quedas=[0,0];
 let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
 let coachingModalOpen=false;
@@ -598,7 +599,6 @@ function persistMatchState(){try{if(!G){localStorage.removeItem(MATCH_STATE_KEY)
 function clearSavedMatchState(){try{localStorage.removeItem(MATCH_STATE_KEY);}catch(e){}}
 function loadSavedMatchState(){try{const raw=localStorage.getItem(MATCH_STATE_KEY);if(!raw)return null;const s=JSON.parse(raw);if(!s||!Array.isArray(s.score)||!Array.isArray(s.games)||!Array.isArray(s.players)||s.players.length!==4)return null;return{difficulty:s.difficulty||'normal',score:[Number(s.score[0])||0,Number(s.score[1])||0],games:[Number(s.games[0])||0,Number(s.games[1])||0],gameHistory:Array.isArray(s.gameHistory)?s.gameHistory:[null,null,null],game:Number(s.game)||1,hand:Number(s.hand)||1,dealer:Number(s.dealer)||0,nextStarter:s.nextStarter??null,trickNo:Number(s.trickNo)||0,trickWins:Array.isArray(s.trickWins)?s.trickWins:[],trickHighStrength:Array.isArray(s.trickHighStrength)?s.trickHighStrength:[],plays:Array.isArray(s.plays)?s.plays:[],players:s.players.map(h=>Array.isArray(h)?h:[]),stake:Number(s.stake)||2,stakeLevel:Number(s.stakeLevel)||0,pendingLevel:s.pendingLevel??null,pendingRaiser:s.pendingRaiser??null,pendingPlayer:s.pendingPlayer??null,lastProposer:s.lastProposer??null,justAccepted:!!s.justAccepted,handOver:!!s.handOver,handWinner:s.handWinner??null,handsLog:Array.isArray(s.handsLog)?s.handsLog:[],matchOver:!!s.matchOver,turn:typeof s.turn==='number'?s.turn:0,leadPlayer:typeof s.leadPlayer==='number'?s.leadPlayer:0,handStarter:typeof s.handStarter==='number'?s.handStarter:0,logs:Array.isArray(s.logs)?s.logs:[],maoDe10:!!s.maoDe10,pendingMao10:!!s.pendingMao10,mao10AiAlsoAt10:!!s.mao10AiAlsoAt10,resolvingTrick:false,handTelemetry:s.handTelemetry?{...createHandTelemetry(),...s.handTelemetry}:createHandTelemetry(),statusMsg:s.statusMsg||'Partida retomada.'};}catch(e){return null;}}
 function resumeSavedMatchIfAvailable(){const saved=loadSavedMatchState();if(!saved)return false;
-  /* EMBARALHAMENTO: se a partida salva está num estado "inicial sem mão" (ex.: reload durante a animação), não retoma */
   if(saved.hand===0 && saved.players.every(p=>Array.isArray(p) && p.length===0)){
     return false;
   }
@@ -611,64 +611,191 @@ function executeEndGame(){
   if(confirmModalOpen)closeConfirmModal();
   if(coachingModalOpen)closeCoachingModal();
   clearAllTimers();clearTimeout(bannerTimer);stopBgMusic();
-  stopShuffleAnimation(); /* EMBARALHAMENTO */
+  stopShuffleAnimation();
   G=null;clearSavedMatchState();
   $('game').classList.add('hide');
   $('welcome').classList.remove('hide');
   updateQuedasDisplay();
 }
 
-/* ===== EMBARALHAMENTO ===== */
-function playShuffleSound(){
-  if(!soundEnabled)return;
-  for(let i=0;i<6;i++){
-    playNoise(0.06, 0.14, i * 0.15);
-  }
-  playNoise(0.12, 0.08, 1.15);
+/* ===== EMBARALHAMENTO (riffle) ===== */
+function playRiffleTick(pitch = 1600, volume = 0.045){
+  if(!soundEnabled) return;
+  const ctx = ensureAudio();
+  if(!ctx) return;
+  try {
+    const duration = 0.018;
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * duration, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (data.length * 0.28));
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = pitch + (Math.random() - 0.5) * 350;
+    filter.Q.value = 1.8;
+    const gain = ctx.createGain();
+    gain.gain.value = volume;
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  } catch(e){}
+}
+
+function playSoftThud(){
+  if(!soundEnabled) return;
+  const ctx = ensureAudio();
+  if(!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(125, now);
+    osc.frequency.exponentialRampToValueAtTime(48, now + 0.09);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.11);
+  } catch(e){}
 }
 
 function stopShuffleAnimation(){
   if(shuffleTimer){clearTimeout(shuffleTimer);shuffleTimer=null;}
+  shuffleSeq++;
   const overlay=$('shuffleOverlay');
   if(overlay){overlay.classList.add('hide');overlay.innerHTML='';}
 }
 
 function runShuffleAnimation(cb){
-  const overlay=$('shuffleOverlay');
+  const overlay = $('shuffleOverlay');
   if(!overlay){ if(typeof cb==='function') cb(); return; }
   if(shuffleTimer){clearTimeout(shuffleTimer);shuffleTimer=null;}
-  const mySeq=++shuffleSeq;
+  const mySeq = ++shuffleSeq;
   overlay.classList.remove('hide');
-  overlay.innerHTML='';
-  const deckEl=document.createElement('div');
-  deckEl.className='shuffle-deck';
-  for(let i=0;i<8;i++){
-    const cardEl=document.createElement('div');
-    cardEl.className='shuffle-card';
-    const sign=(i%2===0)?-1:1;
-    cardEl.style.setProperty('--i', i);
-    cardEl.style.setProperty('--sx1', sign * (60 + Math.random()*40));
-    cardEl.style.setProperty('--sy1', (Math.random()-0.5)*60);
-    cardEl.style.setProperty('--r1', sign * (20 + Math.random()*25));
-    cardEl.style.setProperty('--sx2', -sign * (50 + Math.random()*40));
-    cardEl.style.setProperty('--sy2', (Math.random()-0.5)*80);
-    cardEl.style.setProperty('--r2', -sign * (25 + Math.random()*25));
-    cardEl.style.setProperty('--sx3', sign * (30 + Math.random()*30));
-    cardEl.style.setProperty('--sy3', (Math.random()-0.5)*40);
-    cardEl.style.setProperty('--r3', sign * (15 + Math.random()*15));
-    cardEl.style.animationDelay=(i*0.03)+'s';
-    cardEl.innerHTML=cardBackHTML();
-    deckEl.appendChild(cardEl);
+  overlay.innerHTML = '';
+
+  // Estrutura 3D
+  const stage = document.createElement('div');
+  stage.className = 'shuffle-stage';
+  const deckPlane = document.createElement('div');
+  deckPlane.className = 'shuffle-deck-plane';
+  const tableShadow = document.createElement('div');
+  tableShadow.className = 'shuffle-table-shadow';
+  deckPlane.appendChild(tableShadow);
+  stage.appendChild(deckPlane);
+  overlay.appendChild(stage);
+
+  // 40 cartas (baralho de truco)
+  const TOTAL_CARDS = 40;
+  const CARD_THICKNESS = 0.72;
+  const cards = [];
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const el = document.createElement('div');
+    el.className = 'shuffle-card';
+    el.innerHTML = '<div class="shuffle-card-back"></div><div class="shuffle-card-sheen"></div>';
+    deckPlane.appendChild(el);
+    cards.push({ el, z: i });
   }
-  overlay.appendChild(deckEl);
-  playShuffleSound();
-  shuffleTimer=setTimeout(()=>{
-    if(mySeq!==shuffleSeq){return;}
-    shuffleTimer=null;
+
+  function setCardTransform(card, x, y, z, rx, ry, rz, duration, easing){
+    rx = rx || 0; ry = ry || 0; rz = rz || 0; duration = duration || 0;
+    easing = easing || 'cubic-bezier(0.22, 1, 0.36, 1)';
+    card.el.style.transition = duration > 0 ? `transform ${duration}ms ${easing}` : 'none';
+    card.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+    card.el.style.zIndex = Math.round(z * 10);
+  }
+
+  // Maço inicial (sem transição)
+  cards.forEach((c, i) => {
+    setCardTransform(c, (Math.random()-0.5)*1.4, (Math.random()-0.5)*1.4, i*CARD_THICKNESS, 0, 0, (Math.random()-0.5)*0.8, 0);
+  });
+  tableShadow.style.width = '150px';
+  tableShadow.style.transform = 'translate3d(0px, 8px, -2px)';
+
+  // Embaralha ordem lógica
+  for(let i = cards.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+
+  const half = TOTAL_CARDS / 2;
+  const left = cards.slice(0, half);
+  const right = cards.slice(half);
+
+  // 1) Corte e abertura lateral (após 50ms para garantir que o maço inicial foi pintado)
+  setTimeout(() => {
+    if(mySeq !== shuffleSeq) return;
+    tableShadow.style.width = '360px';
+    tableShadow.style.transform = 'translate3d(-105px, 12px, -2px)';
+    left.forEach((c, i) => {
+      setCardTransform(c, -118, 0, i*CARD_THICKNESS + 14, 0, -10, -4, 420, 'cubic-bezier(0.25, 0.9, 0.3, 1)');
+    });
+    right.forEach((c, i) => {
+      setCardTransform(c, 118, 0, i*CARD_THICKNESS + 14, 0, 10, 4, 420, 'cubic-bezier(0.25, 0.9, 0.3, 1)');
+    });
+  }, 50);
+
+  // 2) Riffle em cascata cruzando no centro
+  const cascadeStart = 520;
+  let stackIndex = 0;
+  for(let i = 0; i < half; i++){
+    const lCard = left[i];
+    const rCard = right[i];
+
+    // Carta da esquerda
+    setTimeout(() => {
+      if(mySeq !== shuffleSeq) return;
+      const targetZ = stackIndex * CARD_THICKNESS;
+      stackIndex++;
+      setCardTransform(lCard, -22, 0, targetZ + 38, 10, -28, -5, 170, 'ease-out');
+      playRiffleTick(1450, 0.045);
+      setTimeout(() => {
+        if(mySeq !== shuffleSeq) return;
+        setCardTransform(lCard, -12 + (Math.random()-0.5)*4, (Math.random()-0.5)*3, targetZ, 0, 0, (Math.random()-0.5)*3.5, 210, 'cubic-bezier(0.2, 0.9, 0.3, 1)');
+      }, 120);
+    }, cascadeStart + i*38);
+
+    // Carta da direita
+    setTimeout(() => {
+      if(mySeq !== shuffleSeq) return;
+      const targetZ = stackIndex * CARD_THICKNESS;
+      stackIndex++;
+      setCardTransform(rCard, 22, 0, targetZ + 38, 10, 28, 5, 170, 'ease-out');
+      playRiffleTick(1720, 0.045);
+      setTimeout(() => {
+        if(mySeq !== shuffleSeq) return;
+        setCardTransform(rCard, 12 + (Math.random()-0.5)*4, (Math.random()-0.5)*3, targetZ, 0, 0, (Math.random()-0.5)*3.5, 210, 'cubic-bezier(0.2, 0.9, 0.3, 1)');
+      }, 120);
+    }, cascadeStart + i*38 + 19);
+  }
+
+  // 3) Empurra/alinhа (square up)
+  const squareStart = cascadeStart + half*38 + 380;
+  setTimeout(() => {
+    if(mySeq !== shuffleSeq) return;
+    tableShadow.style.width = '150px';
+    tableShadow.style.transform = 'translate3d(0px, 8px, -2px)';
+    cards.forEach((c, i) => {
+      setCardTransform(c, (Math.random()-0.5)*1.2, (Math.random()-0.5)*1.2, i*CARD_THICKNESS, 0, 0, (Math.random()-0.5)*0.7, 360, 'cubic-bezier(0.16, 1, 0.3, 1)');
+    });
+    playSoftThud();
+  }, squareStart);
+
+  // 4) Fecha e chama callback
+  const totalDuration = squareStart + 420;
+  shuffleTimer = setTimeout(() => {
+    if(mySeq !== shuffleSeq) return;
+    shuffleTimer = null;
     overlay.classList.add('hide');
-    overlay.innerHTML='';
-    if(G && !G.matchOver && typeof cb==='function') cb();
-  }, 1500);
+    overlay.innerHTML = '';
+    if(G && !G.matchOver && typeof cb === 'function') cb();
+  }, totalDuration);
 }
 
 function getPauseMs(){const v=parseFloat($('pauseTime').value);return isNaN(v)?1500:Math.round(v*1000);}
@@ -841,7 +968,7 @@ function start(){
   deal();startBgMusic();
 }
 
-/* EMBARALHAMENTO: deal() mostra a animação e depois chama dealCards() */
+/* Embaralhamento automático a cada mão: runShuffleAnimation → dealCards */
 function deal(){
   if(G.matchOver)return;
   clearAllTimers();
