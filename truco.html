@@ -190,7 +190,7 @@ main.shake{animation:screenShake .6s ease-out}
 .names-grid .name-field label{font-size:.78rem;margin-bottom:3px}
 .names-grid .name-field input{width:100%;padding:9px 10px;border:1px solid #ffffff55;border-radius:9px;font:inherit;background:#fff;color:#123d2b;font-size:.9rem}
 
-/* ===== EMBARALHAMENTO (riffle) — substitui a animação anterior ===== */
+/* ===== EMBARALHAMENTO (riffle) ===== */
 .shuffle-overlay{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(25,118,78,.94) 0%,rgba(6,44,29,.98) 80%)}
 .shuffle-overlay.hide{display:none}
 .shuffle-stage{position:relative;width:900px;height:520px;display:flex;align-items:center;justify-content:center;perspective:1400px}
@@ -262,11 +262,12 @@ main.shake{animation:screenShake .6s ease-out}
   .tentos-dots .kernel{width:9px;height:11px}
   .names-grid{grid-template-columns:1fr}
 
-  /* EMBARALHAMENTO — escala no mobile */
-  .shuffle-stage{transform:scale(0.48);transform-origin:center center}
+  /* EMBARALHAMENTO mobile — DOBRO do tamanho anterior (0.48 → 0.96) */
+  .shuffle-stage{transform:scale(0.96);transform-origin:center center}
 }
 @media(max-width:420px){
-  .shuffle-stage{transform:scale(0.36)}
+  /* EMBARALHAMENTO telas pequenas — DOBRO (0.36 → 0.72) */
+  .shuffle-stage{transform:scale(0.72)}
 }
 </style></head><body>
 <main id="appRoot">
@@ -680,7 +681,6 @@ function runShuffleAnimation(cb){
   overlay.classList.remove('hide');
   overlay.innerHTML = '';
 
-  // Estrutura 3D
   const stage = document.createElement('div');
   stage.className = 'shuffle-stage';
   const deckPlane = document.createElement('div');
@@ -691,7 +691,6 @@ function runShuffleAnimation(cb){
   stage.appendChild(deckPlane);
   overlay.appendChild(stage);
 
-  // 40 cartas (baralho de truco)
   const TOTAL_CARDS = 40;
   const CARD_THICKNESS = 0.72;
   const cards = [];
@@ -711,14 +710,12 @@ function runShuffleAnimation(cb){
     card.el.style.zIndex = Math.round(z * 10);
   }
 
-  // Maço inicial (sem transição)
   cards.forEach((c, i) => {
     setCardTransform(c, (Math.random()-0.5)*1.4, (Math.random()-0.5)*1.4, i*CARD_THICKNESS, 0, 0, (Math.random()-0.5)*0.8, 0);
   });
   tableShadow.style.width = '150px';
   tableShadow.style.transform = 'translate3d(0px, 8px, -2px)';
 
-  // Embaralha ordem lógica
   for(let i = cards.length - 1; i > 0; i--){
     const j = Math.floor(Math.random() * (i + 1));
     [cards[i], cards[j]] = [cards[j], cards[i]];
@@ -728,7 +725,6 @@ function runShuffleAnimation(cb){
   const left = cards.slice(0, half);
   const right = cards.slice(half);
 
-  // 1) Corte e abertura lateral (após 50ms para garantir que o maço inicial foi pintado)
   setTimeout(() => {
     if(mySeq !== shuffleSeq) return;
     tableShadow.style.width = '360px';
@@ -741,14 +737,12 @@ function runShuffleAnimation(cb){
     });
   }, 50);
 
-  // 2) Riffle em cascata cruzando no centro
   const cascadeStart = 520;
   let stackIndex = 0;
   for(let i = 0; i < half; i++){
     const lCard = left[i];
     const rCard = right[i];
 
-    // Carta da esquerda
     setTimeout(() => {
       if(mySeq !== shuffleSeq) return;
       const targetZ = stackIndex * CARD_THICKNESS;
@@ -761,7 +755,6 @@ function runShuffleAnimation(cb){
       }, 120);
     }, cascadeStart + i*38);
 
-    // Carta da direita
     setTimeout(() => {
       if(mySeq !== shuffleSeq) return;
       const targetZ = stackIndex * CARD_THICKNESS;
@@ -775,7 +768,6 @@ function runShuffleAnimation(cb){
     }, cascadeStart + i*38 + 19);
   }
 
-  // 3) Empurra/alinhа (square up)
   const squareStart = cascadeStart + half*38 + 380;
   setTimeout(() => {
     if(mySeq !== shuffleSeq) return;
@@ -787,7 +779,6 @@ function runShuffleAnimation(cb){
     playSoftThud();
   }, squareStart);
 
-  // 4) Fecha e chama callback
   const totalDuration = squareStart + 420;
   shuffleTimer = setTimeout(() => {
     if(mySeq !== shuffleSeq) return;
@@ -968,7 +959,6 @@ function start(){
   deal();startBgMusic();
 }
 
-/* Embaralhamento automático a cada mão: runShuffleAnimation → dealCards */
 function deal(){
   if(G.matchOver)return;
   clearAllTimers();
