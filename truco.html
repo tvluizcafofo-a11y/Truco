@@ -202,26 +202,26 @@ main.shake{animation:screenShake .6s ease-out}
 .shuffle-card-back::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px;color:rgba(255,238,210,.55);text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .shuffle-card-sheen{position:absolute;inset:0;border-radius:9px;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 45%);pointer-events:none}
 
-/* ===== FESTA DE QUEDA (fogos, confete, serpentina, balões) ===== */
+/* ===== FESTA DE QUEDA (leve) ===== */
 #celebrationOverlay{position:fixed;inset:0;pointer-events:none;z-index:210;overflow:hidden;display:none}
 #celebrationOverlay.active{display:block}
 
 .celeb-firework{position:absolute;width:1px;height:1px}
 .celeb-firework .fw-core{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 14px currentColor,0 0 30px currentColor;animation:celebCorePop .55s ease-out forwards}
 @keyframes celebCorePop{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(2)}}
-.celeb-firework .fw-ring{position:absolute;left:50%;top:50%;width:100px;height:100px;border-radius:50%;border:3px solid currentColor;box-shadow:0 0 18px currentColor,inset 0 0 18px currentColor;opacity:0;animation:celebRingExpand 1.05s ease-out forwards}
-@keyframes celebRingExpand{0%{opacity:.95;transform:translate(-50%,-50%) scale(.15)}100%{opacity:0;transform:translate(-50%,-50%) scale(7)}}
-.celeb-firework .fw-spark{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor,0 0 14px currentColor;opacity:0;animation:celebSparkFly var(--dur,1.1s) cubic-bezier(.15,.8,.3,1) forwards}
+.celeb-firework .fw-ring{position:absolute;left:50%;top:50%;width:80px;height:80px;border-radius:50%;border:3px solid currentColor;box-shadow:0 0 18px currentColor,inset 0 0 18px currentColor;opacity:0;animation:celebRingExpand 1s ease-out forwards}
+@keyframes celebRingExpand{0%{opacity:.9;transform:translate(-50%,-50%) scale(.15)}100%{opacity:0;transform:translate(-50%,-50%) scale(4.5)}}
+.celeb-firework .fw-spark{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;opacity:0;animation:celebSparkFly var(--dur,1s) cubic-bezier(.15,.8,.3,1) forwards}
 @keyframes celebSparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15)}}
 
-.celeb-confetti{position:absolute;top:-24px;pointer-events:none;opacity:.95;animation:celebConfettiFall var(--dur,3.6s) linear forwards}
+.celeb-confetti{position:absolute;top:-24px;pointer-events:none;opacity:.95;animation:celebConfettiFall var(--dur,3s) linear forwards}
 @keyframes celebConfettiFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--dx,0),110vh) rotate(720deg);opacity:.85}}
 
-.celeb-streamer{position:absolute;top:-140px;width:14px;height:170px;pointer-events:none;animation:celebStreamerFall var(--dur,4s) ease-in forwards}
+.celeb-streamer{position:absolute;top:-140px;width:14px;height:170px;pointer-events:none;animation:celebStreamerFall var(--dur,3.5s) ease-in forwards}
 .celeb-streamer svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 @keyframes celebStreamerFall{0%{transform:translate(0,-30px) rotate(0deg);opacity:0}8%{opacity:1}100%{transform:translate(var(--dx,60px),110vh) rotate(var(--rot,720deg));opacity:.9}}
 
-.celeb-balloon{position:absolute;bottom:-260px;width:64px;height:82px;pointer-events:none;animation:celebBalloonRise var(--dur,5.5s) cubic-bezier(.3,.6,.4,1) forwards}
+.celeb-balloon{position:absolute;bottom:-260px;width:64px;height:82px;pointer-events:none;animation:celebBalloonRise var(--dur,4s) cubic-bezier(.3,.6,.4,1) forwards}
 .celeb-balloon .bb-body{position:absolute;inset:0;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.65) 0%,rgba(255,255,255,.18) 22%,var(--c,#c33) 68%,rgba(0,0,0,.4) 100%);box-shadow:inset -8px -10px 20px rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.45)}
 .celeb-balloon .bb-body::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:10px;background:var(--c,#c33);clip-path:polygon(50% 0%,100% 100%,0% 100%);transform:translateX(-50%);filter:brightness(.85)}
 .celeb-balloon .bb-string{position:absolute;left:50%;bottom:-76px;width:2px;height:68px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.1));transform:translateX(-50%);border-radius:2px}
@@ -393,6 +393,13 @@ main.shake{animation:screenShake .6s ease-out}
   <div class="panel"><div id="log"></div></div>
 </div>
 <div class="row" style="margin-top:6px"><button class="secondary" id="toggleInfo">📊 Placar completo</button><button id="nextHand">Próxima mão</button></div>
+<!-- ===== CHECKBOX PRÓXIMA MÃO AUTOMÁTICA ===== -->
+<div style="display:flex;justify-content:center;margin-top:6px">
+  <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.78rem;color:#cde0d4;padding:5px 10px;background:#04241999;border-radius:8px;border:1px solid #f4d37b33">
+    <input type="checkbox" id="chkAutoNext" style="width:14px;height:14px;accent-color:#f4d37b">
+    Iniciar próxima mão automaticamente
+  </label>
+</div>
 </section>
 </main>
 
@@ -442,6 +449,8 @@ const QUEDAS_KEY='trucoMineiroQuedasV1';
 const NOMES_KEY='trucoMineiroNomesV1';
 const COACHING_KEY='trucoMineiroCoachingV1';
 const DIFFICULTY_KEY='trucoMineiroDifficultyV1';
+/* ===== CHECKBOX PRÓXIMA MÃO AUTOMÁTICA ===== */
+const AUTO_NEXT_KEY='trucoMineiroAutoNextV1';
 
 let PLAYER_NAMES=[...PLAYER_NAMES_DEFAULT];
 function loadNames(){
@@ -483,11 +492,41 @@ function loadDifficultyPref(){
 
 let G=null, aiTimer=null, scheduledSeat=null, bannerTimer=null, audioCtx=null, soundEnabled=true;
 let shuffleTimer=null, shuffleSeq=0;
-let celebrationTimers = [];  /* ===== FESTA DE QUEDA ===== */
+let celebrationTimers = [];
+/* ===== CHECKBOX PRÓXIMA MÃO AUTOMÁTICA ===== */
+let autoNextHand = false;
+let autoNextTimer = null;
+let quedaInProgress = false;
 let quedas=[0,0];
 let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
 let coachingModalOpen=false;
 let chosenVoice=null;
+
+/* ===== Pref: auto next hand ===== */
+function loadAutoNextPref(){
+  try{ autoNextHand = localStorage.getItem(AUTO_NEXT_KEY) === '1'; }catch(e){ autoNextHand = false; }
+  if($('chkAutoNext')) $('chkAutoNext').checked = autoNextHand;
+}
+function saveAutoNextPref(){
+  try{ localStorage.setItem(AUTO_NEXT_KEY, autoNextHand ? '1' : '0'); }catch(e){}
+}
+function checkAutoDeal(delay){
+  delay = (typeof delay === 'number') ? delay : 1500;
+  if(!autoNextHand) return;
+  if(!G || !G.handOver || G.matchOver) return;
+  if(quedaInProgress) return;
+  if(shuffleTimer !== null) return;
+  clearTimeout(autoNextTimer);
+  autoNextTimer = setTimeout(() => {
+    autoNextTimer = null;
+    if(!autoNextHand) return;
+    if(!G || !G.handOver || G.matchOver) return;
+    if(quedaInProgress){ checkAutoDeal(500); return; }
+    if(shuffleTimer !== null) return;
+    if(confirmModalOpen || coachingModalOpen){ checkAutoDeal(500); return; }
+    deal();
+  }, delay);
+}
 
 // ===== COACHING =====
 function defaultCoaching(){return{rules:{win_raise:false,manilhas_raise:false,win_accept:false,manilhas_accept:false}};}
@@ -637,8 +676,10 @@ function executeEndGame(){
   if(confirmModalOpen)closeConfirmModal();
   if(coachingModalOpen)closeCoachingModal();
   clearAllTimers();clearTimeout(bannerTimer);stopBgMusic();
+  clearTimeout(autoNextTimer); autoNextTimer = null;   /* ===== AUTO NEXT ===== */
   stopShuffleAnimation();
-  stopCelebration();   /* ===== FESTA DE QUEDA ===== */
+  stopCelebration();
+  quedaInProgress = false;                              /* ===== AUTO NEXT ===== */
   G=null;clearSavedMatchState();
   $('game').classList.add('hide');
   $('welcome').classList.remove('hide');
@@ -815,7 +856,7 @@ function runShuffleAnimation(cb){
   }, totalDuration);
 }
 
-/* ===== FESTA DE QUEDA ===== */
+/* ===== FESTA DE QUEDA (leve: menos objetos, durações mais curtas) ===== */
 function playFireworkBoom(){
   if(!soundEnabled) return;
   playNoise(0.3, 0.12, 0);
@@ -839,13 +880,15 @@ function spawnCelebFirework(x, y, color){
   ring.className = 'fw-ring';
   fw.appendChild(ring);
 
-  const numSparks = 16 + Math.floor(Math.random() * 6);
-  const baseDur = 0.95 + Math.random() * 0.5;
+  /* MENOS partículas por fogo: 10-12 (antes 16-21) */
+  const numSparks = 10 + Math.floor(Math.random() * 3);
+  const baseDur = 0.85 + Math.random() * 0.4;
   for(let i = 0; i < numSparks; i++){
     const spark = document.createElement('div');
     spark.className = 'fw-spark';
     const angle = (Math.PI * 2 * i) / numSparks + Math.random() * 0.25;
-    const dist = 90 + Math.random() * 110;
+    /* DISTÂNCIA menor: 60-120px (antes 90-200) */
+    const dist = 60 + Math.random() * 60;
     spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
     spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
     spark.style.setProperty('--dur', baseDur + 's');
@@ -854,7 +897,7 @@ function spawnCelebFirework(x, y, color){
   }
   overlay.appendChild(fw);
   playFireworkBoom();
-  setTimeout(() => { if(fw.parentNode) fw.parentNode.removeChild(fw); }, 2200);
+  setTimeout(() => { if(fw.parentNode) fw.parentNode.removeChild(fw); }, 1900);
 }
 
 function spawnCelebConfetti(count){
@@ -866,14 +909,15 @@ function spawnCelebConfetti(count){
     c.className = 'celeb-confetti';
     c.style.left = (Math.random() * 100) + '%';
     c.style.background = colors[Math.floor(Math.random() * colors.length)];
-    c.style.setProperty('--dx', (Math.random() - 0.5) * 260 + 'px');
-    c.style.setProperty('--dur', (2.8 + Math.random() * 2.6) + 's');
-    c.style.animationDelay = (Math.random() * 0.8) + 's';
-    c.style.width = (6 + Math.random() * 9) + 'px';
-    c.style.height = (10 + Math.random() * 10) + 'px';
+    c.style.setProperty('--dx', (Math.random() - 0.5) * 220 + 'px');
+    /* Duração menor: 2.5-4s (antes 2.8-5.4s) */
+    c.style.setProperty('--dur', (2.5 + Math.random() * 1.5) + 's');
+    c.style.animationDelay = (Math.random() * 0.5) + 's';
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = (10 + Math.random() * 8) + 'px';
     c.style.borderRadius = Math.random() < 0.25 ? '50%' : '2px';
     overlay.appendChild(c);
-    setTimeout(() => { if(c.parentNode) c.parentNode.removeChild(c); }, 6000);
+    setTimeout(() => { if(c.parentNode) c.parentNode.removeChild(c); }, 4500);
   }
 }
 
@@ -886,13 +930,14 @@ function spawnCelebStreamers(count){
     s.className = 'celeb-streamer';
     s.style.left = (Math.random() * 100) + '%';
     s.style.color = colors[Math.floor(Math.random() * colors.length)];
-    s.style.setProperty('--dx', (Math.random() - 0.5) * 180 + 'px');
+    s.style.setProperty('--dx', (Math.random() - 0.5) * 150 + 'px');
     s.style.setProperty('--rot', (Math.random() < 0.5 ? '-' : '') + (180 + Math.random() * 540) + 'deg');
-    s.style.setProperty('--dur', (3.4 + Math.random() * 2.2) + 's');
-    s.style.animationDelay = (Math.random() * 1.4) + 's';
+    /* Duração menor: 3-4.5s (antes 3.4-5.6s) */
+    s.style.setProperty('--dur', (3 + Math.random() * 1.5) + 's');
+    s.style.animationDelay = (Math.random() * 0.9) + 's';
     s.innerHTML = '<svg viewBox="0 0 14 170" preserveAspectRatio="none"><path d="M7,0 C2,22 12,44 7,66 C2,88 12,110 7,132 C2,152 12,166 7,170" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
     overlay.appendChild(s);
-    setTimeout(() => { if(s.parentNode) s.parentNode.removeChild(s); }, 7000);
+    setTimeout(() => { if(s.parentNode) s.parentNode.removeChild(s); }, 5000);
   }
 }
 
@@ -903,14 +948,15 @@ function spawnCelebBalloons(count){
   for(let i = 0; i < count; i++){
     const b = document.createElement('div');
     b.className = 'celeb-balloon';
-    b.style.left = (4 + Math.random() * 88) + '%';
+    b.style.left = (6 + Math.random() * 88) + '%';
     b.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
-    b.style.setProperty('--dx', (Math.random() - 0.5) * 120 + 'px');
-    b.style.setProperty('--dur', (4.5 + Math.random() * 3.5) + 's');
-    b.style.animationDelay = (Math.random() * 1.6) + 's';
+    b.style.setProperty('--dx', (Math.random() - 0.5) * 100 + 'px');
+    /* Duração menor: 3.5-5s (antes 4.5-8s) */
+    b.style.setProperty('--dur', (3.5 + Math.random() * 1.5) + 's');
+    b.style.animationDelay = (Math.random() * 1.0) + 's';
     b.innerHTML = '<div class="bb-body"></div><div class="bb-string"></div>';
     overlay.appendChild(b);
-    setTimeout(() => { if(b.parentNode) b.parentNode.removeChild(b); }, 10000);
+    setTimeout(() => { if(b.parentNode) b.parentNode.removeChild(b); }, 6500);
   }
 }
 
@@ -921,49 +967,43 @@ function stopCelebration(){
   if(overlay){overlay.classList.remove('active');overlay.innerHTML='';}
 }
 
-function runCelebration(win){
+/* ===== runCelebration: 4 fogos, 1 onda de confete/serpentina/balão =====
+   Menos objetos que antes (era 10 fogos, 3 ondas de confete, 2 de serpentina e 2 de balão).
+   Aceita callback onDone para encadear a próxima mão automática. */
+function runCelebration(win, onDone){
   stopCelebration();
   const overlay = $('celebrationOverlay');
   if(!overlay) return;
   overlay.classList.add('active');
   overlay.innerHTML = '';
 
-  const fwColors = ['#ff3b3b','#ffd93d','#4d96ff','#ff9f43','#f472b6','#a78bfa','#10b981','#fbbf24'];
-  const fwPositions = [
-    [15, 20], [85, 22], [22, 65], [78, 62],
-    [50, 15], [30, 45], [70, 45], [50, 78],
-    [10, 40], [90, 42]
-  ];
+  /* 4 fogos em 4 cantos */
+  const fwColors = ['#ff3b3b','#ffd93d','#4d96ff','#ff9f43'];
+  const fwPositions = [[20, 30], [80, 30], [25, 70], [75, 70]];
   fwPositions.forEach((pos, i) => {
     const t = setTimeout(() => {
       if(!overlay.classList.contains('active')) return;
       const x = pos[0] / 100 * window.innerWidth;
       const y = pos[1] / 100 * window.innerHeight;
       spawnCelebFirework(x, y, fwColors[i % fwColors.length]);
-    }, 80 + i * 380);
+    }, 80 + i * 480);
     celebrationTimers.push(t);
   });
 
-  const tConf1 = setTimeout(() => spawnCelebConfetti(100), 40);
-  celebrationTimers.push(tConf1);
-  const tConf2 = setTimeout(() => spawnCelebConfetti(70), 1600);
-  celebrationTimers.push(tConf2);
-  const tConf3 = setTimeout(() => spawnCelebConfetti(50), 3200);
-  celebrationTimers.push(tConf3);
+  /* 1 onda de 30 confetes (antes 220 em 3 ondas) */
+  celebrationTimers.push(setTimeout(() => spawnCelebConfetti(30), 40));
+  /* 4 serpentinas (antes 20 em 2 ondas) */
+  celebrationTimers.push(setTimeout(() => spawnCelebStreamers(4), 150));
+  /* 4 balões (antes 16 em 2 ondas) */
+  celebrationTimers.push(setTimeout(() => spawnCelebBalloons(4), 100));
 
-  const tStr1 = setTimeout(() => spawnCelebStreamers(12), 180);
-  celebrationTimers.push(tStr1);
-  const tStr2 = setTimeout(() => spawnCelebStreamers(8), 2200);
-  celebrationTimers.push(tStr2);
-
-  const tBal1 = setTimeout(() => spawnCelebBalloons(10), 120);
-  celebrationTimers.push(tBal1);
-  const tBal2 = setTimeout(() => spawnCelebBalloons(6), 1800);
-  celebrationTimers.push(tBal2);
-
+  /* Duração total: 3.5s se autoNext ON, 4.5s se OFF */
+  const duration = autoNextHand ? 3500 : 4500;
   const endT = setTimeout(() => {
     stopCelebration();
-  }, 7000);
+    quedaInProgress = false;
+    if(typeof onDone === 'function') onDone();
+  }, duration);
   celebrationTimers.push(endT);
 }
 
@@ -1128,7 +1168,7 @@ function say(t,sfx=null){if(!G)return;G.logs.unshift(t);$('log').innerHTML=G.log
 function createHandTelemetry(){return{hadOppRaise:false,hadTeam0Raise:false,humanRaised:false,humanRan:false,humanAccepted:false,team0WeakRaise:false,settled:false};}
 
 function start(){
-  clearAllTimers();stopCelebration();ensureAudio();prepareVoices();saveNames();savePausePref();saveDifficultyPref();
+  clearAllTimers();stopCelebration();quedaInProgress=false;clearTimeout(autoNextTimer);autoNextTimer=null;ensureAudio();prepareVoices();saveNames();savePausePref();saveDifficultyPref();
   G={difficulty:$('difficulty').value,score:[0,0],games:[0,0],gameHistory:[null,null,null],game:1,hand:0,dealer:$('starting').value==='you'?3:Math.floor(Math.random()*4),nextStarter:null,trickNo:0,trickWins:[],trickHighStrength:[],plays:[],players:[[],[],[],[]],stake:2,stakeLevel:0,pendingLevel:null,pendingRaiser:null,pendingPlayer:null,lastProposer:null,justAccepted:false,handOver:false,handWinner:null,handsLog:[],matchOver:false,turn:0,leadPlayer:0,handStarter:0,logs:[],maoDe10:false,encobertaMode:false,pendingMao10:false,mao10AiAlsoAt10:false,resolvingTrick:false,handTelemetry:createHandTelemetry(),statusMsg:'Preparando...'};
   $('welcome').classList.add('hide');
   $('setup').classList.add('hide');
@@ -1138,6 +1178,7 @@ function start(){
 }
 
 function deal(){
+  clearTimeout(autoNextTimer); autoNextTimer = null;   /* ===== AUTO NEXT: cancela timer pendente ===== */
   if(G.matchOver)return;
   clearAllTimers();
   runShuffleAnimation(() => {
@@ -1191,8 +1232,9 @@ function handleMao10Offer(){
       G.score[0]+=2;
       G.nextStarter = pickRandom([0,2]);
       G.dealer=nextSeat(G.dealer);
-      if(G.score[0]>=12){G.handOver=true;checkGame(0);render();return;}
+      if(G.score[0]>=12){G.handOver=true;checkGame(0);render();if(autoNextHand)checkAutoDeal(1500);return;}
       G.handOver=true;render();
+      if(autoNextHand) checkAutoDeal(1500);   /* ===== AUTO NEXT ===== */
       scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);
     }
   },getPauseMs(),null);
@@ -1207,8 +1249,9 @@ function resolveMao10(humanYes){
   G.score[1]+=2;
   G.nextStarter = pickRandom([1,3]);
   G.dealer=nextSeat(G.dealer);
-  if(G.score[1]>=12){G.handOver=true;checkGame(1);render();return;}
+  if(G.score[1]>=12){G.handOver=true;checkGame(1);render();if(autoNextHand)checkAutoDeal(1500);return;}
   G.handOver=true;render();
+  if(autoNextHand) checkAutoDeal(1500);   /* ===== AUTO NEXT ===== */
   scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);
 }
 
@@ -1419,6 +1462,8 @@ const msg=w===0?`Você ganhou a mão (+${G.stake})`:`Adversário ganhou a mão (
 const bannerText=w===0?'VOCÊ GANHOU!':'ADVERSÁRIO GANHOU!';
 announce(msg,bannerText,w===0?'win':'lose');
 checkGame(w);G.dealer=nextSeat(G.dealer);render();
+/* ===== AUTO NEXT: agenda próxima mão após o hand terminar ===== */
+if(autoNextHand) checkAutoDeal(1500);
 }
 
 function shoutPhraseForLevel(level){if(level===1)return{display:'TRUCO!',key:'truco'};if(level===2)return{display:'SEIS!',key:'seis'};return{display:'NOVE!',key:'nove'};}
@@ -1464,6 +1509,7 @@ function runFromRaise(responderTeam,reason='run'){
   if(lastTop && lastTop.p!=null && (lastTop.p%2)===winner) nextP=lastTop.p;
   G.nextStarter=nextP;
   checkGame(winner);G.dealer=nextSeat(G.dealer);render();
+  if(autoNextHand) checkAutoDeal(1500);   /* ===== AUTO NEXT ===== */
 }
 
 function reraise(team){
@@ -1718,6 +1764,8 @@ function checkGame(w){
     G.games[w]++;
     if(G.games[w]>=2){
       quedas[w]++;saveQuedas();
+      /* ===== FESTA DE QUEDA: marca queda em andamento para não auto-deal ===== */
+      quedaInProgress = true;
       const gameMsg=`Jogo ${G.game}: ${TEAM_NAMES[w]} venceu.`;
       const bannerText=w===0?'VOCÊ FEZ O JOGO!':'ADVERSÁRIO FEZ O JOGO!';
       announce(gameMsg,bannerText,w===0?'game-win':'game-lose');
@@ -1725,11 +1773,17 @@ function checkGame(w){
       G.games=[0,0];G.score=[0,0];G.game=1;G.gameHistory=[null,null,null];G.handsLog=[];G.nextStarter=null;
       setTimeout(()=>{
         if(G!==currentSnapshot)return;
+        if(!quedaInProgress) return; /* usuário pulou com "Próxima mão" */
         const quedaBanner=w===0?'QUEDA SUA!':'QUEDA DELES!';
         announce(`Queda para ${TEAM_NAMES[w]}! Jogos zerados.`,quedaBanner,w===0?'queda-win':'queda-lose');
         if(G)render();
-        /* ===== FESTA DE QUEDA: dispara fogos, confete, serpentina e balões ===== */
-        runCelebration(w === 0);
+        /* ===== FESTA DE QUEDA ===== */
+        runCelebration(w === 0, () => {
+          quedaInProgress = false;
+          if(autoNextHand && G && G.handOver && !G.matchOver){
+            checkAutoDeal(800);
+          }
+        });
       },2000);
     }else{
       G.game++;G.score=[0,0];G.nextStarter=null;
@@ -1775,6 +1829,7 @@ function showRules(){
 
 quedas=loadQuedas();loadNames();updateQuedasDisplay();prepareVoices();updatePartnerMaliceUI();
 loadDifficultyPref();
+loadAutoNextPref();   /* ===== AUTO NEXT: carrega preferência ===== */
 $('difficulty').addEventListener('change',saveDifficultyPref);
 $('resetQuedasSetup').onclick=()=>openConfirmModal('Zerar quedas?','Zerar placar de quedas?',resetQuedasNow);
 $('resetPartnerMalice').onclick=()=>{partnerMemory=defaultPartnerMemory();savePartnerMemory();};
@@ -1790,6 +1845,20 @@ $('hudAudio').onclick=()=>{soundEnabled=!soundEnabled;if(!soundEnabled&&window.s
 $('hudEnd').onclick=()=>{if(!G||G.matchOver){executeEndGame();return;}openConfirmModal('Encerrar partida?','Voltar para a tela inicial?',executeEndGame);};
 updateAudioButton();
 
+/* ===== AUTO NEXT: handler do checkbox ===== */
+$('chkAutoNext').addEventListener('change', ()=>{
+  autoNextHand = $('chkAutoNext').checked;
+  saveAutoNextPref();
+  if(autoNextHand){
+    if(G && G.handOver && !G.matchOver && !quedaInProgress){
+      checkAutoDeal(1200);
+    }
+  } else {
+    clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+  }
+});
+
 $('btnStartWelcome').onclick=()=>{start();};
 $('btnConfig').onclick=()=>{showSetup();};
 $('btnBackWelcome').onclick=()=>{showWelcome();};
@@ -1797,7 +1866,16 @@ $('start').onclick=start;
 $('showRules').onclick=showRules;
 $('hideRules').onclick=()=>{showSetup();};
 
-$('nextHand').onclick=()=>{if(G.handOver&&!G.matchOver)deal();};
+/* ===== AUTO NEXT: botão "Próxima mão" cancela festa e auto-timer ===== */
+$('nextHand').onclick=()=>{
+  if(G && G.handOver && !G.matchOver){
+    clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+    stopCelebration();
+    quedaInProgress = false;
+    deal();
+  }
+};
 $('confirmYes').onclick=acceptConfirmModal;
 $('confirmNo').onclick=closeConfirmModal;
 $('toggleInfo').onclick=()=>{const hidden=$('infoPanels').classList.contains('hide');$('infoPanels').classList.toggle('hide');$('toggleInfo').textContent=hidden?'📊 Ocultar placar':'📊 Placar completo';};
