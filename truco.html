@@ -89,6 +89,11 @@
 .center-cross .played > div{display:flex;flex-direction:column;align-items:center;position:relative;margin-left:-50px;transition:transform .2s}
 .center-cross .played > div:first-child{margin-left:0}
 .center-cross .played small{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.75rem;opacity:.9;font-weight:700;color:var(--gold);white-space:nowrap;background:#042419cc;padding:2px 6px;border-radius:5px;z-index:15}
+/* ===== NOME DO PARCEIRO DESTACADO ===== */
+.center-cross .played small.partner-name{top:-26px;font-size:1.05rem;opacity:1;font-weight:900;color:#3a2408;padding:3px 11px;border-radius:8px;letter-spacing:.02em;font-family:'Bungee','Cinzel',Georgia,serif;z-index:20;background:linear-gradient(180deg,#fffbe6 0%,#ffd24c 55%,#e0a824 100%);box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 14px rgba(244,211,123,.9),0 0 24px rgba(255,215,100,.55),inset 0 -1px 0 rgba(0,0,0,.15);text-shadow:0 1px 0 rgba(255,255,255,.55);animation:partnerNameGlow 1.6s ease-in-out infinite}
+@keyframes partnerNameGlow{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 12px rgba(244,211,123,.75),0 0 20px rgba(255,215,100,.4),inset 0 -1px 0 rgba(0,0,0,.15)}50%{box-shadow:0 2px 10px rgba(0,0,0,.65),0 0 18px rgba(244,211,123,1),0 0 30px rgba(255,215,100,.7),inset 0 -1px 0 rgba(0,0,0,.15)}}
+.center-cross .played small.partner-name::before{content:'🤝 ';font-size:.9em}
+/* ===== fim NOME DO PARCEIRO DESTACADO ===== */
 .center-cross .played .card{width:100px;height:144px;padding:5px 6px;box-shadow:0 5px 12px #000a;border-radius:9px;transform-origin:bottom center;--pip:2rem}
 .center-cross .played .card .corner-top{position:relative;z-index:3;background:transparent}
 .center-cross .played .card .corner{font-size:1.15rem;width:18px}
@@ -241,6 +246,9 @@ main.shake{animation:screenShake .6s ease-out}
   .center-cross .played.four > div{margin-left:-46px}
   .center-cross .played.four .card{width:70px;height:102px;--pip:1.35rem}
   .center-cross .played small{font-size:.7rem;top:-16px}
+  /* ===== NOME DO PARCEIRO DESTACADO (mobile) ===== */
+  .center-cross .played small.partner-name{font-size:.92rem;top:-24px;padding:2px 9px;border-radius:7px}
+  .center-cross .played small.partner-name::before{font-size:.85em}
   .seat-hand{min-height:52px}
   .seat-hand .card-stack{height:50px}
   .seat-hand .card{width:38px;height:56px;padding:2px 2px;border-radius:5px;--pip:0.75rem}
@@ -449,7 +457,6 @@ const QUEDAS_KEY='trucoMineiroQuedasV1';
 const NOMES_KEY='trucoMineiroNomesV1';
 const COACHING_KEY='trucoMineiroCoachingV1';
 const DIFFICULTY_KEY='trucoMineiroDifficultyV1';
-/* ===== CHECKBOX PRÓXIMA MÃO AUTOMÁTICA ===== */
 const AUTO_NEXT_KEY='trucoMineiroAutoNextV1';
 
 let PLAYER_NAMES=[...PLAYER_NAMES_DEFAULT];
@@ -493,7 +500,6 @@ function loadDifficultyPref(){
 let G=null, aiTimer=null, scheduledSeat=null, bannerTimer=null, audioCtx=null, soundEnabled=true;
 let shuffleTimer=null, shuffleSeq=0;
 let celebrationTimers = [];
-/* ===== CHECKBOX PRÓXIMA MÃO AUTOMÁTICA ===== */
 let autoNextHand = false;
 let autoNextTimer = null;
 let quedaInProgress = false;
@@ -502,7 +508,6 @@ let confirmModalOpen=false, pendingConfirmAction=null, disabledForModal=[];
 let coachingModalOpen=false;
 let chosenVoice=null;
 
-/* ===== Pref: auto next hand ===== */
 function loadAutoNextPref(){
   try{ autoNextHand = localStorage.getItem(AUTO_NEXT_KEY) === '1'; }catch(e){ autoNextHand = false; }
   if($('chkAutoNext')) $('chkAutoNext').checked = autoNextHand;
@@ -676,10 +681,10 @@ function executeEndGame(){
   if(confirmModalOpen)closeConfirmModal();
   if(coachingModalOpen)closeCoachingModal();
   clearAllTimers();clearTimeout(bannerTimer);stopBgMusic();
-  clearTimeout(autoNextTimer); autoNextTimer = null;   /* ===== AUTO NEXT ===== */
+  clearTimeout(autoNextTimer); autoNextTimer = null;
   stopShuffleAnimation();
   stopCelebration();
-  quedaInProgress = false;                              /* ===== AUTO NEXT ===== */
+  quedaInProgress = false;
   G=null;clearSavedMatchState();
   $('game').classList.add('hide');
   $('welcome').classList.remove('hide');
@@ -856,7 +861,7 @@ function runShuffleAnimation(cb){
   }, totalDuration);
 }
 
-/* ===== FESTA DE QUEDA (leve: menos objetos, durações mais curtas) ===== */
+/* ===== FESTA DE QUEDA (leve) ===== */
 function playFireworkBoom(){
   if(!soundEnabled) return;
   playNoise(0.3, 0.12, 0);
@@ -880,14 +885,12 @@ function spawnCelebFirework(x, y, color){
   ring.className = 'fw-ring';
   fw.appendChild(ring);
 
-  /* MENOS partículas por fogo: 10-12 (antes 16-21) */
   const numSparks = 10 + Math.floor(Math.random() * 3);
   const baseDur = 0.85 + Math.random() * 0.4;
   for(let i = 0; i < numSparks; i++){
     const spark = document.createElement('div');
     spark.className = 'fw-spark';
     const angle = (Math.PI * 2 * i) / numSparks + Math.random() * 0.25;
-    /* DISTÂNCIA menor: 60-120px (antes 90-200) */
     const dist = 60 + Math.random() * 60;
     spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
     spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
@@ -910,7 +913,6 @@ function spawnCelebConfetti(count){
     c.style.left = (Math.random() * 100) + '%';
     c.style.background = colors[Math.floor(Math.random() * colors.length)];
     c.style.setProperty('--dx', (Math.random() - 0.5) * 220 + 'px');
-    /* Duração menor: 2.5-4s (antes 2.8-5.4s) */
     c.style.setProperty('--dur', (2.5 + Math.random() * 1.5) + 's');
     c.style.animationDelay = (Math.random() * 0.5) + 's';
     c.style.width = (6 + Math.random() * 8) + 'px';
@@ -932,7 +934,6 @@ function spawnCelebStreamers(count){
     s.style.color = colors[Math.floor(Math.random() * colors.length)];
     s.style.setProperty('--dx', (Math.random() - 0.5) * 150 + 'px');
     s.style.setProperty('--rot', (Math.random() < 0.5 ? '-' : '') + (180 + Math.random() * 540) + 'deg');
-    /* Duração menor: 3-4.5s (antes 3.4-5.6s) */
     s.style.setProperty('--dur', (3 + Math.random() * 1.5) + 's');
     s.style.animationDelay = (Math.random() * 0.9) + 's';
     s.innerHTML = '<svg viewBox="0 0 14 170" preserveAspectRatio="none"><path d="M7,0 C2,22 12,44 7,66 C2,88 12,110 7,132 C2,152 12,166 7,170" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -951,7 +952,6 @@ function spawnCelebBalloons(count){
     b.style.left = (6 + Math.random() * 88) + '%';
     b.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
     b.style.setProperty('--dx', (Math.random() - 0.5) * 100 + 'px');
-    /* Duração menor: 3.5-5s (antes 4.5-8s) */
     b.style.setProperty('--dur', (3.5 + Math.random() * 1.5) + 's');
     b.style.animationDelay = (Math.random() * 1.0) + 's';
     b.innerHTML = '<div class="bb-body"></div><div class="bb-string"></div>';
@@ -967,9 +967,6 @@ function stopCelebration(){
   if(overlay){overlay.classList.remove('active');overlay.innerHTML='';}
 }
 
-/* ===== runCelebration: 4 fogos, 1 onda de confete/serpentina/balão =====
-   Menos objetos que antes (era 10 fogos, 3 ondas de confete, 2 de serpentina e 2 de balão).
-   Aceita callback onDone para encadear a próxima mão automática. */
 function runCelebration(win, onDone){
   stopCelebration();
   const overlay = $('celebrationOverlay');
@@ -977,7 +974,6 @@ function runCelebration(win, onDone){
   overlay.classList.add('active');
   overlay.innerHTML = '';
 
-  /* 4 fogos em 4 cantos */
   const fwColors = ['#ff3b3b','#ffd93d','#4d96ff','#ff9f43'];
   const fwPositions = [[20, 30], [80, 30], [25, 70], [75, 70]];
   fwPositions.forEach((pos, i) => {
@@ -990,14 +986,10 @@ function runCelebration(win, onDone){
     celebrationTimers.push(t);
   });
 
-  /* 1 onda de 30 confetes (antes 220 em 3 ondas) */
   celebrationTimers.push(setTimeout(() => spawnCelebConfetti(30), 40));
-  /* 4 serpentinas (antes 20 em 2 ondas) */
   celebrationTimers.push(setTimeout(() => spawnCelebStreamers(4), 150));
-  /* 4 balões (antes 16 em 2 ondas) */
   celebrationTimers.push(setTimeout(() => spawnCelebBalloons(4), 100));
 
-  /* Duração total: 3.5s se autoNext ON, 4.5s se OFF */
   const duration = autoNextHand ? 3500 : 4500;
   const endT = setTimeout(() => {
     stopCelebration();
@@ -1178,7 +1170,7 @@ function start(){
 }
 
 function deal(){
-  clearTimeout(autoNextTimer); autoNextTimer = null;   /* ===== AUTO NEXT: cancela timer pendente ===== */
+  clearTimeout(autoNextTimer); autoNextTimer = null;
   if(G.matchOver)return;
   clearAllTimers();
   runShuffleAnimation(() => {
@@ -1234,7 +1226,7 @@ function handleMao10Offer(){
       G.dealer=nextSeat(G.dealer);
       if(G.score[0]>=12){G.handOver=true;checkGame(0);render();if(autoNextHand)checkAutoDeal(1500);return;}
       G.handOver=true;render();
-      if(autoNextHand) checkAutoDeal(1500);   /* ===== AUTO NEXT ===== */
+      if(autoNextHand) checkAutoDeal(1500);
       scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);
     }
   },getPauseMs(),null);
@@ -1251,7 +1243,7 @@ function resolveMao10(humanYes){
   G.dealer=nextSeat(G.dealer);
   if(G.score[1]>=12){G.handOver=true;checkGame(1);render();if(autoNextHand)checkAutoDeal(1500);return;}
   G.handOver=true;render();
-  if(autoNextHand) checkAutoDeal(1500);   /* ===== AUTO NEXT ===== */
+  if(autoNextHand) checkAutoDeal(1500);
   scheduleAiStep(()=>{if(G&&!G.matchOver&&G.handOver)deal();},getPauseMs()+400,null);
 }
 
@@ -1322,7 +1314,8 @@ for(const p of [1,2,3]){
 }
 $('trickNo').textContent=G.handOver?Math.max(1,G.trickNo):Math.min(G.trickNo+1,3);
 const playedEl=$('played');playedEl.className='played'+(G.plays.length>=4?' four':'');
-playedEl.innerHTML=G.plays.map(x=>`<div><small>${getSeatDisplayName(x.p)}</small>${x.encoberta?cardBackHTML():htmlCard(x.c)}</div>`).join('');
+/* ===== NOME DO PARCEIRO DESTACADO ===== */
+playedEl.innerHTML=G.plays.map(x=>`<div><small class="${x.p===2?'partner-name':''}">${getSeatDisplayName(x.p)}</small>${x.encoberta?cardBackHTML():htmlCard(x.c)}</div>`).join('');
 const canPlay=!G.handOver&&!G.resolvingTrick&&G.pendingLevel===null&&G.turn===0&&!G.pendingMao10;
 const handEl=$('hand');
 handEl.dataset.count=G.players[0].length;
@@ -1462,7 +1455,6 @@ const msg=w===0?`Você ganhou a mão (+${G.stake})`:`Adversário ganhou a mão (
 const bannerText=w===0?'VOCÊ GANHOU!':'ADVERSÁRIO GANHOU!';
 announce(msg,bannerText,w===0?'win':'lose');
 checkGame(w);G.dealer=nextSeat(G.dealer);render();
-/* ===== AUTO NEXT: agenda próxima mão após o hand terminar ===== */
 if(autoNextHand) checkAutoDeal(1500);
 }
 
@@ -1509,7 +1501,7 @@ function runFromRaise(responderTeam,reason='run'){
   if(lastTop && lastTop.p!=null && (lastTop.p%2)===winner) nextP=lastTop.p;
   G.nextStarter=nextP;
   checkGame(winner);G.dealer=nextSeat(G.dealer);render();
-  if(autoNextHand) checkAutoDeal(1500);   /* ===== AUTO NEXT ===== */
+  if(autoNextHand) checkAutoDeal(1500);
 }
 
 function reraise(team){
@@ -1764,7 +1756,6 @@ function checkGame(w){
     G.games[w]++;
     if(G.games[w]>=2){
       quedas[w]++;saveQuedas();
-      /* ===== FESTA DE QUEDA: marca queda em andamento para não auto-deal ===== */
       quedaInProgress = true;
       const gameMsg=`Jogo ${G.game}: ${TEAM_NAMES[w]} venceu.`;
       const bannerText=w===0?'VOCÊ FEZ O JOGO!':'ADVERSÁRIO FEZ O JOGO!';
@@ -1773,11 +1764,10 @@ function checkGame(w){
       G.games=[0,0];G.score=[0,0];G.game=1;G.gameHistory=[null,null,null];G.handsLog=[];G.nextStarter=null;
       setTimeout(()=>{
         if(G!==currentSnapshot)return;
-        if(!quedaInProgress) return; /* usuário pulou com "Próxima mão" */
+        if(!quedaInProgress) return;
         const quedaBanner=w===0?'QUEDA SUA!':'QUEDA DELES!';
         announce(`Queda para ${TEAM_NAMES[w]}! Jogos zerados.`,quedaBanner,w===0?'queda-win':'queda-lose');
         if(G)render();
-        /* ===== FESTA DE QUEDA ===== */
         runCelebration(w === 0, () => {
           quedaInProgress = false;
           if(autoNextHand && G && G.handOver && !G.matchOver){
@@ -1829,7 +1819,7 @@ function showRules(){
 
 quedas=loadQuedas();loadNames();updateQuedasDisplay();prepareVoices();updatePartnerMaliceUI();
 loadDifficultyPref();
-loadAutoNextPref();   /* ===== AUTO NEXT: carrega preferência ===== */
+loadAutoNextPref();
 $('difficulty').addEventListener('change',saveDifficultyPref);
 $('resetQuedasSetup').onclick=()=>openConfirmModal('Zerar quedas?','Zerar placar de quedas?',resetQuedasNow);
 $('resetPartnerMalice').onclick=()=>{partnerMemory=defaultPartnerMemory();savePartnerMemory();};
@@ -1845,7 +1835,6 @@ $('hudAudio').onclick=()=>{soundEnabled=!soundEnabled;if(!soundEnabled&&window.s
 $('hudEnd').onclick=()=>{if(!G||G.matchOver){executeEndGame();return;}openConfirmModal('Encerrar partida?','Voltar para a tela inicial?',executeEndGame);};
 updateAudioButton();
 
-/* ===== AUTO NEXT: handler do checkbox ===== */
 $('chkAutoNext').addEventListener('change', ()=>{
   autoNextHand = $('chkAutoNext').checked;
   saveAutoNextPref();
@@ -1866,7 +1855,6 @@ $('start').onclick=start;
 $('showRules').onclick=showRules;
 $('hideRules').onclick=()=>{showSetup();};
 
-/* ===== AUTO NEXT: botão "Próxima mão" cancela festa e auto-timer ===== */
 $('nextHand').onclick=()=>{
   if(G && G.handOver && !G.matchOver){
     clearTimeout(autoNextTimer);
